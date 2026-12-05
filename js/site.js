@@ -54,6 +54,7 @@ const salasEl = document.querySelector('.salas');
 const mural = document.querySelector('.mural');
 const contagem = document.querySelector('.contagem');
 let atual = 'todas';
+let verTudo = false; // sem filtro, a galeria abre pelas coleções
 let visiveis = [];
 
 salasEl.innerHTML = window.SALAS.map(s => {
@@ -151,7 +152,31 @@ function montar(manter) {
 const filtrandoAgora = () => atual !== 'todas' || termo || ativos.size;
 document.querySelector('.contagem-total').textContent = `${OBRAS.length} fotos`;
 
+// Entrada por coleções: uma "porta" por tipo de peça
+const PORTAS = [['brincos', 'DgIPsRcx3kp'], ['colares', 'DgPogWukTHt'], ['aneis', 'C--Ah3sxaFW'], ['pulseiras', 'DgSoZJ5EZAQ'], ['sacra', 'DI7E_juRqAa'], ['ceramica', 'DfcilFIEamh']];
+const portasEl = document.querySelector('.portas');
+portasEl.innerHTML = `<div class="portas-grade">${PORTAS.map(([sala, id]) => {
+  const q = OBRAS.filter(o => o.s === sala).length;
+  return `<button type="button" class="porta" data-sala="${sala}"><img src="${sala === 'aneis' ? 'img/aro-fundo.webp' : `img/${window.slug(id)}.webp`}" alt="" loading="lazy" decoding="async">
+    <span><b>${NOME[sala]}</b><small>${q} ${q === 1 ? 'peça' : 'peças'}</small></span></button>`;
+}).join('')}</div>
+  <button type="button" class="ver-tudo">Ver todas as ${OBRAS.length} fotos do ateliê</button>`;
+const escolherSala = sala => {
+  atual = sala; verTudo = sala === 'todas';
+  salasEl.querySelectorAll('button').forEach(x => x.setAttribute('aria-selected', x.dataset.sala === atual));
+  montar();
+  document.querySelector('.buscador').scrollIntoView({ behavior: 'smooth', block: 'start' });
+};
+portasEl.addEventListener('click', e => {
+  const p = e.target.closest('.porta'); if (p) return escolherSala(p.dataset.sala);
+  if (e.target.closest('.ver-tudo')) escolherSala('todas');
+});
+
 function desenhar() {
+  const portas = atual === 'todas' && !termo && !ativos.size && !verTudo;
+  portasEl.hidden = !portas;
+  mural.hidden = portas; contagem.hidden = portas;
+  if (portas) { visiveis = []; mural.innerHTML = ''; document.querySelector('.ver-mais').hidden = true; document.querySelector('.vazio').hidden = true; return; }
   visiveis = [];
   mural.className = 'mural grade';
   mural.innerHTML = celulas.slice(0, limite).map(([o, tipo]) => tipo === 'modelo' ? modelo(o) : peca(o)).join('');
@@ -180,6 +205,7 @@ salasEl.addEventListener('click', e => {
   const b = e.target.closest('button');
   if (!b) return;
   atual = b.dataset.sala;
+  verTudo = true;
   salasEl.querySelectorAll('button').forEach(x => x.setAttribute('aria-selected', x === b));
   montar();
 });
@@ -384,7 +410,7 @@ qDlg.addEventListener('click', e => {
   }
   if (e.target.closest('.quiz-galeria')) {
     const [, tipo, tom] = resp;
-    atual = tipo; salasEl.querySelectorAll('button').forEach(x => x.setAttribute('aria-selected', x.dataset.sala === atual));
+    atual = tipo; verTudo = true; salasEl.querySelectorAll('button').forEach(x => x.setAttribute('aria-selected', x.dataset.sala === atual));
     ativos.clear(); if (tom !== 'tanto') ativos.add(tom);
     grupos.querySelectorAll('[data-tag]').forEach(b => b.setAttribute('aria-pressed', ativos.has(b.dataset.tag)));
     montar(); qDlg.close();
