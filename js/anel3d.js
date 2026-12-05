@@ -10,7 +10,7 @@
 
   const VS = 'attribute vec2 p;void main(){gl_Position=vec4(p,0.,1.);}';
   const FS = `precision highp float;
-uniform vec2 res;uniform float yaw,pitch;
+uniform vec2 res;uniform float yaw,pitch,modelo;
 mat2 rot(float a){float c=cos(a),s=sin(a);return mat2(c,-s,s,c);}
 float sdRB(vec2 p,vec2 b,float r){vec2 q=abs(p)-b+r;return length(max(q,0.))+min(max(q.x,q.y),0.)-r;}
 float anel(vec3 p){
@@ -25,7 +25,24 @@ float anel(vec3 p){
   d=max(d,corte-.0);
   return d*.8;
 }
-float mapa(vec3 p){p.yz*=rot(pitch);p.xz*=rot(yaw);return anel(p);}
+float dot2(vec2 v){return dot(v,v);}
+float sdHeart(vec2 p){p.x=abs(p.x);
+  if(p.y+p.x>1.)return sqrt(dot2(p-vec2(.25,.75)))-sqrt(2.)/4.;
+  return sqrt(min(dot2(p-vec2(0.,1.)),dot2(p-.5*max(p.x+p.y,0.))))*sign(p.x-p.y);}
+// Anel Coração vazado: faixa larga com um coração recortado que abre o anel
+float coracao(vec3 p){
+  p.xy*=rot(-1.5708);                              // abertura virada para o lado
+  float w=.5,t=.05;
+  vec2 q=vec2(length(p.xy)-1.,p.z);
+  float d=sdRB(q,vec2(t,w),.04);
+  float ang=atan(p.x,-p.y);                       // pi = em cima
+  float u=(ang>0.?ang-3.14159:ang+3.14159);        // distância angular até o topo
+  float S=(w+.035)/.6;                             // coração na volta do anel, largo como a faixa
+  vec2 h=vec2(p.z/S,-u/S+.52);
+  float dh=sdHeart(h)*S;
+  return max(d,-dh)*.8;
+}
+float mapa(vec3 p){p.yz*=rot(pitch);p.xz*=rot(yaw);return modelo<.5?anel(p):coracao(p);}
 vec3 normal(vec3 p){vec2 e=vec2(.0015,0);return normalize(vec3(mapa(p+e.xyy)-mapa(p-e.xyy),mapa(p+e.yxy)-mapa(p-e.yxy),mapa(p+e.yyx)-mapa(p-e.yyx)));}
 vec3 estudio(vec3 r){
   float topo=smoothstep(-.1,.9,r.y);
@@ -57,10 +74,17 @@ void main(){
   gl.bindBuffer(gl.ARRAY_BUFFER, gl.createBuffer());
   gl.bufferData(gl.ARRAY_BUFFER, new Float32Array([-1, -1, 3, -1, -1, 3]), gl.STATIC_DRAW);
   const loc = gl.getAttribLocation(pr, 'p'); gl.enableVertexAttribArray(loc); gl.vertexAttribPointer(loc, 2, gl.FLOAT, false, 0, 0);
-  const uRes = gl.getUniformLocation(pr, 'res'), uYaw = gl.getUniformLocation(pr, 'yaw'), uPit = gl.getUniformLocation(pr, 'pitch');
+  const uRes = gl.getUniformLocation(pr, 'res'), uYaw = gl.getUniformLocation(pr, 'yaw'), uPit = gl.getUniformLocation(pr, 'pitch'), uMod = gl.getUniformLocation(pr, 'modelo');
+  let modelo = 1;
+  const fig = document.querySelector('.anel3d');
+  fig.querySelectorAll('[data-modelo]').forEach(b => b.addEventListener('click', () => {
+    modelo = +b.dataset.modelo; quieto = 0;
+    fig.querySelectorAll('[data-modelo]').forEach(x => x.setAttribute('aria-pressed', x === b));
+    fig.querySelector('b').textContent = b.dataset.nome;
+  }));
 
   sec.classList.add('tem-3d');
-  let yaw = -.95, pitch = -.38, vy = 0, arrastando = false, x0 = 0, y0 = 0, ultimo = 0, visivel = false, quieto = 0;
+  let yaw = .75, pitch = -.25, vy = 0, arrastando = false, x0 = 0, y0 = 0, ultimo = 0, visivel = false, quieto = 0;
   const parado = matchMedia('(prefers-reduced-motion: reduce)').matches;
 
   function tamanho() {
@@ -76,7 +100,7 @@ void main(){
       if (!parado && quieto > 1.5) yaw += dt * .45;      // gira sozinho, devagar
       yaw += vy; vy *= .94;                                // inércia depois de soltar
     }
-    gl.uniform2f(uRes, cv.width, cv.height); gl.uniform1f(uYaw, yaw); gl.uniform1f(uPit, pitch);
+    gl.uniform2f(uRes, cv.width, cv.height); gl.uniform1f(uYaw, yaw); gl.uniform1f(uPit, pitch); gl.uniform1f(uMod, modelo);
     gl.drawArrays(gl.TRIANGLES, 0, 3);
     requestAnimationFrame(quadro);
   }

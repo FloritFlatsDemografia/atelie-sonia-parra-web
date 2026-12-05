@@ -583,5 +583,10 @@ main{overflow-x:clip}
 .anel3d b{font:400 1.25rem/1.2 var(--display);color:var(--noite)}
 .anel3d span{font-size:.82rem;color:var(--cinza);letter-spacing:.03em;transition:opacity var(--base)}
 .anel3d span::before{content:'↻ '}
-.anel3d.tocado span{opacity:.35}
+.anel3d.tocado figcaption > span:not(.anel3d-troca){opacity:.35}
 @media (max-width:860px){.tem-3d .anel3d{grid-column:1;grid-row:auto;padding-top:2rem}.anel3d canvas{max-width:340px}}
+.anel3d-troca{display:flex!important;gap:.4rem;margin-top:.7rem}
+.anel3d-troca::before{content:none!important}
+.anel3d-troca button{all:unset;cursor:pointer;padding:.4rem .9rem;border:1px solid rgba(18,22,40,.2);border-radius:999px;font-size:.82rem;color:var(--grafite);transition:background var(--rapido),color var(--rapido)}
+.anel3d-troca button[aria-pressed="true"]{background:var(--noite);border-color:var(--noite);color:#fff}
+.anel3d.tocado .anel3d-troca{opacity:1}
