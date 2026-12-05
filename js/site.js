@@ -270,8 +270,8 @@ dlg.querySelector('.fechar').onclick = () => { if (history.state && history.stat
 const intro = document.getElementById('intro');
 if (intro && !document.documentElement.classList.contains('sem-intro')) {
   const fecha = () => intro.classList.add('fim');
-  intro.addEventListener('animationend', e => { if (e.animationName === 'abre') fecha(); });
+  intro.addEventListener('animationend', e => { if (e.animationName === 'cai') fecha(); });
   intro.addEventListener('click', fecha);
-  setTimeout(fecha, 2600);
+  setTimeout(fecha, 3200);
 }
 
