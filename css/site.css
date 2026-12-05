@@ -91,11 +91,6 @@ h1{margin:0}
 .peca b{font:400 1.02rem/1.25 var(--display)}
 .peca small{font-size:.72rem;color:var(--cinza);white-space:nowrap}
 
-/* vitrine no corpo */
-.vitrine{padding:clamp(4.5rem,11vh,7rem) 0}
-.vitrine h2{padding:0 var(--mx)}
-.faixa{display:flex;gap:1rem;overflow-x:auto;padding:0 var(--mx) 1.2rem;scroll-snap-type:x mandatory;scrollbar-color:var(--prata-2) transparent}
-.faixa img{flex:0 0 auto;height:clamp(320px,56vh,520px);width:auto;aspect-ratio:4/5;object-fit:cover;scroll-snap-align:start}
 
 /* bancada */
 .bancada{display:grid;grid-template-columns:1.15fr .85fr;gap:clamp(2rem,6vw,6rem);align-items:center;

@@ -216,11 +216,6 @@ dlg.addEventListener('touchend', e => {
   x0 = null;
 });
 
-// Faixa "No corpo": as melhores fotos de modelos
-const VITRINE = ['C1pUy_JAPUK', 'C15LOfxx3_Y', 'C1hxSO5xKMy', 'DVHZluYkVGv', 'DU8h9NnEVtz', 'CxtXlg3xpAZ', 'C1nXXYBx4oP', 'DSGWRT3kVpf', 'Cw-qu5rgMhx'];
-document.querySelector('.faixa').innerHTML = VITRINE
-  .map(c => `<img src="img/${window.slug(c)}-sm.webp" alt="Peças do ateliê em uso" loading="lazy">`).join('');
-
 document.querySelectorAll('[data-wa]').forEach(a => {
   a.href = wa('Olá, Sônia! Vim pelo site do ateliê e gostaria de encomendar uma peça.');
   a.target = '_blank'; a.rel = 'noopener';
