@@ -12,7 +12,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Bodoni+Moda:ital,opsz,wght@0,6..96,400;0,6..96,500;1,6..96,400&family=Jost:wght@300;400;500&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="css/site.css?v=16">
+<link rel="stylesheet" href="css/site.css?v=17">
 </head>
 <body>
 
@@ -35,31 +35,34 @@
 <main id="inicio">
 
   <section class="abertura">
-    <figure class="retrato" aria-hidden="true">
-      <img src="img/retrato-marinho.png" alt="" width="462" height="568">
-    </figure>
     <p class="sobre-nome">Ateliê</p>
     <h1 class="nome"><span class="sr-only">Sônia Parra</span>
-      <svg class="nome-svg" viewBox="0 0 1200 560" aria-hidden="true">
+      <svg width="0" height="0" style="position:absolute" aria-hidden="true">
         <defs>
           <linearGradient id="brilho" x1="0" x2="1" y1="0" y2="0">
             <stop offset="0" stop-color="#fff" stop-opacity="0"/>
             <stop offset=".5" stop-color="#E9ECF2" stop-opacity=".95"/>
             <stop offset="1" stop-color="#fff" stop-opacity="0"/>
           </linearGradient>
-          <clipPath id="nome-clip">
-            <text x="0" y="180">Sônia</text>
-            <text x="1200" y="530" text-anchor="end">Parra</text>
-          </clipPath>
         </defs>
-        <g class="traco">
-          <text x="0" y="180">Sônia</text>
-          <text x="1200" y="530" text-anchor="end">Parra</text>
-        </g>
-        <g clip-path="url(#nome-clip)">
-          <rect class="brilho" x="-320" y="0" width="300" height="560" fill="url(#brilho)"/>
-        </g>
       </svg>
+      <span class="nome-l nome-1"><svg class="nome-svg n1" viewBox="0 0 560 230" aria-hidden="true">
+          <defs>
+            <clipPath id="clip-n1"><text x="560" y="190" text-anchor="end">Sônia</text></clipPath>
+          </defs>
+          <g class="traco"><text x="560" y="190" text-anchor="end">Sônia</text></g>
+          <g clip-path="url(#clip-n1)"><rect class="brilho" x="-320" y="0" width="300" height="230" fill="url(#brilho)"/></g>
+        </svg></span>
+      <figure class="retrato" aria-hidden="true">
+        <img src="img/retrato-marinho.png" alt="" width="462" height="568">
+      </figure>
+      <span class="nome-l nome-2"><svg class="nome-svg n2" viewBox="0 0 560 230" aria-hidden="true">
+          <defs>
+            <clipPath id="clip-n2"><text x="0" y="190" text-anchor="start">Parra</text></clipPath>
+          </defs>
+          <g class="traco"><text x="0" y="190" text-anchor="start">Parra</text></g>
+          <g clip-path="url(#clip-n2)"><rect class="brilho" x="-320" y="0" width="300" height="230" fill="url(#brilho)"/></g>
+        </svg></span>
     </h1>
     <div class="abertura-pe">
       <p class="lema">Joias e objetos em alumínio, cortados, fundidos e polidos à mão, uma peça de cada vez.</p>
