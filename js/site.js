@@ -103,7 +103,7 @@ const passa = o => {
   return GRUPOS.every(([, ops]) => { const sel = ops.map(x => x[0]).filter(x => ativos.has(x)); return !sel.length || sel.some(x => o.tags.has(x)); });
 };
 
-const LOTE = 12;
+const LOTE = 100;
 let limite = LOTE;
 let celulas = [];
 
