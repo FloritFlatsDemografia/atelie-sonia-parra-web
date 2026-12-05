@@ -46,6 +46,10 @@ const ativos = new Set();
 let termo = '';
 const NOME = Object.fromEntries(window.SALAS.map(s => [s.id, s.nome]));
 
+// Minha seleção (favoritos), guardada neste navegador
+const favs = new Set((() => { try { return JSON.parse(localStorage.getItem('selecao') || '[]'); } catch (e) { return []; } })());
+const salvarFavs = () => { try { localStorage.setItem('selecao', JSON.stringify([...favs])); } catch (e) {} };
+
 const salasEl = document.querySelector('.salas');
 const mural = document.querySelector('.mural');
 const contagem = document.querySelector('.contagem');
@@ -69,11 +73,14 @@ const PAR = {
   DVHT_AUkbq0: 'DgPogWukTHt', CxtXlg3xpAZ: 'C2s6r8uxDyt', 'Cw-qu5rgMhx': 'DH9lT30xMHT'
 };
 
+// Peça -> foto de modelo usando a peça (aparece ao passar o mouse)
+const MODELO_DE = Object.fromEntries(Object.entries(PAR).map(([m, p]) => [p, m]));
+const coracao = o => `<button type="button" class="fav" data-id="${o.id}" aria-pressed="${favs.has(o.id)}" aria-label="Guardar ${o.t} na minha seleção"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 20.5C6 16.4 3 13.3 3 9.6 3 6.9 5.1 5 7.6 5c1.8 0 3.4 1 4.4 2.6C13 6 14.6 5 16.4 5 18.9 5 21 6.9 21 9.6c0 3.7-3 6.8-9 10.9Z"/></svg></button>`;
 const peca = o => `
     <figure class="peca">
-      <button type="button" data-i="${visiveis.push(o) - 1}" aria-label="Ampliar ${o.t}">
-        <img src="img/${o.f}-sm.webp" alt="${o.t}" loading="lazy" decoding="async">
-      </button>
+      <button type="button" data-i="${visiveis.push(o) - 1}" aria-label="Ampliar ${o.t}"${MODELO_DE[o.id] ? ' class="tem-corpo"' : ''}>
+        <img src="img/${o.f}-sm.webp" alt="${o.t}" loading="lazy" decoding="async">${MODELO_DE[o.id] ? `<img class="no-corpo" data-src="img/${window.slug(MODELO_DE[o.id])}-sm.webp" alt=""><span class="no-corpo-tag">No corpo</span>` : ''}
+      </button>${coracao(o)}
       <figcaption><b>${o.t}</b><small>Nº ${pad(o.n)}</small></figcaption>
       <a class="pedir" href="${wa(msgPeca(o))}" target="_blank" rel="noopener">${ICONE_WA}Pedir esta peça</a>
     </figure>`;
@@ -81,7 +88,7 @@ const modelo = o => `
     <figure class="peca modelo">
       <button type="button" data-i="${visiveis.push(o) - 1}" aria-label="Ampliar foto de modelo">
         <img src="img/${o.f}-sm.webp" alt="Peças do ateliê em uso" loading="lazy" decoding="async">
-      </button>
+      </button>${coracao(o)}
       <a class="pedir pedir-look" href="${wa(msgPeca(o))}" target="_blank" rel="noopener">${ICONE_WA}Quero este look</a>
     </figure>`;
 
@@ -156,6 +163,11 @@ function desenhar() {
   mais.textContent = `Ver mais peças (${falta})`;
 }
 
+mural.addEventListener('pointerover', e => {
+  const b = e.target.closest('.tem-corpo'); if (!b) return;
+  const im = b.querySelector('.no-corpo'); if (im && !im.src) im.src = im.dataset.src;
+});
+
 document.querySelector('.ver-mais').addEventListener('click', () => {
   const primeira = mural.children.length;
   limite += LOTE;
@@ -174,7 +186,8 @@ salasEl.addEventListener('click', e => {
 
 // Vista ampliada
 const dlg = document.querySelector('.vista');
-const dImg = dlg.querySelector('img');
+const dImg = dlg.querySelector('.lupa img');
+const lupa = dlg.querySelector('.lupa');
 const cap = dlg.querySelector('figcaption');
 let idx = 0;
 
@@ -190,7 +203,49 @@ function mostrar(i) {
   a.href = wa(msgPeca(o));
   a.innerHTML = ICONE_WA + (o.s === 'corpo' ? 'Quero este look' : 'Pedir pelo WhatsApp');
   history.replaceState(history.state, '', '#p' + pad(o.n));
+  const f = cap.querySelector('.fav');
+  f.dataset.id = o.id; f.setAttribute('aria-pressed', favs.has(o.id));
+  zoom(1);
+  parecidas(o);
 }
+
+// Peças parecidas: mesmo tipo e mais etiquetas em comum
+function parecidas(o) {
+  const base = o.s === 'corpo' ? OBRAS.find(x => x.id === PAR[o.id]) : o;
+  const lista = OBRAS.filter(x => x !== o && x.s !== 'corpo' && x !== base)
+    .map(x => [x, (base && x.s === base.s ? 3 : 0) + (base ? [...x.tags].filter(t => base.tags.has(t)).length * 2 : 0) - Math.abs(x.n - o.n) / 400])
+    .sort((a, b) => b[1] - a[1]).slice(0, 6).map(([x]) => x);
+  if (base && o.s === 'corpo') lista.unshift(base), lista.pop();
+  dlg.querySelector('.parecidas-fila').innerHTML = lista.map(x =>
+    `<button type="button" data-n="${x.n}" aria-label="Ver ${x.t}"><img src="img/${x.f}-sm.webp" alt="" loading="lazy"></button>`).join('');
+}
+dlg.querySelector('.parecidas-fila').addEventListener('click', e => {
+  const b = e.target.closest('[data-n]'); if (!b) return;
+  const o = OBRAS[+b.dataset.n - 1];
+  let i = visiveis.indexOf(o); if (i < 0) i = visiveis.push(o) - 1;
+  mostrar(i);
+});
+
+// Lupa: clique ou toque duplo aproxima; dois dedos fazem pinça
+let escala = 1;
+function zoom(z, x = 50, y = 50) {
+  escala = Math.min(3, Math.max(1, z));
+  dImg.style.transformOrigin = `${x}% ${y}%`;
+  dImg.style.transform = escala > 1 ? `scale(${escala})` : '';
+  lupa.classList.toggle('zoom', escala > 1);
+}
+const ponto = (e, t = e) => { const r = dImg.getBoundingClientRect(); return [((t.clientX - r.left) / r.width) * 100, ((t.clientY - r.top) / r.height) * 100]; };
+dImg.addEventListener('click', e => { if (escala > 1) zoom(1); else zoom(2.2, ...ponto(e)); });
+lupa.addEventListener('pointermove', e => { if (escala > 1 && e.pointerType === 'mouse') dImg.style.transformOrigin = ponto(e).map(v => Math.min(100, Math.max(0, v)) + '%').join(' '); });
+let pinca = null;
+lupa.addEventListener('touchstart', e => {
+  if (e.touches.length === 2) { const [a, b] = e.touches; pinca = { d: Math.hypot(a.clientX - b.clientX, a.clientY - b.clientY), z: escala, o: ponto(e, { clientX: (a.clientX + b.clientX) / 2, clientY: (a.clientY + b.clientY) / 2 }) }; }
+}, { passive: true });
+lupa.addEventListener('touchmove', e => {
+  if (pinca && e.touches.length === 2) { e.preventDefault(); const [a, b] = e.touches; zoom(pinca.z * Math.hypot(a.clientX - b.clientX, a.clientY - b.clientY) / pinca.d, ...pinca.o); }
+  else if (escala > 1 && e.touches.length === 1) { e.preventDefault(); dImg.style.transformOrigin = ponto(e, e.touches[0]).map(v => Math.min(100, Math.max(0, v)) + '%').join(' '); }
+}, { passive: false });
+lupa.addEventListener('touchend', () => { pinca = null; });
 
 mural.addEventListener('click', e => {
   const b = e.target.closest('button[data-i]');
@@ -208,9 +263,9 @@ dlg.addEventListener('keydown', e => {
   if (e.key === 'ArrowRight') mostrar(idx + 1);
 });
 let x0 = null;
-dlg.addEventListener('touchstart', e => { x0 = e.touches[0].clientX; }, { passive: true });
+dlg.addEventListener('touchstart', e => { x0 = e.touches.length === 1 ? e.touches[0].clientX : null; }, { passive: true });
 dlg.addEventListener('touchend', e => {
-  if (x0 === null) return;
+  if (x0 === null || escala > 1 || pinca) { x0 = null; return; }
   const dx = e.changedTouches[0].clientX - x0;
   if (Math.abs(dx) > 50) mostrar(idx + (dx < 0 ? 1 : -1));
   x0 = null;
@@ -275,3 +330,85 @@ if (intro && !document.documentElement.classList.contains('sem-intro')) {
   setTimeout(fecha, 2400);
 }
 
+
+// ---------- Minha seleção ----------
+const barra = document.querySelector('.selecao');
+const sDlg = document.querySelector('.selecao-dlg');
+function atualizarSelecao() {
+  barra.hidden = favs.size === 0;
+  barra.querySelector('b').textContent = favs.size;
+  document.querySelectorAll('.fav[data-id]').forEach(f => f.setAttribute('aria-pressed', favs.has(f.dataset.id)));
+  const itens = OBRAS.filter(o => favs.has(o.id));
+  sDlg.querySelector('.selecao-lista').innerHTML = itens.length ? itens.map(o => `
+    <li><img src="img/${o.f}-sm.webp" alt=""><span><b>${o.t}</b><small>Nº ${pad(o.n)}</small></span>
+      <button type="button" class="tirar" data-id="${o.id}" aria-label="Tirar ${o.t} da seleção">×</button></li>`).join('')
+    : '<li class="selecao-vazia">Toque no coração das peças para guardá-las aqui.</li>';
+  const msg = 'Olá, Sônia! Separei estas peças no site e gostaria de saber valores e prazos:\n' +
+    itens.map(o => `• Nº ${pad(o.n)} – ${o.t}`).join('\n') + `\n${SITE}`;
+  sDlg.querySelector('.selecao-enviar').href = wa(msg);
+}
+document.addEventListener('click', e => {
+  const f = e.target.closest('.fav[data-id]');
+  if (f) {
+    const id = f.dataset.id;
+    favs.has(id) ? favs.delete(id) : favs.add(id);
+    salvarFavs(); atualizarSelecao();
+    if (favs.has(id)) { barra.classList.remove('pulsa'); void barra.offsetWidth; barra.classList.add('pulsa'); }
+    return;
+  }
+  const t = e.target.closest('.tirar');
+  if (t) { favs.delete(t.dataset.id); salvarFavs(); atualizarSelecao(); }
+});
+barra.querySelector('button').addEventListener('click', () => sDlg.showModal());
+sDlg.querySelector('.fechar').addEventListener('click', () => sDlg.close());
+sDlg.addEventListener('click', e => { if (e.target === sDlg) sDlg.close(); });
+sDlg.querySelector('.selecao-limpar').addEventListener('click', () => { favs.clear(); salvarFavs(); atualizarSelecao(); sDlg.close(); });
+atualizarSelecao();
+
+// ---------- Encontre a sua peça em 3 perguntas ----------
+const qDlg = document.querySelector('.quiz');
+const PERGUNTAS = [
+  ['É para você ou para presentear?', [['mim', 'Para mim'], ['presente', 'Para presentear']]],
+  ['Que tipo de peça?', [['brincos', 'Brincos'], ['colares', 'Colar'], ['aneis', 'Anel'], ['pulseiras', 'Bracelete'], ['todas', 'Surpreenda-me']]],
+  ['Qual tom combina mais?', [['prata', 'Só alumínio'], ['dourado', 'Alumínio e dourado'], ['tanto', 'Tanto faz']]]
+];
+let resp = [];
+function passo() {
+  const corpo = qDlg.querySelector('.quiz-corpo');
+  if (resp.length < PERGUNTAS.length) {
+    const [titulo, ops] = PERGUNTAS[resp.length];
+    corpo.innerHTML = `<p class="quiz-passo">Pergunta ${resp.length + 1} de ${PERGUNTAS.length}</p><h3>${titulo}</h3>
+      <div class="quiz-ops">${ops.map(([v, t]) => `<button type="button" data-v="${v}">${t}</button>`).join('')}</div>`;
+    return;
+  }
+  const [quem, tipo, tom] = resp;
+  const ok = (o, relaxa) => o.s !== 'corpo' && o.s !== 'objetos' && (relaxa > 1 || tipo === 'todas' || o.s === tipo) && (relaxa > 0 || tom === 'tanto' || o.tags.has(tom));
+  let lista = [];
+  for (let r = 0; r < 3 && lista.length < 6; r++) lista = OBRAS.filter(o => ok(o, r));
+  const nota = o => (quem === 'presente' ? ['personal', 'coracao', 'letras'].filter(t => o.tags.has(t)).length * 3 : 0) + (o.tags.has('perolas') ? 1 : 0) - o.n / 500;
+  lista = lista.sort((a, b) => nota(b) - nota(a)).slice(0, 6);
+  corpo.innerHTML = `<p class="quiz-passo">Nossa sugestão</p><h3>${quem === 'presente' ? 'Peças que fazem um lindo presente' : 'Peças que combinam com você'}</h3>
+    <div class="quiz-res">${lista.map(o => `<figure class="peca"><button type="button" data-n="${o.n}" aria-label="Ver ${o.t}"><img src="img/${o.f}-sm.webp" alt="${o.t}"></button>${coracao(o)}<figcaption><b>${o.t}</b></figcaption></figure>`).join('')}</div>
+    <div class="quiz-fim"><button type="button" class="botao botao-ouro quiz-galeria">Ver todas na galeria</button><button type="button" class="quiz-refazer">Refazer</button></div>`;
+}
+document.querySelector('.quiz-abrir').addEventListener('click', () => { resp = []; passo(); qDlg.showModal(); });
+qDlg.querySelector('.fechar').addEventListener('click', () => qDlg.close());
+qDlg.addEventListener('click', e => {
+  if (e.target === qDlg) return qDlg.close();
+  const op = e.target.closest('[data-v]'); if (op) { resp.push(op.dataset.v); return passo(); }
+  if (e.target.closest('.quiz-refazer')) { resp = []; return passo(); }
+  const ver = e.target.closest('.quiz-res [data-n]');
+  if (ver) {
+    const o = OBRAS[+ver.dataset.n - 1]; qDlg.close();
+    let i = visiveis.indexOf(o); if (i < 0) i = visiveis.push(o) - 1;
+    mostrar(i); history.pushState({ vista: 1 }, '', location.href); dlg.showModal(); return;
+  }
+  if (e.target.closest('.quiz-galeria')) {
+    const [, tipo, tom] = resp;
+    atual = tipo; salasEl.querySelectorAll('button').forEach(x => x.setAttribute('aria-selected', x.dataset.sala === atual));
+    ativos.clear(); if (tom !== 'tanto') ativos.add(tom);
+    grupos.querySelectorAll('[data-tag]').forEach(b => b.setAttribute('aria-pressed', ativos.has(b.dataset.tag)));
+    montar(); qDlg.close();
+    mural.scrollIntoView({ behavior: 'smooth', block: 'start' });
+  }
+});
