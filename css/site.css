@@ -384,10 +384,10 @@ strong{font-weight:500;color:inherit}
 /* ---------- Coração: guardar na seleção ---------- */
 .peca{position:relative}
 .fav{all:unset;box-sizing:border-box;cursor:pointer;display:grid;place-items:center}
-.peca > button.fav{position:absolute;cursor:pointer;background:rgba(255,255,255,.88);top:.6rem;right:.6rem;z-index:2;width:2.3rem;height:2.3rem;border-radius:50%;background:rgba(255,255,255,.88);
+.peca > button.fav{position:absolute;display:grid;place-items:center;padding:0;overflow:visible;cursor:pointer;background:rgba(255,255,255,.9);top:.7rem;right:.7rem;z-index:2;width:2.8rem;height:2.8rem;border-radius:50%;background:rgba(255,255,255,.88);
   box-shadow:0 4px 12px -4px rgba(18,22,40,.35);transition:transform .2s}
 .peca > button.fav:hover{transform:scale(1.08)}
-.fav svg{width:1.15rem;height:1.15rem;fill:none;stroke:var(--noite);stroke-width:1.6;transition:fill .2s,stroke .2s}
+.fav svg{display:block;width:1.45rem;height:1.45rem;fill:none;stroke:var(--noite);stroke-width:1.6;transition:fill .2s,stroke .2s}
 .fav[aria-pressed="true"] svg{fill:#B8323F;stroke:#B8323F;animation:bate .35s ease}
 .fav:focus-visible{outline:2px solid var(--ouro);outline-offset:2px}
 @keyframes bate{50%{transform:scale(1.3)}}
@@ -429,9 +429,8 @@ strong{font-weight:500;color:inherit}
 .selecao-limpar,.quiz-refazer{all:unset;cursor:pointer;display:block;margin:1rem auto 0;color:var(--cinza);font-size:.88rem;text-decoration:underline;text-underline-offset:3px}
 
 /* Lupa e peças parecidas na vista ampliada */
-.lupa{overflow:hidden;max-height:calc(100svh - 8rem);cursor:zoom-in;touch-action:pan-y}
-.lupa.zoom{cursor:zoom-out;touch-action:none}
-.lupa img{display:block;transition:transform .3s ease}
+.lupa{max-height:calc(100svh - 8rem)}
+.lupa img{display:block}
 .parecidas{margin-top:1.6rem}
 .parecidas p{margin:0 0 .5rem;font-size:.78rem;color:var(--ouro);letter-spacing:.03em}
 .parecidas-fila{display:grid;grid-template-columns:repeat(3,1fr);gap:.4rem}
@@ -454,6 +453,6 @@ strong{font-weight:500;color:inherit}
 .quiz-res .peca > button[data-n]{all:unset;cursor:pointer;display:block;aspect-ratio:1;overflow:hidden}
 .quiz-res .peca img{width:100%;height:100%;object-fit:cover}
 .quiz-res figcaption b{font:400 .95rem/1.2 var(--display)}
-.quiz-res .peca > button.fav{width:2rem;height:2rem;top:.4rem;right:.4rem}
+.quiz-res .peca > button.fav{width:2.4rem;height:2.4rem;top:.5rem;right:.5rem}
 .quiz-fim{display:flex;flex-direction:column;align-items:center}
 @media (max-width:560px){.quiz-res{grid-template-columns:1fr 1fr}}

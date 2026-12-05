@@ -187,7 +187,6 @@ salasEl.addEventListener('click', e => {
 // Vista ampliada
 const dlg = document.querySelector('.vista');
 const dImg = dlg.querySelector('.lupa img');
-const lupa = dlg.querySelector('.lupa');
 const cap = dlg.querySelector('figcaption');
 let idx = 0;
 
@@ -205,7 +204,6 @@ function mostrar(i) {
   history.replaceState(history.state, '', '#p' + pad(o.n));
   const f = cap.querySelector('.fav');
   f.dataset.id = o.id; f.setAttribute('aria-pressed', favs.has(o.id));
-  zoom(1);
   parecidas(o);
 }
 
@@ -226,26 +224,7 @@ dlg.querySelector('.parecidas-fila').addEventListener('click', e => {
   mostrar(i);
 });
 
-// Lupa: clique ou toque duplo aproxima; dois dedos fazem pinça
-let escala = 1;
-function zoom(z, x = 50, y = 50) {
-  escala = Math.min(3, Math.max(1, z));
-  dImg.style.transformOrigin = `${x}% ${y}%`;
-  dImg.style.transform = escala > 1 ? `scale(${escala})` : '';
-  lupa.classList.toggle('zoom', escala > 1);
-}
-const ponto = (e, t = e) => { const r = dImg.getBoundingClientRect(); return [((t.clientX - r.left) / r.width) * 100, ((t.clientY - r.top) / r.height) * 100]; };
-dImg.addEventListener('click', e => { if (escala > 1) zoom(1); else zoom(2.2, ...ponto(e)); });
-lupa.addEventListener('pointermove', e => { if (escala > 1 && e.pointerType === 'mouse') dImg.style.transformOrigin = ponto(e).map(v => Math.min(100, Math.max(0, v)) + '%').join(' '); });
-let pinca = null;
-lupa.addEventListener('touchstart', e => {
-  if (e.touches.length === 2) { const [a, b] = e.touches; pinca = { d: Math.hypot(a.clientX - b.clientX, a.clientY - b.clientY), z: escala, o: ponto(e, { clientX: (a.clientX + b.clientX) / 2, clientY: (a.clientY + b.clientY) / 2 }) }; }
-}, { passive: true });
-lupa.addEventListener('touchmove', e => {
-  if (pinca && e.touches.length === 2) { e.preventDefault(); const [a, b] = e.touches; zoom(pinca.z * Math.hypot(a.clientX - b.clientX, a.clientY - b.clientY) / pinca.d, ...pinca.o); }
-  else if (escala > 1 && e.touches.length === 1) { e.preventDefault(); dImg.style.transformOrigin = ponto(e, e.touches[0]).map(v => Math.min(100, Math.max(0, v)) + '%').join(' '); }
-}, { passive: false });
-lupa.addEventListener('touchend', () => { pinca = null; });
+
 
 mural.addEventListener('click', e => {
   const b = e.target.closest('button[data-i]');
@@ -265,7 +244,7 @@ dlg.addEventListener('keydown', e => {
 let x0 = null;
 dlg.addEventListener('touchstart', e => { x0 = e.touches.length === 1 ? e.touches[0].clientX : null; }, { passive: true });
 dlg.addEventListener('touchend', e => {
-  if (x0 === null || escala > 1 || pinca) { x0 = null; return; }
+  if (x0 === null) return;
   const dx = e.changedTouches[0].clientX - x0;
   if (Math.abs(dx) > 50) mostrar(idx + (dx < 0 ? 1 : -1));
   x0 = null;
