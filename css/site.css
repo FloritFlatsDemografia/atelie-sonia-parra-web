@@ -221,3 +221,36 @@ h1{margin:0}
 @media (max-width:860px){.pedir{padding:.45rem .65rem;font-size:.78rem}.pedir-look{margin-top:.55rem}.wa-flutuante span{display:none}.wa-flutuante{padding:.85rem}}
 .wa-flutuante{transition:opacity .3s,transform .3s}
 .wa-flutuante.escondido{opacity:0;transform:translateY(1rem);pointer-events:none}
+
+/* Destaques em negrito */
+strong{font-weight:500;color:inherit}
+.lema strong,.bancada-texto strong{color:var(--noite)}
+.bancada-texto strong{color:#F1F2F5}
+.encomendar li span strong{color:#F1F2F5}
+
+/* Buscador da galeria em destaque */
+.galeria{padding-top:0}
+.buscador{position:relative;margin:0 calc(-1*var(--mx)) clamp(1.6rem,4vh,2.6rem);padding:clamp(2.8rem,7vh,4.5rem) var(--mx) clamp(1.8rem,4vh,2.6rem);
+  background:var(--noite);color:var(--prata);border-bottom:1px solid var(--ouro)}
+.buscador h2{color:#F1F2F5;margin-bottom:.6rem}
+.buscador .galeria-topo{display:block;margin-bottom:1.6rem}
+.buscador-sub{margin:0;max-width:52ch;color:var(--prata-2);font-size:1.08rem}
+.buscador-sub strong{color:var(--ouro)}
+.buscador .busca{position:relative;max-width:46rem;margin:0 0 1.2rem}
+.busca-icone{position:absolute;left:1.3rem;top:50%;transform:translateY(-50%);color:var(--noite);pointer-events:none}
+.buscador .busca input{max-width:none;padding:1.15rem 1.4rem 1.15rem 3.4rem;font-size:1.12rem;border:1px solid var(--ouro);background:#fff}
+.buscador .busca input:focus{box-shadow:0 0 0 4px rgba(194,164,105,.3)}
+.buscador .salas{margin-bottom:1.1rem}
+.buscador .salas button{color:var(--prata);border-color:rgba(218,220,226,.28);font-size:.98rem;padding:.6rem 1.15rem}
+.buscador .salas button:hover{border-color:var(--ouro);color:#fff}
+.buscador .salas button sup{color:var(--prata-2)}
+.buscador .salas button[aria-selected="true"]{background:var(--ouro);border-color:var(--ouro);color:var(--noite);font-weight:500}
+.buscador .salas button[aria-selected="true"] sup{color:var(--noite)}
+.buscador .filtros{margin:0;padding:0;border:0}
+.buscador .filtros summary{color:var(--prata);border-color:var(--ouro)}
+.buscador .filtros legend{color:var(--prata-2)}
+.buscador .chip{color:var(--prata);border-color:rgba(218,220,226,.28)}
+.buscador .chip:hover{border-color:var(--ouro)}
+.buscador .chip sup{color:var(--prata-2)}
+.buscador .chip[aria-pressed="true"]{background:var(--ouro);border-color:var(--ouro);color:var(--noite)}
+.galeria > .contagem{margin:0 0 1.2rem;color:var(--cinza);font-size:.92rem}

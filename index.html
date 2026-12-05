@@ -12,7 +12,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Bodoni+Moda:ital,opsz,wght@0,6..96,400;0,6..96,500;1,6..96,400&family=Jost:wght@300;400;500&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="css/site.css?v=22">
+<link rel="stylesheet" href="css/site.css?v=23">
 </head>
 <body>
 
@@ -61,7 +61,7 @@
           <g clip-path="url(#clip-parra)"><rect class="brilho b2" x="-260" y="170" width="240" height="170" fill="url(#brilho-ouro)"/></g>
         </svg>
       </h1>
-      <p class="lema">Joias e objetos em alumínio, cortados, fundidos e polidos à mão, uma peça de cada vez.</p>
+      <p class="lema">Joias e objetos em alumínio, cortados, fundidos e <strong>polidos à mão</strong>, uma peça de cada vez.</p>
       <div class="acoes">
         <a class="botao botao-ouro" href="#galeria">Ver a galeria</a>
         <a class="botao botao-linha" data-wa href="#encomendar">Encomendar pelo WhatsApp</a>
@@ -70,19 +70,23 @@
   </section>
 
   <section id="galeria" class="galeria">
-    <div class="galeria-topo">
-      <h2>Galeria</h2>
-      <p class="contagem" aria-live="polite"></p>
+    <div class="buscador">
+      <div class="galeria-topo">
+        <h2>Galeria</h2>
+        <p class="buscador-sub">Encontre a sua peça entre <strong class="contagem-total">176 fotos</strong> do ateliê. Cada uma pode ser <strong>encomendada pelo WhatsApp</strong>.</p>
+      </div>
+      <div class="busca">
+        <label class="sr-only" for="busca">Buscar peça</label>
+        <svg class="busca-icone" viewBox="0 0 24 24" width="22" height="22" aria-hidden="true"><circle cx="11" cy="11" r="7" fill="none" stroke="currentColor" stroke-width="1.6"/><path d="M20 20l-4.2-4.2" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></svg>
+        <input id="busca" type="search" placeholder="Busque por coração, pérola, estrela, inicial…" autocomplete="off">
+      </div>
+      <div class="salas" role="tablist" aria-label="Tipo de peça"></div>
+      <details class="filtros">
+        <summary>Mais filtros: motivo, tom e detalhes<span class="filtros-ativos"></span></summary>
+        <div class="filtros-grupos"></div>
+      </details>
     </div>
-    <div class="busca">
-      <label class="sr-only" for="busca">Buscar peça</label>
-      <input id="busca" type="search" placeholder="Buscar: coração, pérola, estrela, inicial…" autocomplete="off">
-    </div>
-    <div class="salas" role="tablist" aria-label="Tipo de peça"></div>
-    <details class="filtros">
-      <summary>Mais filtros<span class="filtros-ativos"></span></summary>
-      <div class="filtros-grupos"></div>
-    </details>
+    <p class="contagem" aria-live="polite"></p>
     <div class="vazio" hidden>
       <p>Nenhuma peça com essa combinação.</p>
       <button type="button" class="botao botao-linha-escura limpar">Limpar filtros</button>
@@ -104,16 +108,16 @@
     </div>
     <div class="bancada-texto">
       <h2>A bancada</h2>
-      <p>O ateliê é uma bancada de ourives, uma serra de arco e muito alumínio. Sônia desenha cada peça, recorta, funde, lixa e dá o polimento ela mesma.</p>
-      <p>O alumínio é leve e aceita tanto o brilho de espelho quanto o acabamento escovado. Ao lado do metal entram pérolas, pedras, correntes douradas, cordões e, às vezes, cerâmica.</p>
+      <p>O ateliê é uma bancada de ourives, uma serra de arco e muito alumínio. <strong>Sônia desenha cada peça, recorta, funde, lixa e dá o polimento ela mesma.</strong></p>
+      <p>O alumínio é leve e aceita tanto o <strong>brilho de espelho</strong> quanto o <strong>acabamento escovado</strong>. Ao lado do metal entram pérolas, pedras, correntes douradas, cordões e, às vezes, cerâmica.</p>
     </div>
   </section>
 
   <section class="cuidados">
     <h2>Cuidados com a peça</h2>
     <div class="cuidados-texto">
-      <p>A joia de alumínio não descasca nem desbota como a bijuteria comum.</p>
-      <p>Para ela continuar como nova, evite produtos abrasivos ou químicos, perfume e creme. Para limpar, basta água e sabão. Não use palha de aço, que risca a peça.</p>
+      <p>A joia de alumínio <strong>não descasca nem desbota</strong> como a bijuteria comum.</p>
+      <p>Para ela continuar como nova, evite produtos abrasivos ou químicos, perfume e creme. Para limpar, basta <strong>água e sabão</strong>. <strong>Não use palha de aço</strong>, que risca a peça.</p>
     </div>
   </section>
 
@@ -121,8 +125,8 @@
     <h2>Como encomendar</h2>
     <ol>
       <li><b>Escolha a peça</b><span>Na galeria, toque em "Pedir esta peça" ou, nas fotos de modelo, em "Quero este look".</span></li>
-      <li><b>A mensagem já vai pronta</b><span>O WhatsApp abre com o número, o nome e o link da peça. Diga o tamanho do anel ou do bracelete, se for o caso.</span></li>
-      <li><b>Combine com a Sônia</b><span>Ela responde com valor, prazo e forma de entrega.</span></li>
+      <li><b>A mensagem já vai pronta</b><span>O WhatsApp abre com <strong>o número, o nome e o link da peça</strong>. Diga o tamanho do anel ou do bracelete, se for o caso.</span></li>
+      <li><b>Combine com a Sônia</b><span>Ela responde com <strong>valor, prazo e forma de entrega</strong>.</span></li>
     </ol>
     <a class="botao botao-ouro" data-wa href="#">Falar com a Sônia no WhatsApp</a>
     <p class="fone">ou ligue: +55 43 9141-5067</p>
@@ -153,6 +157,6 @@
 </dialog>
 
 <script src="js/obras.js?v=2"></script>
-<script src="js/site.js?v=11"></script>
+<script src="js/site.js?v=12"></script>
 </body>
 </html>

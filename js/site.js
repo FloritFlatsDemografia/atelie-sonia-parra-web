@@ -141,13 +141,16 @@ function montar(manter) {
   desenhar();
 }
 
+const filtrandoAgora = () => atual !== 'todas' || termo || ativos.size;
+document.querySelector('.contagem-total').textContent = `${OBRAS.length} fotos`;
+
 function desenhar() {
   visiveis = [];
   mural.className = 'mural grade';
   mural.innerHTML = celulas.slice(0, limite).map(([o, tipo]) => tipo === 'modelo' ? modelo(o) : peca(o)).join('');
   const total = celulas.length, falta = Math.max(0, total - limite);
   document.querySelector('.vazio').hidden = total > 0;
-  contagem.textContent = `${total} ${total === 1 ? 'foto' : 'fotos'}`;
+  contagem.innerHTML = filtrandoAgora() ? `<strong>${total}</strong> ${total === 1 ? 'peça encontrada' : 'peças encontradas'}` : `<strong>${total}</strong> fotos`;
   const mais = document.querySelector('.ver-mais');
   mais.hidden = falta === 0;
   mais.textContent = `Ver mais peças (${falta})`;
