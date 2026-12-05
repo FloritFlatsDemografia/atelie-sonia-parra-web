@@ -139,10 +139,15 @@ h1{font:400 clamp(4.6rem,13vw,11.5rem)/.82 var(--display);margin:0 0 2.2rem;lett
 }
 
 /* Grade quadrada: em "Tudo", modelo | peça | peça | modelo */
-.mural.grade{columns:auto;display:grid;grid-template-columns:repeat(4,1fr);gap:clamp(1.4rem,2.5vw,2.2rem) clamp(1rem,2vw,1.8rem);align-items:start}
-.mural.grade .peca{margin:0}
-.mural.grade .peca img{aspect-ratio:1;object-fit:cover}
-.mural.grade .modelo img{object-position:50% 35%}
+.mural{columns:auto}
+.grade{display:grid;grid-template-columns:repeat(4,1fr);gap:clamp(1.4rem,2.5vw,2.2rem) clamp(1rem,2vw,1.8rem);align-items:start}
+.grade .peca{margin:0}
+.grade .peca img{aspect-ratio:1;object-fit:cover}
+.grade .modelo img{object-position:50% 35%}
 @media (max-width:860px){
-  .mural.grade{grid-template-columns:1fr 1fr;gap:1.6rem .9rem}
+  .grade{grid-template-columns:1fr 1fr;gap:1.6rem .9rem}
 }
+.grade + .grade{margin-top:clamp(1.4rem,2.5vw,2.2rem)}
+/* Moldura dourada fina dentro das fotos de modelo */
+.grade .modelo button{position:relative}
+.grade .modelo button::after{content:'';position:absolute;inset:10px;border:1px solid var(--ouro);pointer-events:none}

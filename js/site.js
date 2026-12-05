@@ -66,9 +66,9 @@ function montar() {
       const pd = tirar(PAR[dir.id]) || proxima();
       html += modelo(esq) + peca(pe) + peca(pd) + modelo(dir);
     }
-    if (modelos.length % 2) html += modelo(modelos[modelos.length - 1]);
-    html += pecas.filter(o => !usadas.has(o.id)).map(peca).join('');
-    mural.innerHTML = html;
+    const sobra = modelos.length % 2 ? modelo(modelos[modelos.length - 1]) : '';
+    mural.className = 'mural';
+    mural.innerHTML = `<div class="grade salao">${html}</div><div class="grade">${sobra}${pecas.filter(o => !usadas.has(o.id)).map(peca).join('')}</div>`;
   }
   contagem.textContent = `${visiveis.length} ${visiveis.length === 1 ? 'foto' : 'fotos'}`;
 }
