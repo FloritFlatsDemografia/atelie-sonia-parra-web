@@ -1,10 +1,15 @@
 // Número do WhatsApp do ateliê, só dígitos com DDI 55 (ex.: '5543999999999').
 // Enquanto estiver vazio, os botões levam ao Instagram.
-const WHATSAPP = '';
+const WHATSAPP = '554391415067'; // +55 43 9141-5067 (Sônia)
 
 const IG = 'https://www.instagram.com/ateliesoniaparra/';
 const wa = texto => WHATSAPP ? `https://wa.me/${WHATSAPP}?text=${encodeURIComponent(texto)}` : IG;
 const pad = n => String(n).padStart(3, '0');
+const SITE = 'https://floritflatsdemografia.github.io/atelie-sonia-parra-web/';
+const msgPeca = o => o.s === 'corpo'
+  ? `Olá, Sônia! Gostei das peças que a modelo usa na foto Nº ${pad(o.n)} do site. Pode me passar valores e disponibilidade?\n${SITE}#p${pad(o.n)}`
+  : `Olá, Sônia! Quero encomendar a peça Nº ${pad(o.n)} – ${o.t}. Pode me passar valor e prazo?\n${SITE}#p${pad(o.n)}`;
+const ICONE_WA = '<svg viewBox="0 0 24 24" aria-hidden="true" width="16" height="16"><path fill="currentColor" d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2Zm0 18.2a8.2 8.2 0 0 1-4.2-1.2l-.3-.2-3 .8.8-2.9-.2-.3A8.2 8.2 0 1 1 12 20.2Zm4.5-6.1c-.2-.1-1.5-.7-1.7-.8s-.4-.1-.6.1-.6.8-.8 1-.3.2-.5.1a6.7 6.7 0 0 1-3.3-2.9c-.3-.4.2-.4.7-1.4a.5.5 0 0 0 0-.4l-.8-1.8c-.2-.5-.4-.4-.6-.4h-.5a1 1 0 0 0-.7.3 3 3 0 0 0-.9 2.2 5.2 5.2 0 0 0 1.1 2.7 11.8 11.8 0 0 0 4.5 4c1.7.7 2.3.8 3.2.6a2.7 2.7 0 0 0 1.8-1.2 2.2 2.2 0 0 0 .1-1.2c0-.1-.2-.2-.4-.3Z"/></svg>';
 
 const OBRAS = window.OBRAS.map((o, i) => ({ ...o, n: i + 1, f: window.slug(o.id) }));
 
@@ -70,12 +75,14 @@ const peca = o => `
         <img src="img/${o.f}-sm.webp" alt="${o.t}" loading="lazy" decoding="async">
       </button>
       <figcaption><b>${o.t}</b><small>Nº ${pad(o.n)}</small></figcaption>
+      <a class="pedir" href="${wa(msgPeca(o))}" target="_blank" rel="noopener">${ICONE_WA}Pedir esta peça</a>
     </figure>`;
 const modelo = o => `
     <figure class="peca modelo">
       <button type="button" data-i="${visiveis.push(o) - 1}" aria-label="Ampliar foto de modelo">
         <img src="img/${o.f}-sm.webp" alt="Peças do ateliê em uso" loading="lazy" decoding="async">
       </button>
+      <a class="pedir pedir-look" href="${wa(msgPeca(o))}" target="_blank" rel="noopener">${ICONE_WA}Quero este look</a>
     </figure>`;
 
 const grupos = document.querySelector('.filtros-grupos');
@@ -177,8 +184,9 @@ function mostrar(i) {
   cap.querySelector('b').textContent = o.t;
   cap.querySelector('span').textContent = o.m;
   const a = cap.querySelector('a');
-  a.href = wa(`Olá, Sônia! Vi no site a peça Nº ${pad(o.n)} (${o.t}) e gostaria de saber mais.`);
-  a.textContent = WHATSAPP ? 'Pedir pelo WhatsApp' : 'Pedir pelo Instagram';
+  a.href = wa(msgPeca(o));
+  a.innerHTML = ICONE_WA + (o.s === 'corpo' ? 'Quero este look' : 'Pedir pelo WhatsApp');
+  history.replaceState(null, '', '#p' + pad(o.n));
 }
 
 mural.addEventListener('click', e => {
@@ -210,9 +218,19 @@ document.querySelector('.faixa').innerHTML = VITRINE
   .map(c => `<img src="img/${window.slug(c)}-sm.webp" alt="Peças do ateliê em uso" loading="lazy">`).join('');
 
 document.querySelectorAll('[data-wa]').forEach(a => {
-  a.href = wa('Olá, Sônia! Vim pelo site do ateliê.');
+  a.href = wa('Olá, Sônia! Vim pelo site do ateliê e gostaria de encomendar uma peça.');
   a.target = '_blank'; a.rel = 'noopener';
 });
 
 document.getElementById('ano').textContent = new Date().getFullYear();
 montar();
+
+// Link direto para uma peça (#p012) abre a vista ampliada
+function abrirDoLink() {
+  const m = location.hash.match(/^#p(\d{3})$/); if (!m) return;
+  const o = OBRAS[+m[1] - 1]; if (!o) return;
+  let i = visiveis.indexOf(o); if (i < 0) i = visiveis.push(o) - 1;
+  mostrar(i); dlg.showModal();
+}
+dlg.addEventListener('close', () => { if (/^#p\d{3}$/.test(location.hash)) history.replaceState(null, '', location.pathname); });
+abrirDoLink();

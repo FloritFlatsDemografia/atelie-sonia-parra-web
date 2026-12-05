@@ -192,3 +192,18 @@ h1{margin:0 0 2.2rem}
 @media (max-width:860px){.filtros legend{float:none;width:100%;line-height:1.4}}
 .mais-wrap{text-align:center;margin-top:clamp(2rem,5vh,3rem)}
 .ver-mais{min-width:16rem}
+
+/* Compra pelo WhatsApp */
+.pedir{display:inline-flex;align-items:center;gap:.45rem;margin-top:.55rem;padding:.5rem .85rem;border:1px solid var(--ouro);
+  color:var(--grafite);text-decoration:none;font:400 .84rem/1 var(--sans);transition:background .2s,color .2s}
+.pedir svg{color:#1f8f4e;flex:none}
+.pedir:hover{background:var(--ouro);color:var(--noite)}
+.pedir:hover svg{color:var(--noite)}
+.pedir-look{margin-top:2.1rem}
+.vista .botao{display:inline-flex;align-items:center;gap:.5rem}
+.fone{margin:1rem 0 0;color:var(--prata-2);font-size:.9rem}
+.wa-flutuante{position:fixed;right:clamp(1rem,2.5vw,2rem);bottom:clamp(1rem,2.5vw,2rem);z-index:20;display:flex;align-items:center;gap:.5rem;
+  padding:.8rem 1.1rem .8rem .9rem;border-radius:999px;background:#1f8f4e;color:#fff;text-decoration:none;font:500 .95rem/1 var(--sans);
+  box-shadow:0 10px 24px -10px rgba(18,22,40,.55)}
+.wa-flutuante:hover{background:#18763f}
+@media (max-width:860px){.pedir{padding:.45rem .65rem;font-size:.78rem}.pedir-look{margin-top:.55rem}.wa-flutuante span{display:none}.wa-flutuante{padding:.85rem}}
