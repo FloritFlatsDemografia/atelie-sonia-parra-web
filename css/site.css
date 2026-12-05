@@ -22,30 +22,30 @@ h2{font:400 clamp(2.4rem,5.5vw,4.2rem)/1 var(--display);margin:0 0 1.6rem;letter
 
 /* topo */
 .topo{position:sticky;top:0;z-index:10;display:flex;justify-content:space-between;align-items:baseline;gap:1rem;
-  padding:1.1rem var(--mx);background:color-mix(in srgb,var(--noite) 88%,transparent);backdrop-filter:blur(8px)}
+  padding:1.1rem var(--mx);background:#fff;color:var(--noite);border-bottom:1px solid rgba(18,22,40,.06)}
 .marca{font:400 1.2rem/1 var(--display);text-decoration:none;letter-spacing:.01em}
 .topo nav{display:flex;gap:clamp(1rem,3vw,2.4rem);font-size:.92rem}
-.topo nav a{text-decoration:none;color:var(--prata-2)}
-.topo nav a:hover{color:var(--prata)}
+.topo nav a{text-decoration:none;color:var(--cinza)}
+.topo nav a:hover{color:var(--noite)}
 
 /* abertura */
 .abertura{position:relative;display:grid;grid-template-columns:1fr minmax(300px,.85fr);align-items:center;gap:2rem;
-  min-height:calc(100svh - 3.6rem);padding:2rem var(--mx) 4rem;overflow:hidden}
+  min-height:calc(100svh - 3.6rem);padding:2rem var(--mx) 4rem;overflow:hidden;background:#fff;color:var(--noite)}
 .abertura-texto{position:relative;z-index:2}
 .sobre-nome{margin:0 0 .6rem;color:var(--ouro);font:400 1.05rem/1 var(--sans);letter-spacing:.06em}
-h1{font:400 clamp(4.6rem,13vw,11.5rem)/.82 var(--display);margin:0 0 2.2rem;letter-spacing:-.035em;color:#F1F2F5}
-.lema{max-width:30ch;margin:0 0 2.6rem;color:var(--prata-2);font-size:1.12rem}
+h1{font:400 clamp(4.6rem,13vw,11.5rem)/.82 var(--display);margin:0 0 2.2rem;letter-spacing:-.035em;color:var(--noite)}
+.lema{max-width:30ch;margin:0 0 2.6rem;color:var(--cinza);font-size:1.12rem}
 .acoes{display:flex;flex-wrap:wrap;gap:.8rem}
 .retrato{margin:0;align-self:end;justify-self:end;width:min(100%,560px);
   -webkit-mask-image:linear-gradient(to bottom,#000 45%,transparent 88%);mask-image:linear-gradient(to bottom,#000 45%,transparent 88%)}
-.retrato img{width:100%;opacity:.85;animation:aparece 2.4s ease-out both}
-@keyframes aparece{from{opacity:0;clip-path:inset(0 0 100% 0)}to{opacity:.85;clip-path:inset(0 0 0 0)}}
+.retrato img{width:100%;animation:aparece 2.4s ease-out both}
+@keyframes aparece{from{opacity:0;clip-path:inset(0 0 100% 0)}to{opacity:1;clip-path:inset(0 0 0 0)}}
 
 .botao{display:inline-block;padding:.9rem 1.7rem;text-decoration:none;font:400 .95rem/1 var(--sans);letter-spacing:.02em;
   border:1px solid var(--ouro);transition:background .25s,color .25s}
 .botao-ouro{background:var(--ouro);color:var(--noite)}
 .botao-ouro:hover{background:transparent;color:var(--ouro)}
-.botao-linha{color:var(--prata)}
+.botao-linha{color:var(--noite)}
 .botao-linha:hover{background:var(--ouro);color:var(--noite)}
 
 /* galeria (parede clara) */
@@ -122,7 +122,7 @@ h1{font:400 clamp(4.6rem,13vw,11.5rem)/.82 var(--display);margin:0 0 2.2rem;lett
 @media (max-width:860px){
   .topo nav a:not(:first-child){display:none}
   .abertura{grid-template-columns:1fr;min-height:0;padding-top:1rem}
-  .retrato{position:absolute;right:-18%;top:0;width:95%;opacity:.45;z-index:1}
+  .retrato{position:absolute;right:-18%;top:0;width:95%;opacity:.3;z-index:1}
   .abertura-texto{padding-top:38vh}
   .mural{columns:2;column-gap:.9rem}
   .peca figcaption{flex-direction:column;gap:0}
