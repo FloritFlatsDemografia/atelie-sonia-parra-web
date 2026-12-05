@@ -37,7 +37,7 @@ h1{font:400 clamp(4.6rem,13vw,11.5rem)/.82 var(--display);margin:0 0 2.2rem;lett
 .lema{max-width:30ch;margin:0 0 2.6rem;color:var(--prata-2);font-size:1.12rem}
 .acoes{display:flex;flex-wrap:wrap;gap:.8rem}
 .retrato{margin:0;align-self:end;justify-self:end;width:min(100%,560px);
-  -webkit-mask-image:linear-gradient(to bottom,#000 55%,transparent 98%);mask-image:linear-gradient(to bottom,#000 55%,transparent 98%)}
+  -webkit-mask-image:linear-gradient(to bottom,#000 45%,transparent 88%);mask-image:linear-gradient(to bottom,#000 45%,transparent 88%)}
 .retrato img{width:100%;opacity:.85;animation:aparece 2.4s ease-out both}
 @keyframes aparece{from{opacity:0;clip-path:inset(0 0 100% 0)}to{opacity:.85;clip-path:inset(0 0 0 0)}}
 
