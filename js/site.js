@@ -7,6 +7,38 @@ const wa = texto => WHATSAPP ? `https://wa.me/${WHATSAPP}?text=${encodeURICompon
 const pad = n => String(n).padStart(3, '0');
 
 const OBRAS = window.OBRAS.map((o, i) => ({ ...o, n: i + 1, f: window.slug(o.id) }));
+
+// Etiquetas para os filtros (pensadas em quem chega para comprar)
+const DOURADO = new Set('DgPogWukTHt Df28iASo-zN DfKb-YSER6l DO8-f4JEdRo DFiSUZ_xpJB DFiSlCiRq5J C2nvDUEReso C2ixcRdN5e5 C2ixZmINlhD DfcilFIEamh DJh5ry0RzES Dgd_70xIFZo DQWdoxhkZf8 DQWdhFrEQ_g DQWda00kX0S DMMEXSwR9W3 DH_wdmMxDHo DH9ovmRxH_S DH9lT30xMHT DHelQ1sRykh DHef-DoRPpM DFlFUIBxqyY DFfMmbhR-yD DDAH_qeRDxy DC906rlRFZA DBZx9FERKYi DBXBg_JxhTL DBNHL7cREQ7 DAg-97_R2zm DAf31hHRiNp DAb83JfR7fh DAlw-5ERJ2e C-3gy5ZRYDj C-z7TiGRUlt C-xJHgtxUR5 C6G_6DIgDEf C4tox_9xMyb C3IwyV5xaC_ C2iyPybt7vl C2iyNnlNkHv C2iyDDMNapf C2iyAptNxIb Cw2JXMMulM5 DJBsX_NxwOS Cv8hdRnNhu7 DgIPsRcx3kp'.split(' '));
+const PEROLAS = new Set('Df28iASo-zN DQWdoxhkZf8 DAlw-5ERJ2e C-3gy5ZRYDj C2iyPybt7vl C2iyAptNxIb Dgd_70xIFZo DDAG11-Rfqw CaXaYQOuzCa Cv8hdRnNhu7 DQWda00kX0S'.split(' '));
+const PEDRAS = new Set('C6G_6DIgDEf CrHVp6AuGMV'.split(' '));
+const PERSONAL = new Set('Dgd_70xIFZo DQWdoxhkZf8 C2iyAptNxIb C-z7TiGRUlt DJh55zlR6jg DMIVndVRjgE DCCTnH3R20S DCCwi8sRRBM'.split(' '));
+const MOTIVOS = [
+  ['coracao', 'Coração', /cora[cç][aã]o/i],
+  ['estrela', 'Estrela', /estrela(?!-do-mar)/i],
+  ['natureza', 'Flores e folhas', /flor|folha|rosa|borboleta|p[aá]ssaro|andorinha|costela|pl[aá]tano|org[aâ]nic|bichinho|macaquinho/i],
+  ['mar', 'Mar', /concha|b[uú]zio|cavalo|estrela-do-mar|caracol|baleia|sereia|onda|rio/i],
+  ['fe', 'Fé', /anjo|divino|aparecida|nossa senhora|s[aã]o bento|perp[eé]tuo|f[eé] e amor|gratid[aã]o/i],
+  ['geo', 'Formas geométricas', /quadrad|hex[aá]gono|hept[aá]gono|fatia|leque|arco|c[ií]rculo|elo|[oó]rbita|disco|aro|janela|gota|lua|meia-lua|sinete|frestas|escultura|esfera|liso|largos|torcid/i],
+  ['letras', 'Letras e frases', /inicial|amor|frase|gravad|gratid[aã]o|f[eé] e amor/i]
+];
+const sem = t => t.normalize('NFD').replace(/[̀-ͯ]/g, '').toLowerCase();
+OBRAS.forEach(o => {
+  o.tags = new Set();
+  MOTIVOS.forEach(([id, , re]) => { if (re.test(o.t) || (id === 'fe' && o.s === 'sacra')) o.tags.add(id); });
+  if (DOURADO.has(o.id)) o.tags.add('dourado'); else if (o.s !== 'ceramica' && o.s !== 'corpo') o.tags.add('prata');
+  if (PEROLAS.has(o.id) || /p[eé]rola/i.test(o.t)) o.tags.add('perolas');
+  if (PEDRAS.has(o.id)) o.tags.add('pedras');
+  if (PERSONAL.has(o.id)) o.tags.add('personal');
+  o.busca = sem([o.t, o.m, o.s, ...[...o.tags].map(t => (MOTIVOS.find(m => m[0] === t) || [, t])[1])].join(' '));
+});
+const GRUPOS = [
+  ['Motivo', MOTIVOS.map(([id, nome]) => [id, nome])],
+  ['Tom', [['prata', 'Só alumínio'], ['dourado', 'Alumínio e dourado']]],
+  ['Detalhes', [['perolas', 'Com pérolas'], ['pedras', 'Com pedras'], ['personal', 'Personalizável']]]
+];
+const ativos = new Set();
+let termo = '';
 const NOME = Object.fromEntries(window.SALAS.map(s => [s.id, s.nome]));
 
 const salasEl = document.querySelector('.salas');
@@ -46,12 +78,42 @@ const modelo = o => `
       </button>
     </figure>`;
 
+const grupos = document.querySelector('.filtros-grupos');
+grupos.innerHTML = GRUPOS.map(([titulo, ops]) => `
+  <fieldset><legend>${titulo}</legend>${ops.map(([id, nome]) =>
+    `<button type="button" class="chip" data-tag="${id}" aria-pressed="false">${nome}<sup>${OBRAS.filter(o => o.tags.has(id)).length}</sup></button>`).join('')}</fieldset>`).join('');
+grupos.addEventListener('click', e => {
+  const b = e.target.closest('[data-tag]'); if (!b) return;
+  const t = b.dataset.tag;
+  ativos.has(t) ? ativos.delete(t) : ativos.add(t);
+  b.setAttribute('aria-pressed', ativos.has(t));
+  montar();
+});
+document.getElementById('busca').addEventListener('input', e => { termo = sem(e.target.value.trim()); montar(); });
+document.querySelector('.limpar').addEventListener('click', () => {
+  ativos.clear(); termo = ''; document.getElementById('busca').value = '';
+  grupos.querySelectorAll('[data-tag]').forEach(b => b.setAttribute('aria-pressed', 'false'));
+  atual = 'todas'; salasEl.querySelectorAll('button').forEach(x => x.setAttribute('aria-selected', x.dataset.sala === 'todas'));
+  montar();
+});
+const passa = o => {
+  if (atual !== 'todas' && o.s !== atual) return false;
+  if (termo && !termo.split(/\s+/).every(p => o.busca.includes(p))) return false;
+  // dentro do mesmo grupo vale qualquer um; entre grupos, todos
+  return GRUPOS.every(([, ops]) => { const sel = ops.map(x => x[0]).filter(x => ativos.has(x)); return !sel.length || sel.some(x => o.tags.has(x)); });
+};
+
 function montar() {
   visiveis = [];
   mural.className = 'mural grade';
-  if (atual !== 'todas') {
-    mural.innerHTML = OBRAS.filter(o => o.s === atual).map(peca).join('');
+  const filtrando = termo || ativos.size;
+  document.querySelector('.filtros-ativos').textContent = ativos.size ? ` (${ativos.size})` : '';
+  if (atual !== 'todas' || filtrando) {
+    const lista = OBRAS.filter(o => passa(o) && (atual === 'corpo' || o.s !== 'corpo'));
+    mural.innerHTML = lista.map(peca).join('');
+    document.querySelector('.vazio').hidden = lista.length > 0;
   } else {
+    document.querySelector('.vazio').hidden = true;
     // Cada linha: modelo | peça que ela usa | peça que a outra usa | modelo
     const porId = Object.fromEntries(OBRAS.map(o => [o.id, o]));
     const modelos = OBRAS.filter(o => o.s === 'corpo');

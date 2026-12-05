@@ -12,7 +12,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Bodoni+Moda:ital,opsz,wght@0,6..96,400;0,6..96,500;1,6..96,400&family=Jost:wght@300;400;500&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="css/site.css?v=10">
+<link rel="stylesheet" href="css/site.css?v=11">
 </head>
 <body>
 
@@ -68,7 +68,19 @@
       <h2>Galeria</h2>
       <p class="contagem" aria-live="polite"></p>
     </div>
-    <div class="salas" role="tablist" aria-label="Filtrar por tipo de peça"></div>
+    <div class="busca">
+      <label class="sr-only" for="busca">Buscar peça</label>
+      <input id="busca" type="search" placeholder="Buscar: coração, pérola, estrela, inicial…" autocomplete="off">
+    </div>
+    <div class="salas" role="tablist" aria-label="Tipo de peça"></div>
+    <details class="filtros">
+      <summary>Mais filtros<span class="filtros-ativos"></span></summary>
+      <div class="filtros-grupos"></div>
+    </details>
+    <div class="vazio" hidden>
+      <p>Nenhuma peça com essa combinação.</p>
+      <button type="button" class="botao botao-linha-escura limpar">Limpar filtros</button>
+    </div>
     <div class="mural"></div>
   </section>
 
@@ -131,6 +143,6 @@
 </dialog>
 
 <script src="js/obras.js?v=2"></script>
-<script src="js/site.js?v=5"></script>
+<script src="js/site.js?v=6"></script>
 </body>
 </html>

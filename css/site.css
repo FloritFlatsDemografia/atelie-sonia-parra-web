@@ -163,3 +163,30 @@ h1{margin:0 0 2.2rem}
 /* Moldura dourada fina dentro das fotos de modelo */
 .grade .modelo button{position:relative}
 .grade .modelo button::after{content:'';position:absolute;inset:10px;border:1px solid var(--ouro);pointer-events:none}
+
+/* Busca e filtros */
+.busca{margin:0 0 1rem}
+.busca input{width:100%;max-width:34rem;padding:.85rem 1.1rem;border:1px solid var(--linha-clara);background:#fff;color:var(--grafite);
+  font:300 1rem/1.2 var(--sans);border-radius:999px;outline:none}
+.busca input:focus{border-color:var(--ouro);box-shadow:0 0 0 3px rgba(194,164,105,.18)}
+.galeria .salas{border-bottom:0;padding-bottom:0;margin-bottom:.8rem}
+.filtros{margin:0 0 clamp(2rem,5vh,3rem);padding-bottom:1.2rem;border-bottom:1px solid var(--linha-clara)}
+.filtros summary{cursor:pointer;display:inline-block;font:400 .92rem/1 var(--sans);color:var(--grafite);padding:.45rem 0;list-style:none;
+  border-bottom:1px solid var(--ouro)}
+.filtros summary::-webkit-details-marker{display:none}
+.filtros summary::after{content:' +';color:var(--ouro)}
+.filtros[open] summary::after{content:' –'}
+.filtros-ativos{color:var(--ouro)}
+.filtros-grupos{display:grid;gap:1rem;margin-top:1.2rem}
+.filtros fieldset{border:0;margin:0;padding:0;display:flex;flex-wrap:wrap;gap:.45rem;align-items:center}
+.filtros legend{float:left;width:7.5rem;font:400 .85rem/2.2 var(--sans);color:var(--cinza)}
+.chip{all:unset;cursor:pointer;padding:.42rem .9rem;border:1px solid var(--linha-clara);border-radius:999px;font:400 .86rem/1 var(--sans);color:var(--grafite)}
+.chip sup{font-size:.65rem;margin-left:.25rem;color:var(--cinza)}
+.chip:hover{border-color:var(--grafite)}
+.chip[aria-pressed="true"]{background:var(--ouro);border-color:var(--ouro);color:var(--noite)}
+.chip[aria-pressed="true"] sup{color:var(--noite)}
+.chip:focus-visible{outline:2px solid var(--ouro);outline-offset:2px}
+.vazio{padding:3rem 0;text-align:center;color:var(--cinza)}
+.botao-linha-escura{color:var(--grafite);background:transparent;cursor:pointer}
+.botao-linha-escura:hover{background:var(--ouro);color:var(--noite)}
+@media (max-width:860px){.filtros legend{float:none;width:100%;line-height:1.4}}
