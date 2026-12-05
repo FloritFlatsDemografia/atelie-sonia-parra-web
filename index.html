@@ -12,7 +12,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Bodoni+Moda:ital,opsz,wght@0,6..96,400;0,6..96,500;1,6..96,400&family=Jost:wght@300;400;500&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="css/site.css?v=9">
+<link rel="stylesheet" href="css/site.css?v=10">
 </head>
 <body>
 
@@ -30,7 +30,28 @@
   <section class="abertura">
     <div class="abertura-texto">
       <p class="sobre-nome">Ateliê</p>
-      <h1>Sônia<br>Parra</h1>
+      <h1 class="nome"><span class="sr-only">Sônia Parra</span>
+        <svg class="nome-svg" viewBox="0 0 560 330" aria-hidden="true">
+          <defs>
+            <linearGradient id="brilho" x1="0" x2="1" y1="0" y2="0">
+              <stop offset="0" stop-color="#fff" stop-opacity="0"/>
+              <stop offset=".5" stop-color="#E9ECF2" stop-opacity=".95"/>
+              <stop offset="1" stop-color="#fff" stop-opacity="0"/>
+            </linearGradient>
+            <clipPath id="nome-clip">
+              <text x="0" y="132">Sônia</text>
+              <text x="0" y="300">Parra</text>
+            </clipPath>
+          </defs>
+          <g class="traco">
+            <text x="0" y="132">Sônia</text>
+            <text x="0" y="300">Parra</text>
+          </g>
+          <g clip-path="url(#nome-clip)">
+            <rect class="brilho" x="-220" y="0" width="200" height="330" fill="url(#brilho)"/>
+          </g>
+        </svg>
+      </h1>
       <p class="lema">Joias e objetos em alumínio, cortados, fundidos e polidos à mão, uma peça de cada vez.</p>
       <div class="acoes">
         <a class="botao botao-ouro" href="#galeria">Ver a galeria</a>
