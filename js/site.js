@@ -242,3 +242,25 @@ abrirDoLink();
 const flut = document.querySelector('.wa-flutuante');
 new IntersectionObserver(([e]) => flut.classList.toggle('escondido', e.isIntersecting), { threshold: .25 })
   .observe(document.querySelector('.abertura'));
+
+// Para presentear
+const PRESENTE = ['C2iyAptNxIb', 'C-z7TiGRUlt', 'DCCwi8sRRBM', 'C2iybu2tHyD', 'DMIVndVRjgE', 'DgPogWukTHt'];
+document.querySelector('.presente-pecas').innerHTML = PRESENTE.map(id => {
+  const o = OBRAS.find(x => x.id === id); if (!o) return '';
+  const msg = `Olá, Sônia! Quero a peça Nº ${pad(o.n)} – ${o.t} para presente. Pode me ajudar?\n${SITE}#p${pad(o.n)}`;
+  return `<a class="presente-peca" href="${wa(msg)}" target="_blank" rel="noopener">
+    <img src="img/${o.f}-sm.webp" alt="${o.t}" loading="lazy"><span>${o.t}</span><small>Pedir para presente</small></a>`;
+}).join('');
+document.querySelector('[data-presente]').href = wa('Olá, Sônia! Quero uma peça do ateliê para dar de presente. Pode me ajudar a escolher?');
+document.querySelector('[data-presente]').target = '_blank';
+
+// Guia de aro: no padrão brasileiro o número do aro ≈ volta do dedo em mm − 40
+const aroIn = document.getElementById('aro-mm'), aroOut = document.querySelector('.aro-res b'), aroPedir = document.querySelector('.aro-pedir');
+const calcAro = () => {
+  const mm = parseFloat(String(aroIn.value).replace(',', '.'));
+  const ok = mm >= 40 && mm <= 80;
+  const n = ok ? Math.round(mm - 40) : null;
+  aroOut.textContent = ok ? n : '—';
+  aroPedir.href = wa(ok ? `Olá, Sônia! Medi meu dedo: ${mm} mm, aro ${n}. Quero encomendar um anel.` : 'Olá, Sônia! Quero encomendar um anel e preciso de ajuda com o tamanho.');
+};
+aroIn.addEventListener('input', calcAro); calcAro();
