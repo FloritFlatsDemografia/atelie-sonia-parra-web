@@ -103,17 +103,18 @@ const passa = o => {
   return GRUPOS.every(([, ops]) => { const sel = ops.map(x => x[0]).filter(x => ativos.has(x)); return !sel.length || sel.some(x => o.tags.has(x)); });
 };
 
-function montar() {
-  visiveis = [];
-  mural.className = 'mural grade';
+const LOTE = 12;
+let limite = LOTE;
+let celulas = [];
+
+function montar(manter) {
+  if (!manter) limite = LOTE;
   const filtrando = termo || ativos.size;
   document.querySelector('.filtros-ativos').textContent = ativos.size ? ` (${ativos.size})` : '';
+  celulas = [];
   if (atual !== 'todas' || filtrando) {
-    const lista = OBRAS.filter(o => passa(o) && (atual === 'corpo' || o.s !== 'corpo'));
-    mural.innerHTML = lista.map(peca).join('');
-    document.querySelector('.vazio').hidden = lista.length > 0;
+    OBRAS.filter(o => passa(o) && (atual === 'corpo' || o.s !== 'corpo')).forEach(o => celulas.push([o, 'peca']));
   } else {
-    document.querySelector('.vazio').hidden = true;
     // Cada linha: modelo | peça que ela usa | peça que a outra usa | modelo
     const porId = Object.fromEntries(OBRAS.map(o => [o.id, o]));
     const modelos = OBRAS.filter(o => o.s === 'corpo');
@@ -121,19 +122,37 @@ function montar() {
     const pecas = OBRAS.filter(o => o.s !== 'corpo');
     const tirar = id => { const o = porId[id]; if (!o || usadas.has(id)) return null; usadas.add(id); return o; };
     const proxima = () => { const o = pecas.find(x => !usadas.has(x.id) && !Object.values(PAR).includes(x.id)) || pecas.find(x => !usadas.has(x.id)); if (o) usadas.add(o.id); return o; };
-    let html = '';
     for (let i = 0; i + 1 < modelos.length; i += 2) {
       const esq = modelos[i], dir = modelos[i + 1];
       const pe = tirar(PAR[esq.id]) || proxima();
       const pd = tirar(PAR[dir.id]) || proxima();
-      html += modelo(esq) + peca(pe) + peca(pd) + modelo(dir);
+      celulas.push([esq, 'modelo'], [pe, 'peca'], [pd, 'peca'], [dir, 'modelo']);
     }
-    const sobra = modelos.length % 2 ? modelo(modelos[modelos.length - 1]) : '';
-    mural.className = 'mural';
-    mural.innerHTML = `<div class="grade salao">${html}</div><div class="grade">${sobra}${pecas.filter(o => !usadas.has(o.id)).map(peca).join('')}</div>`;
+    if (modelos.length % 2) celulas.push([modelos[modelos.length - 1], 'modelo']);
+    pecas.filter(o => !usadas.has(o.id)).forEach(o => celulas.push([o, 'peca']));
   }
-  contagem.textContent = `${visiveis.length} ${visiveis.length === 1 ? 'foto' : 'fotos'}`;
+  desenhar();
 }
+
+function desenhar() {
+  visiveis = [];
+  mural.className = 'mural grade';
+  mural.innerHTML = celulas.slice(0, limite).map(([o, tipo]) => tipo === 'modelo' ? modelo(o) : peca(o)).join('');
+  const total = celulas.length, falta = Math.max(0, total - limite);
+  document.querySelector('.vazio').hidden = total > 0;
+  contagem.textContent = `${total} ${total === 1 ? 'foto' : 'fotos'}`;
+  const mais = document.querySelector('.ver-mais');
+  mais.hidden = falta === 0;
+  mais.textContent = `Ver mais peças (${falta})`;
+}
+
+document.querySelector('.ver-mais').addEventListener('click', () => {
+  const primeira = mural.children.length;
+  limite += LOTE;
+  desenhar();
+  const alvo = mural.children[primeira]?.querySelector('button');
+  if (alvo) alvo.focus({ preventScroll: true });
+});
 
 salasEl.addEventListener('click', e => {
   const b = e.target.closest('button');
