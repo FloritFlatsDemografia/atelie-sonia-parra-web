@@ -265,3 +265,12 @@ aroIn.addEventListener('input', calcAro); calcAro();
 window.addEventListener('popstate', () => { if (dlg.open) dlg.close(); });
 dlg.addEventListener('cancel', e => { if (history.state && history.state.vista) { e.preventDefault(); history.back(); } });
 dlg.querySelector('.fechar').onclick = () => { if (history.state && history.state.vista) history.back(); else dlg.close(); };
+
+// Intro: some ao terminar ou com um toque
+const intro = document.getElementById('intro');
+if (intro && !document.documentElement.classList.contains('sem-intro')) {
+  const fecha = () => intro.classList.add('fim');
+  intro.addEventListener('animationend', e => { if (e.animationName === 'abre') fecha(); });
+  intro.addEventListener('click', fecha);
+  setTimeout(fecha, 2600);
+}
