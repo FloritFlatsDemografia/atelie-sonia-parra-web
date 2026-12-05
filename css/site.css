@@ -252,7 +252,7 @@ strong{font-weight:500;color:inherit}
 .galeria > .contagem{margin:0 0 1.2rem;color:var(--cinza);font-size:.92rem}
 
 /* Para presentear */
-.presente{position:relative;padding:clamp(4.5rem,11vh,7rem) var(--mx);background:radial-gradient(120% 90% at 85% 0%,rgba(194,164,105,.14) 0%,var(--noite) 55%);
+.presente{position:relative;padding:clamp(4.5rem,11vh,7rem) var(--mx);background:radial-gradient(70% 70% at 85% 0%,rgba(194,164,105,.12),transparent 70%),var(--noite);
   border-top:1px solid var(--ouro);border-bottom:1px solid var(--ouro);overflow:hidden}
 .presente::before{content:'';position:absolute;inset:clamp(.8rem,1.6vw,1.4rem);border:1px solid rgba(194,164,105,.35);pointer-events:none}
 .presente-cab{position:relative;max-width:46rem;margin:0 auto 3rem;text-align:center}
