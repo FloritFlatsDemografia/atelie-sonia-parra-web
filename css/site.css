@@ -571,3 +571,17 @@ main{overflow-x:clip}
 .embrulho-nota{margin:.2rem 0 0;font-size:.8rem;color:var(--cinza);text-align:center}
 @media (max-width:760px){.embrulho[open]{grid-template-columns:1fr}.embrulho-palco{min-height:300px}}
 @media (prefers-reduced-motion:reduce){.embrulho.aberta .caixa-tampa,.embrulho.aberta .caixa-joia,.embrulho.aberta .caixa-base{animation:none}.embrulho .caixa-tampa{display:none}.embrulho .caixa-joia{opacity:1;transform:translateY(-150px)}}
+
+/* Anel 3D na seção do aro */
+.anel3d{display:none;margin:0;grid-column:1;grid-row:1;position:relative;align-self:stretch}
+.tem-3d .anel3d{display:grid;place-items:center}
+.tem-3d .aro-foto{display:none}
+.anel3d canvas{width:100%;aspect-ratio:1;max-width:520px;cursor:grab;touch-action:pan-y;
+  background:radial-gradient(closest-side,rgba(255,255,255,.55),transparent 75%)}
+.anel3d canvas.segurando{cursor:grabbing}
+.anel3d figcaption{display:grid;justify-items:center;gap:.15rem;margin-top:-3.5rem;text-align:center}
+.anel3d b{font:400 1.25rem/1.2 var(--display);color:var(--noite)}
+.anel3d span{font-size:.82rem;color:var(--cinza);letter-spacing:.03em;transition:opacity var(--base)}
+.anel3d span::before{content:'↻ '}
+.anel3d.tocado span{opacity:.35}
+@media (max-width:860px){.tem-3d .anel3d{grid-column:1;grid-row:auto;padding-top:2rem}.anel3d canvas{max-width:340px}}

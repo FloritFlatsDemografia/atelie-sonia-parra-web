@@ -18,7 +18,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Bodoni+Moda:ital,opsz,wght@0,6..96,400;0,6..96,500;1,6..96,400&family=Jost:wght@300;400;500&family=Italianno&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="css/site.css?v=52">
+<link rel="stylesheet" href="css/site.css?v=53">
 <script>document.documentElement.classList.add('js');try{if(sessionStorage.getItem('intro')||matchMedia('(prefers-reduced-motion: reduce)').matches)document.documentElement.classList.add('sem-intro');else{sessionStorage.setItem('intro','1');document.documentElement.classList.add('com-intro')}}catch(e){document.documentElement.classList.add('sem-intro')}</script>
 </head>
 <body>
@@ -167,6 +167,10 @@
 
   <section id="aro" class="aro">
     <img class="aro-foto" src="img/aro-fundo.webp" alt="" aria-hidden="true" loading="lazy">
+    <figure class="anel3d" aria-label="Anel Aro aberto em 3D. Arraste para girar.">
+      <canvas></canvas>
+      <figcaption><b>Anel Aro aberto</b><span>Arraste para girar</span></figcaption>
+    </figure>
     <div class="aro-texto">
       <h2>Qual é o seu aro?</h2>
       <p>Descubra o tamanho do anel em casa, em <strong>dois minutos</strong>.</p>
@@ -276,5 +280,6 @@
 
 <script src="js/obras.js?v=2"></script>
 <script src="js/site.js?v=28"></script>
+<script src="js/anel3d.js?v=2"></script>
 </body>
 </html>
