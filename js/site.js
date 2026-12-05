@@ -234,3 +234,8 @@ function abrirDoLink() {
 }
 dlg.addEventListener('close', () => { if (/^#p\d{3}$/.test(location.hash)) history.replaceState(null, '', location.pathname); });
 abrirDoLink();
+
+// Botão flutuante só aparece depois da abertura (lá já há botões de pedido)
+const flut = document.querySelector('.wa-flutuante');
+new IntersectionObserver(([e]) => flut.classList.toggle('escondido', e.isIntersecting), { threshold: .25 })
+  .observe(document.querySelector('.abertura'));
