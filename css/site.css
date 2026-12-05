@@ -479,3 +479,11 @@ strong{font-weight:500;color:inherit}
 .ver-tudo{all:unset;cursor:pointer;display:block;margin:2rem auto 0;padding-bottom:.2rem;border-bottom:1px solid var(--ouro);color:var(--noite);font-size:1rem}
 .ver-tudo:hover{color:var(--ouro)}
 @media (max-width:700px){.portas-grade{grid-template-columns:1fr 1fr}.porta{aspect-ratio:4/5}.porta span{flex-direction:column;gap:.2rem;padding-top:2.5rem}}
+
+/* Abertura: brincos Disco ao fundo, bem transparentes, fundidos no branco */
+main{overflow-x:clip}
+.abertura{position:relative;isolation:isolate}
+.abertura::after{content:'';position:absolute;z-index:-1;top:0;bottom:0;right:calc(50% - 50vw);width:48vw;pointer-events:none;
+  background:url(../img/dgipsrcx3kp.webp) center/cover no-repeat;opacity:.22;mix-blend-mode:multiply;filter:grayscale(.15) brightness(1.12) contrast(1.15);
+  -webkit-mask:radial-gradient(closest-side,#000 55%,transparent);mask:radial-gradient(closest-side,#000 55%,transparent)}
+@media (max-width:860px){.abertura::after{width:110vw;opacity:.14;top:auto;height:70%}}
