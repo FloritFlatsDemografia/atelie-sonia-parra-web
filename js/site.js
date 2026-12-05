@@ -245,7 +245,7 @@ document.querySelector('.presente-pecas').innerHTML = PRESENTE.map(id => {
   const o = OBRAS.find(x => x.id === id); if (!o) return '';
   const msg = `Olá, Sônia! Quero a peça Nº ${pad(o.n)} – ${o.t} para presente. Pode me ajudar?\n${SITE}#p${pad(o.n)}`;
   return `<a class="presente-peca" href="${wa(msg)}" target="_blank" rel="noopener">
-    <img src="img/${o.f}-sm.webp" alt="${o.t}" loading="lazy"><span>${o.t}</span><small>Pedir para presente</small></a>`;
+    <span class="foto"><img src="img/${o.f}.webp" alt="${o.t}" loading="lazy"><em>Pedir para presente</em></span><span class="nome">${o.t}</span></a>`;
 }).join('');
 document.querySelector('[data-presente]').href = wa('Olá, Sônia! Quero uma peça do ateliê para dar de presente. Pode me ajudar a escolher?');
 document.querySelector('[data-presente]').target = '_blank';
