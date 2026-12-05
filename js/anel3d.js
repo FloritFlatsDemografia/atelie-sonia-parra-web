@@ -42,7 +42,24 @@ float coracao(vec3 p){
   float dh=sdHeart(h)*S;
   return max(d,-dh)*.8;
 }
-float mapa(vec3 p){p.yz*=rot(pitch);p.xz*=rot(yaw);return modelo<.5?anel(p):coracao(p);}
+// Anel envolvente: a faixa dá mais de uma volta e as pontas, largas e arredondadas, passam uma ao lado da outra
+float faixa(vec3 p,float th){
+  float L=3.14159+.95, exc=abs(th)-L, s=min(abs(th)/L,1.);
+  th=clamp(th,-L,L);
+  float w=mix(.1,.3,smoothstep(.35,.8,s));
+  w*=sqrt(max(1.-pow(max(s-.78,0.)/.22,2.),0.));         // ponta arredondada
+  float k=.12;
+  vec2 q=vec2(length(p.xy)-1.,p.z-k*th);
+  return max(sdRB(q,vec2(.045,max(w,.001)),.04),exc*length(p.xy));
+}
+float envolve(vec3 p){
+  float a=atan(p.x,-p.y);
+  float d=min(faixa(p,a),min(faixa(p,a+6.28318),faixa(p,a-6.28318)));
+  return d*.6;
+}
+float mapa(vec3 p){
+  if(modelo>1.5){p.yz*=rot(1.2+pitch);p.xy*=rot(yaw);return envolve(p);}   // deitado, gira sobre si mesmo
+  p.yz*=rot(pitch);p.xz*=rot(yaw);return modelo<.5?anel(p):coracao(p);}
 vec3 normal(vec3 p){vec2 e=vec2(.0015,0);return normalize(vec3(mapa(p+e.xyy)-mapa(p-e.xyy),mapa(p+e.yxy)-mapa(p-e.yxy),mapa(p+e.yyx)-mapa(p-e.yyx)));}
 vec3 estudio(vec3 r){
   float topo=smoothstep(-.1,.9,r.y);
@@ -75,16 +92,17 @@ void main(){
   gl.bufferData(gl.ARRAY_BUFFER, new Float32Array([-1, -1, 3, -1, -1, 3]), gl.STATIC_DRAW);
   const loc = gl.getAttribLocation(pr, 'p'); gl.enableVertexAttribArray(loc); gl.vertexAttribPointer(loc, 2, gl.FLOAT, false, 0, 0);
   const uRes = gl.getUniformLocation(pr, 'res'), uYaw = gl.getUniformLocation(pr, 'yaw'), uPit = gl.getUniformLocation(pr, 'pitch'), uMod = gl.getUniformLocation(pr, 'modelo');
-  let modelo = 1;
+  let modelo = 2;
   const fig = document.querySelector('.anel3d');
   fig.querySelectorAll('[data-modelo]').forEach(b => b.addEventListener('click', () => {
     modelo = +b.dataset.modelo; quieto = 0;
+    if (modelo === 2) { yaw = .6; pitch = 0; } else { yaw = .75; pitch = -.25; }
     fig.querySelectorAll('[data-modelo]').forEach(x => x.setAttribute('aria-pressed', x === b));
     fig.querySelector('b').textContent = b.dataset.nome;
   }));
 
   sec.classList.add('tem-3d');
-  let yaw = .75, pitch = -.25, vy = 0, arrastando = false, x0 = 0, y0 = 0, ultimo = 0, visivel = false, quieto = 0;
+  let yaw = .6, pitch = 0, vy = 0, arrastando = false, x0 = 0, y0 = 0, ultimo = 0, visivel = false, quieto = 0;
   const parado = matchMedia('(prefers-reduced-motion: reduce)').matches;
 
   function tamanho() {
