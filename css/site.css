@@ -243,7 +243,7 @@ strong{font-weight:500;color:inherit}
 .buscador .salas button[aria-selected="true"]{background:var(--ouro);border-color:var(--ouro);color:var(--noite);font-weight:500}
 .buscador .salas button[aria-selected="true"] sup{color:var(--noite)}
 .buscador .filtros{margin:0;padding:0;border:0}
-.buscador .filtros summary{color:var(--prata);border-color:var(--ouro)}
+.buscador .filtros summary{color:var(--prata);border-color:var(--ouro);font-size:1.02rem;margin-top:.9rem}
 .buscador .filtros legend{color:var(--prata-2)}
 .buscador .chip{color:var(--prata);border-color:rgba(218,220,226,.28)}
 .buscador .chip:hover{border-color:var(--ouro)}
@@ -440,9 +440,12 @@ strong{font-weight:500;color:inherit}
 @media (max-width:860px){.lupa{max-height:58svh}.parecidas-fila{grid-template-columns:repeat(6,1fr)}}
 
 /* Quiz: encontre a sua peça */
-.quiz-abrir{all:unset;position:relative;z-index:2;cursor:pointer;display:block;margin:1.2rem 0 0;color:var(--prata-2);font-size:.98rem}
-.quiz-abrir strong{color:var(--ouro);border-bottom:1px solid var(--ouro);font-weight:400}
-.quiz-abrir:hover strong{color:#F1F2F5}
+.quiz-abrir{all:unset;position:relative;z-index:2;cursor:pointer;display:inline-flex;align-items:center;gap:.9rem;margin:1.6rem 0 .4rem;padding:.95rem 1.5rem;border:1px solid var(--ouro);border-radius:999px;
+  background:rgba(194,164,105,.1);color:var(--prata);font-size:1.08rem;transition:background .25s}
+.quiz-abrir::before{content:'✦';color:var(--ouro);font-size:1.1rem}
+.quiz-abrir:hover,.quiz-abrir:focus-visible{background:rgba(194,164,105,.22)}
+.quiz-abrir strong{color:var(--ouro);font-weight:500}
+
 .quiz{width:min(94vw,720px)}
 .quiz-passo{margin:0 0 .4rem;color:var(--ouro);font-size:.82rem;letter-spacing:.04em}
 .quiz-ops{display:flex;flex-wrap:wrap;gap:.6rem;margin-top:1.4rem}
@@ -487,3 +490,4 @@ main{overflow-x:clip}
   background:url(../img/dgipsrcx3kp.webp) center/cover no-repeat;opacity:.22;mix-blend-mode:multiply;filter:grayscale(.15) brightness(1.12) contrast(1.15);
   -webkit-mask:radial-gradient(closest-side,#000 55%,transparent);mask:radial-gradient(closest-side,#000 55%,transparent)}
 @media (max-width:860px){.abertura::after{width:110vw;opacity:.14;top:auto;height:70%}}
+@media (max-width:600px){.quiz-abrir{display:flex;flex-wrap:wrap;gap:.2rem .6rem;font-size:1rem;border-radius:1.4rem}}
