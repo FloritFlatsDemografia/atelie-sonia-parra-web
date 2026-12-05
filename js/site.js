@@ -274,3 +274,4 @@ if (intro && !document.documentElement.classList.contains('sem-intro')) {
   intro.addEventListener('click', fecha);
   setTimeout(fecha, 2600);
 }
+

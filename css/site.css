@@ -4,10 +4,11 @@
   --prata:#DADCE2;
   --prata-2:#9097A8;
   --ouro:#C2A469;
-  --parede:#F2F1EE;
+  --parede:#EEF0F5;
+  --gelo:#D7DCE6;
   --grafite:#1D1F24;
   --cinza:#6E7380;
-  --linha-clara:#D6D4CF;
+  --linha-clara:#D3D7E0;
   --display:'Bodoni Moda',Didot,'Times New Roman',serif;
   --sans:'Jost',system-ui,sans-serif;
   --mx:clamp(1.25rem,5vw,5rem);
@@ -85,7 +86,7 @@ h1{margin:0}
 
 .mural{columns:4 240px;column-gap:clamp(1rem,2vw,1.8rem)}
 .peca{break-inside:avoid;margin:0 0 clamp(1.4rem,2.5vw,2.2rem)}
-.peca button{all:unset;display:block;cursor:zoom-in;width:100%;overflow:hidden;background:#E6E4E0}
+.peca button{all:unset;display:block;cursor:zoom-in;width:100%;overflow:hidden;background:#E3E6EC}
 .peca button:focus-visible{outline:2px solid var(--noite);outline-offset:4px}
 .peca img{width:100%;transition:transform .6s ease}
 .peca button:hover img{transform:scale(1.035)}
@@ -106,12 +107,13 @@ h1{margin:0}
 .cuidados-texto p:first-child{font:400 1.5rem/1.35 var(--display)}
 
 /* encomendar */
-.encomendar{padding:clamp(4.5rem,11vh,7rem) var(--mx)}
+.encomendar{padding:clamp(4.5rem,11vh,7rem) var(--mx);background:var(--gelo);color:var(--grafite)}
+.encomendar h2{color:var(--noite)}
 .encomendar ol{list-style:none;counter-reset:p;padding:0;margin:0 0 3rem;display:grid;grid-template-columns:repeat(3,1fr);gap:2.4rem}
-.encomendar li{counter-increment:p;display:grid;gap:.45rem;padding-top:1.2rem;border-top:1px solid rgba(194,164,105,.45)}
+.encomendar li{counter-increment:p;display:grid;gap:.45rem;padding-top:1.2rem;border-top:1px solid rgba(18,22,40,.18)}
 .encomendar li::before{content:counter(p);font:400 2.6rem/1 var(--display);color:var(--ouro)}
-.encomendar li b{font:400 1.4rem/1.2 var(--display);color:#F1F2F5}
-.encomendar li span{max-width:32ch;color:var(--prata-2)}
+.encomendar li b{font:400 1.4rem/1.2 var(--display);color:var(--noite)}
+.encomendar li span{max-width:32ch;color:var(--cinza)}
 
 .rodape{display:flex;justify-content:space-between;flex-wrap:wrap;gap:1rem;padding:2rem var(--mx);font-size:.85rem;color:var(--prata-2);border-top:1px solid rgba(218,220,226,.12)}
 
@@ -220,7 +222,7 @@ h1{margin:0}
 strong{font-weight:500;color:inherit}
 .lema strong,.bancada-texto strong{color:var(--noite)}
 .bancada-texto strong{color:#F1F2F5}
-.encomendar li span strong{color:#F1F2F5}
+.encomendar li span strong{color:var(--noite)}
 
 /* Buscador da galeria em destaque */
 .galeria{padding-top:0}
@@ -250,7 +252,7 @@ strong{font-weight:500;color:inherit}
 .galeria > .contagem{margin:0 0 1.2rem;color:var(--cinza);font-size:.92rem}
 
 /* Para presentear */
-.presente{position:relative;padding:clamp(4.5rem,11vh,7rem) var(--mx);background:radial-gradient(120% 90% at 85% 0%,#2a2540 0%,var(--noite) 55%);
+.presente{position:relative;padding:clamp(4.5rem,11vh,7rem) var(--mx);background:radial-gradient(120% 90% at 85% 0%,rgba(194,164,105,.14) 0%,var(--noite) 55%);
   border-top:1px solid var(--ouro);border-bottom:1px solid var(--ouro);overflow:hidden}
 .presente::before{content:'';position:absolute;inset:clamp(.8rem,1.6vw,1.4rem);border:1px solid rgba(194,164,105,.35);pointer-events:none}
 .presente-cab{position:relative;max-width:46rem;margin:0 auto 3rem;text-align:center}
@@ -273,7 +275,7 @@ strong{font-weight:500;color:inherit}
 
 /* Guia de aro */
 .aro{position:relative;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.15fr) minmax(0,.85fr);gap:clamp(2rem,4vw,4.5rem);align-items:center;
-  padding:clamp(4.5rem,11vh,7rem) var(--mx);background:#D6DBE6;color:var(--grafite);overflow:hidden;min-height:min(90vh,820px)}
+  padding:clamp(4.5rem,11vh,7rem) var(--mx);background:var(--gelo);color:var(--grafite);overflow:hidden;min-height:min(90vh,820px)}
 .aro-foto{position:absolute;left:0;top:0;height:100%;width:auto;max-width:48%;object-fit:cover;object-position:30% 50%;
   -webkit-mask-image:linear-gradient(to right,#000 70%,transparent);mask-image:linear-gradient(to right,#000 70%,transparent)}
 .aro-texto{grid-column:2;position:relative}
@@ -374,3 +376,14 @@ strong{font-weight:500;color:inherit}
   box-shadow:0 30px 60px -28px rgba(0,0,0,.6),0 2px 0 rgba(255,255,255,.04)}
 .bancada-arte img{display:block;width:100%;height:auto}
 @media (max-width:860px){.bancada-texto{order:-1}}
+
+/* Galeria: parede de joias por trás do buscador */
+.buscador{overflow:hidden}
+.buscador>*{position:relative;z-index:2}
+.buscador::before{content:'';position:absolute;inset:-60px -40px;z-index:0;background:url(../img/parede.webp) 0 0/max(1500px,110%) auto;opacity:.22;
+  filter:grayscale(.3);transform:rotate(-4deg) scale(1.1);animation:deriva 60s linear infinite alternate;pointer-events:none}
+.buscador::after{content:'';position:absolute;inset:0;z-index:1;pointer-events:none;
+  background:radial-gradient(120% 140% at 0% 40%,var(--noite) 35%,rgba(18,22,40,.55) 75%,rgba(18,22,40,.25))}
+@keyframes deriva{to{transform:rotate(-4deg) scale(1.1) translate(-40px,-30px)}}
+@media (max-width:860px){.buscador::before{background-size:1100px auto}.buscador::after{background:linear-gradient(var(--noite) 30%,rgba(18,22,40,.7))}}
+@media (prefers-reduced-motion:reduce){.buscador::before{animation:none}}
