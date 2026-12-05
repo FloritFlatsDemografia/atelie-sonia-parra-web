@@ -1,0 +1,125 @@
+:root{
+  --parede:#ECEBE7;
+  --parede-2:#E2E1DC;
+  --grafite:#1F2022;
+  --aluminio:#7E848B;
+  --linha:#CBC9C3;
+  --barro:#8A4B2E;
+  --serif:'Cormorant Garamond',Georgia,serif;
+  --sans:'Jost',system-ui,sans-serif;
+  --mx:clamp(1.25rem,5vw,4.5rem);
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth;scroll-padding-top:5rem}
+@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}*{animation:none!important;transition:none!important}}
+body{margin:0;background:var(--parede);color:var(--grafite);font:300 1.05rem/1.7 var(--sans)}
+img{display:block;max-width:100%;height:auto}
+a{color:inherit}
+:focus-visible{outline:2px solid var(--grafite);outline-offset:3px}
+h2{font:300 clamp(2.2rem,5vw,3.6rem)/1 var(--serif);margin:0 0 1.5rem;letter-spacing:-.01em}
+
+/* topo */
+.topo{position:sticky;top:0;z-index:10;display:flex;justify-content:space-between;align-items:baseline;gap:1rem;
+  padding:1.1rem var(--mx);background:color-mix(in srgb,var(--parede) 92%,transparent);backdrop-filter:blur(6px)}
+.marca{font:400 1.35rem/1 var(--serif);text-decoration:none}
+.topo nav{display:flex;gap:clamp(1rem,3vw,2.2rem);font-size:.92rem}
+.topo nav a{text-decoration:none;color:var(--aluminio)}
+.topo nav a:hover{color:var(--grafite)}
+
+/* abertura */
+.abertura{display:grid;grid-template-columns:1.05fr .95fr;gap:clamp(2rem,6vw,6rem);align-items:center;
+  padding:clamp(2rem,6vh,4rem) var(--mx) clamp(4rem,10vh,7rem);min-height:calc(100svh - 4rem)}
+h1{font:300 clamp(4rem,11vw,9.5rem)/.86 var(--serif);margin:0 0 2rem;letter-spacing:-.035em}
+h1 span{display:block;font:300 clamp(1.05rem,1.6vw,1.3rem)/1.3 var(--sans);letter-spacing:.02em;margin-top:1.2rem;color:var(--aluminio)}
+.abertura-texto p{max-width:34ch;margin:0 0 2.2rem}
+.abertura-obra{margin:0;justify-self:end;width:min(100%,520px)}
+.abertura-obra img{width:100%;aspect-ratio:1;object-fit:cover;box-shadow:0 30px 50px -30px rgba(31,32,34,.45)}
+
+.botao{display:inline-block;padding:.85rem 1.6rem;border:1px solid var(--grafite);background:var(--grafite);color:var(--parede);
+  text-decoration:none;font-size:.95rem;font-weight:400;transition:background .2s,color .2s}
+.botao:hover{background:transparent;color:var(--grafite)}
+.link{text-underline-offset:.3em;text-decoration-thickness:1px}
+
+/* etiqueta de museu */
+.etiqueta{display:grid;gap:.1rem;margin-top:1rem;padding-left:.9rem;border-left:1px solid var(--linha)}
+.etiqueta small{font-size:.75rem;color:var(--aluminio);letter-spacing:.04em}
+.etiqueta b{font:400 1.3rem/1.15 var(--serif)}
+.etiqueta span{font-size:.85rem;color:var(--aluminio);line-height:1.4}
+
+/* salas */
+.obras{padding:clamp(3rem,8vh,5rem) var(--mx);border-top:1px solid var(--linha)}
+.salas{display:flex;flex-wrap:wrap;gap:.4rem 1.6rem;margin-bottom:.6rem}
+.salas button{all:unset;cursor:pointer;font:300 clamp(1.5rem,2.6vw,2.1rem)/1.3 var(--serif);color:var(--aluminio);transition:color .2s}
+.salas button sup{font:400 .7rem var(--sans);margin-left:.25rem;vertical-align:.9em}
+.salas button:hover,.salas button[aria-selected="true"]{color:var(--grafite)}
+.salas button[aria-selected="true"]{text-decoration:underline;text-decoration-thickness:1px;text-underline-offset:.22em}
+.salas button:focus-visible{outline:2px solid var(--grafite);outline-offset:4px}
+.contagem{margin:0 0 clamp(2.5rem,6vh,4rem);font-size:.88rem;color:var(--aluminio)}
+
+/* parede: pendurado em ritmo irregular, como num salão */
+.parede{display:grid;grid-template-columns:repeat(12,1fr);gap:clamp(2.5rem,5vw,4.5rem) clamp(1.5rem,3vw,3rem);align-items:start}
+.obra{margin:0;grid-column:span 4;animation:pendura .5s ease-out both;animation-delay:var(--d)}
+.obra:nth-child(6n+1){grid-column:span 5}
+.obra:nth-child(6n+2){grid-column:span 4;margin-top:6rem}
+.obra:nth-child(6n+3){grid-column:span 3;margin-top:2rem}
+.obra:nth-child(6n+4){grid-column:span 3;margin-top:4rem}
+.obra:nth-child(6n+5){grid-column:span 5}
+.obra:nth-child(6n){grid-column:span 4;margin-top:7rem}
+.obra button{all:unset;display:block;cursor:zoom-in;width:100%}
+.obra button:focus-visible{outline:2px solid var(--grafite);outline-offset:6px}
+.obra img{width:100%;aspect-ratio:1;object-fit:cover;background:var(--parede-2);
+  box-shadow:0 22px 36px -26px rgba(31,32,34,.5);transition:transform .35s ease}
+.obra button:hover img{transform:translateY(-4px)}
+@keyframes pendura{from{opacity:0}to{opacity:1}}
+
+/* no corpo */
+.em-uso{padding:clamp(4rem,10vh,6rem) 0;background:var(--parede-2)}
+.em-uso h2{padding:0 var(--mx)}
+.faixa{display:flex;gap:1rem;overflow-x:auto;padding:0 var(--mx) 1rem;scroll-snap-type:x mandatory}
+.faixa img{flex:0 0 auto;height:clamp(300px,48vh,460px);width:auto;aspect-ratio:4/5;object-fit:cover;scroll-snap-align:start}
+
+/* artista */
+.artista{display:grid;grid-template-columns:1.1fr .9fr;gap:clamp(2rem,6vw,6rem);align-items:center;padding:clamp(5rem,12vh,8rem) var(--mx)}
+.artista-fotos{display:grid;grid-template-columns:1fr 1fr;gap:1rem}
+.artista-fotos img{aspect-ratio:4/5;object-fit:cover;width:100%}
+.artista-fotos img:last-child{margin-top:4rem}
+.artista-texto p{max-width:42ch}
+
+/* encomendar */
+.encomendar{padding:clamp(4rem,10vh,6rem) var(--mx);border-top:1px solid var(--linha)}
+.encomendar ol{list-style:none;counter-reset:p;padding:0;margin:0 0 3rem;display:grid;grid-template-columns:repeat(3,1fr);gap:2rem}
+.encomendar li{counter-increment:p;display:grid;gap:.4rem}
+.encomendar li::before{content:counter(p);font:300 3rem/1 var(--serif);color:var(--aluminio)}
+.encomendar li b{font:400 1.35rem/1.2 var(--serif)}
+.encomendar li span{max-width:30ch}
+
+.rodape{display:flex;justify-content:space-between;flex-wrap:wrap;gap:1rem;padding:2rem var(--mx);font-size:.85rem;color:var(--aluminio);border-top:1px solid var(--linha)}
+
+/* visualização ampliada */
+.sala-obra{border:0;padding:0;margin:0;width:100vw;height:100svh;max-width:none;max-height:none;background:var(--parede);color:var(--grafite)}
+.sala-obra[open]{display:grid;grid-template-columns:4rem 1fr 4rem;align-items:center}
+.sala-obra::backdrop{background:var(--parede)}
+.sala-obra figure{margin:0;display:grid;grid-template-columns:minmax(0,auto) minmax(220px,320px);gap:clamp(1.5rem,4vw,4rem);align-items:end;justify-content:center;padding:4rem 0}
+.sala-obra img{max-height:calc(100svh - 8rem);width:auto;max-width:100%;box-shadow:0 30px 50px -30px rgba(31,32,34,.5)}
+.etiqueta-grande b{font-size:2rem}
+.etiqueta-grande .botao{margin-top:1.5rem;justify-self:start}
+.fechar,.seta{all:unset;cursor:pointer;font:300 2.4rem/1 var(--serif);color:var(--aluminio);text-align:center;padding:.5rem}
+.fechar:hover,.seta:hover{color:var(--grafite)}
+.fechar:focus-visible,.seta:focus-visible{outline:2px solid var(--grafite)}
+.fechar{position:absolute;top:1rem;right:1.5rem}
+
+@media (max-width:860px){
+  .topo nav a:not(:first-child){display:none}
+  .abertura{grid-template-columns:1fr;min-height:0}
+  .abertura-obra{justify-self:start;width:85%}
+  .parede{grid-template-columns:1fr 1fr;gap:2.5rem 1rem}
+  .parede .obra{grid-column:auto!important;margin-top:0!important}
+  .parede .obra:nth-child(3n+1){grid-column:1 / -1!important;width:82%}
+  .parede .obra:nth-child(6n+4){justify-self:end;width:100%}
+  .etiqueta b{font-size:1.1rem}
+  .artista{grid-template-columns:1fr}
+  .encomendar ol{grid-template-columns:1fr}
+  .sala-obra[open]{grid-template-columns:2.5rem 1fr 2.5rem}
+  .sala-obra figure{grid-template-columns:1fr;align-items:start;padding:3.5rem 0 2rem}
+  .sala-obra img{max-height:60svh}
+}
