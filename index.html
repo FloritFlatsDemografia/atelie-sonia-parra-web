@@ -18,7 +18,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Bodoni+Moda:ital,opsz,wght@0,6..96,400;0,6..96,500;1,6..96,400&family=Jost:wght@300;400;500&family=Italianno&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="css/site.css?v=51">
+<link rel="stylesheet" href="css/site.css?v=52">
 <script>document.documentElement.classList.add('js');try{if(sessionStorage.getItem('intro')||matchMedia('(prefers-reduced-motion: reduce)').matches)document.documentElement.classList.add('sem-intro');else{sessionStorage.setItem('intro','1');document.documentElement.classList.add('com-intro')}}catch(e){document.documentElement.classList.add('sem-intro')}</script>
 </head>
 <body>
@@ -230,6 +230,26 @@
   <button type="button" class="selecao-limpar">Limpar seleção</button>
 </dialog>
 
+<dialog class="embrulho" aria-label="Embrulhar para presente">
+  <button class="fechar" type="button" aria-label="Fechar">×</button>
+  <div class="embrulho-palco" aria-hidden="true">
+    <img class="caixa-joia" alt="">
+    <div class="caixa-base"><span class="fita-v"></span></div>
+    <div class="caixa-tampa"><span class="fita-v"></span><svg class="laco" viewBox="0 0 120 60"><path d="M60 32C40 6 10 8 14 28s34 10 46 4ZM60 32c20-26 50-24 46-4s-34 10-46 4Z"/><path d="M56 32l-14 26M64 32l14 26"/><circle cx="60" cy="32" r="6"/></svg></div>
+  </div>
+  <div class="embrulho-texto">
+    <p class="quiz-passo">Para presentear</p>
+    <h3>Escreva o cartão</h3>
+    <p class="embrulho-peca"></p>
+    <div class="cartao" aria-hidden="true"><p class="cartao-para"></p><p class="cartao-msg"></p><p class="cartao-de"></p></div>
+    <label>Para<input name="para" maxlength="40" placeholder="Ana"></label>
+    <label>Mensagem<textarea name="msg" maxlength="220" rows="3" placeholder="Feliz aniversário! Para você brilhar todos os dias."></textarea></label>
+    <label>De<input name="de" maxlength="40" placeholder="Carla"></label>
+    <a class="botao botao-ouro embrulho-enviar" target="_blank" rel="noopener">Enviar pedido de presente à Sônia</a>
+    <p class="embrulho-nota">A Sônia confirma pelo WhatsApp a embalagem e o cartão.</p>
+  </div>
+</dialog>
+
 <dialog class="quiz" aria-label="Encontre a sua peça">
   <button class="fechar" type="button" aria-label="Fechar">×</button>
   <div class="quiz-corpo"></div>
@@ -255,6 +275,6 @@
 </dialog>
 
 <script src="js/obras.js?v=2"></script>
-<script src="js/site.js?v=27"></script>
+<script src="js/site.js?v=28"></script>
 </body>
 </html>

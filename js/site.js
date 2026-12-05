@@ -316,12 +316,46 @@ new IntersectionObserver(([e]) => flut.classList.toggle('escondido', e.isInterse
 const PRESENTE = ['C2iyAptNxIb', 'C-z7TiGRUlt', 'DCCwi8sRRBM', 'C2iybu2tHyD', 'DMIVndVRjgE', 'DgPogWukTHt'];
 document.querySelector('.presente-pecas').innerHTML = PRESENTE.map(id => {
   const o = OBRAS.find(x => x.id === id); if (!o) return '';
-  const msg = `Olá, Sônia! Quero a peça Nº ${pad(o.n)} – ${o.t} para presente. Pode me ajudar?\n${SITE}#p${pad(o.n)}`;
-  return `<a class="presente-peca" href="${wa(msg)}" target="_blank" rel="noopener">
-    <span class="foto"><img src="img/${o.f}.webp" alt="${o.t}" loading="lazy"><em>Pedir para presente</em></span><span class="nome">${o.t}</span></a>`;
+  return `<a class="presente-peca" href="#p${pad(o.n)}" data-n="${o.n}">
+    <span class="foto"><img src="img/${o.f}.webp" alt="${o.t}" loading="lazy"><em>Embrulhar para presente</em></span><span class="nome">${o.t}</span></a>`;
 }).join('');
-document.querySelector('[data-presente]').href = wa('Olá, Sônia! Quero uma peça do ateliê para dar de presente. Pode me ajudar a escolher?');
-document.querySelector('[data-presente]').target = '_blank';
+
+// ---------- Embrulhar para presente: caixa que se abre + cartão ----------
+const gDlg = document.querySelector('.embrulho');
+let gPeca = null;
+function embrulhar(o) {
+  gPeca = o;
+  const im = gDlg.querySelector('.caixa-joia');
+  im.src = o ? `img/${o.f}-sm.webp` : 'img/' + window.slug('DgPogWukTHt') + '-sm.webp';
+  gDlg.querySelector('.embrulho-peca').textContent = o ? `Nº ${pad(o.n)} · ${o.t}` : 'A Sônia ajuda você a escolher a peça';
+  gDlg.classList.remove('aberta'); void gDlg.offsetWidth;
+  gDlg.showModal();
+  setTimeout(() => gDlg.classList.add('aberta'), 60);
+  cartao();
+}
+function cartao() {
+  const v = n => gDlg.querySelector(`[name="${n}"]`).value.trim();
+  gDlg.querySelector('.cartao-para').textContent = v('para') ? `Para ${v('para')}` : 'Para alguém especial';
+  gDlg.querySelector('.cartao-msg').textContent = v('msg') || 'Escreva aqui a sua mensagem…';
+  gDlg.querySelector('.cartao-de').textContent = v('de') ? `Com carinho, ${v('de')}` : '';
+  const linhas = [gPeca ? `Olá, Sônia! Quero dar de presente a peça Nº ${pad(gPeca.n)} – ${gPeca.t}.` : 'Olá, Sônia! Quero uma peça do ateliê para dar de presente. Pode me ajudar a escolher?'];
+  if (v('para') || v('msg') || v('de')) {
+    linhas.push('', 'Gostaria de incluir um cartão, se for possível:');
+    if (v('para')) linhas.push(`Para: ${v('para')}`);
+    if (v('msg')) linhas.push(`Mensagem: ${v('msg')}`);
+    if (v('de')) linhas.push(`De: ${v('de')}`);
+  }
+  if (gPeca) linhas.push('', `${SITE}#p${pad(gPeca.n)}`);
+  gDlg.querySelector('.embrulho-enviar').href = wa(linhas.join('\n'));
+}
+gDlg.addEventListener('input', cartao);
+gDlg.querySelector('.fechar').addEventListener('click', () => gDlg.close());
+gDlg.addEventListener('click', e => { if (e.target === gDlg) gDlg.close(); });
+document.querySelector('.presente-pecas').addEventListener('click', e => {
+  const a = e.target.closest('[data-n]'); if (!a) return;
+  e.preventDefault(); embrulhar(OBRAS[+a.dataset.n - 1]);
+});
+document.querySelector('[data-presente]').addEventListener('click', e => { e.preventDefault(); embrulhar(null); });
 
 // Guia de aro: no padrão brasileiro o número do aro ≈ volta do dedo em mm − 40
 const aroIn = document.getElementById('aro-mm'), aroOut = document.querySelector('.aro-res b'), aroPedir = document.querySelector('.aro-pedir');

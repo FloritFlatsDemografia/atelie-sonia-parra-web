@@ -533,3 +533,41 @@ main{overflow-x:clip}
 .nav-movel a{transition:background var(--rapido),color var(--rapido),border-color var(--rapido)}
 .nav-movel a[aria-current="true"]{background:var(--noite);border-color:var(--noite);color:#fff}
 @media (prefers-reduced-motion:reduce){.mural.entra > *,.vista[open],.vista[open] figure,.selecao-dlg[open],.quiz[open],.quiz-corpo.passo-novo > *{animation:none}}
+
+/* ---------- Embrulhar para presente ---------- */
+.embrulho{border:0;padding:0;width:min(94vw,920px);max-height:92svh;background:#fff;color:var(--grafite);overflow:auto;box-shadow:0 40px 80px -30px rgba(18,22,40,.6)}
+.embrulho[open]{display:grid;grid-template-columns:1fr 1.1fr;animation:sobe-vista var(--base) var(--curva)}
+.embrulho::backdrop{background:rgba(18,22,40,.6);backdrop-filter:blur(3px)}
+.embrulho .fechar{top:.6rem;right:1rem;color:var(--cinza);z-index:3}
+.embrulho-palco{position:relative;display:grid;place-items:end center;min-height:420px;padding-bottom:3.5rem;
+  background:radial-gradient(60% 50% at 50% 70%,#2a3150,var(--noite));overflow:hidden}
+.caixa-base,.caixa-tampa{position:absolute;left:50%;width:190px;margin-left:-95px}
+.caixa-base{bottom:3.5rem;height:120px;margin-left:-60px;background:linear-gradient(160deg,#F4F1EA,#DCD6C8);z-index:2;box-shadow:0 26px 40px -20px rgba(0,0,0,.6)}
+.caixa-tampa{bottom:calc(3.5rem + 114px);height:30px;margin-left:-66px;width:202px;background:linear-gradient(160deg,#FBF9F4,#E6E0D2);z-index:3;
+  transform-origin:15% 100%;box-shadow:0 6px 10px -6px rgba(0,0,0,.4)}
+.fita-v{position:absolute;left:50%;top:0;bottom:0;width:20px;margin-left:-10px;background:linear-gradient(90deg,#B08F50,#E2C78D 50%,#B08F50)}
+.laco{position:absolute;left:50%;bottom:22px;width:110px;margin-left:-55px;fill:#D4B97E;stroke:#A9884A;stroke-width:1.5}
+.caixa-joia{position:absolute;left:50%;bottom:4.5rem;width:150px;height:150px;margin-left:-40px;object-fit:cover;border-radius:50%;z-index:1;
+  box-shadow:0 0 0 4px rgba(255,255,255,.9),0 18px 40px -10px rgba(0,0,0,.6);transform:translateY(60px) scale(.6);opacity:0}
+.embrulho.aberta .caixa-tampa{animation:tampa .9s cubic-bezier(.3,.6,.3,1) .35s forwards}
+.embrulho.aberta .caixa-joia{animation:joia 1s var(--curva) .75s forwards}
+.embrulho:not(.aberta) .caixa-base{animation:none}
+.embrulho.aberta .caixa-base{animation:treme .35s ease 0s 1}
+@keyframes treme{25%{transform:rotate(-2deg)}75%{transform:rotate(2deg)}}
+@keyframes tampa{35%{transform:translateY(-80px) rotate(-6deg)}to{transform:translate(-118px,96px) rotate(-8deg)}}
+@keyframes joia{to{transform:translateY(-150px) scale(1);opacity:1}}
+.embrulho-texto{padding:clamp(1.6rem,4vw,2.6rem);display:grid;gap:.6rem;align-content:start}
+.embrulho-texto h3{font:400 2rem/1.1 var(--display);color:var(--noite);margin:0}
+.embrulho-peca{margin:0 0 .4rem;color:var(--cinza);font-size:.92rem}
+.cartao{margin:.2rem 0 .6rem;padding:1.1rem 1.3rem;background:#FBF8F1;border:1px solid #E7DCC4;box-shadow:0 10px 24px -16px rgba(18,22,40,.4);transform:rotate(-1deg)}
+.cartao p{margin:0}
+.cartao-para{font:400 2rem/1 'Italianno',cursive;color:var(--noite)}
+.cartao-msg{font:400 1.45rem/1.15 'Italianno',cursive;color:#3a3f52;margin:.3rem 0!important;min-height:1.4em;white-space:pre-wrap;word-break:break-word}
+.cartao-de{font:400 1.3rem/1 'Italianno',cursive;color:var(--ouro);text-align:right}
+.embrulho-texto label{display:grid;gap:.25rem;font-size:.82rem;color:var(--cinza)}
+.embrulho-texto input,.embrulho-texto textarea{font:400 1rem/1.4 var(--sans);color:var(--grafite);padding:.6rem .75rem;border:1px solid var(--linha-clara);background:#fff;resize:vertical}
+.embrulho-texto input:focus,.embrulho-texto textarea:focus{outline:2px solid var(--ouro);outline-offset:0;border-color:var(--ouro)}
+.embrulho-enviar{display:flex;justify-content:center;gap:.5rem;margin-top:.6rem}
+.embrulho-nota{margin:.2rem 0 0;font-size:.8rem;color:var(--cinza);text-align:center}
+@media (max-width:760px){.embrulho[open]{grid-template-columns:1fr}.embrulho-palco{min-height:300px}}
+@media (prefers-reduced-motion:reduce){.embrulho.aberta .caixa-tampa,.embrulho.aberta .caixa-joia,.embrulho.aberta .caixa-base{animation:none}.embrulho .caixa-tampa{display:none}.embrulho .caixa-joia{opacity:1;transform:translateY(-150px)}}
