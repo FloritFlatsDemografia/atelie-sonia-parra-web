@@ -417,3 +417,8 @@ qDlg.addEventListener('click', e => {
     mural.scrollIntoView({ behavior: 'smooth', block: 'start' });
   }
 });
+
+// Títulos caligráficos: escrevem-se quando entram na tela
+document.documentElement.classList.add('js');
+const vistos = new IntersectionObserver(es => es.forEach(e => { if (e.isIntersecting) { e.target.classList.add('visto'); vistos.unobserve(e.target); } }), { threshold: .4 });
+document.querySelectorAll('.escrito').forEach(t => vistos.observe(t));

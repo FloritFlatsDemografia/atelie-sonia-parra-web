@@ -491,3 +491,10 @@ main{overflow-x:clip}
   -webkit-mask:radial-gradient(closest-side,#000 55%,transparent);mask:radial-gradient(closest-side,#000 55%,transparent)}
 @media (max-width:860px){.abertura::after{width:110vw;opacity:.14;top:auto;height:70%}}
 @media (max-width:600px){.quiz-abrir{display:flex;flex-wrap:wrap;gap:.2rem .6rem;font-size:1rem;border-radius:1.4rem}}
+
+/* Títulos caligráficos que "se escrevem" ao aparecer */
+.escrito{font:400 clamp(4.2rem,8vw,6.8rem)/.85 'Italianno',cursive;letter-spacing:0;padding:.05em .15em .1em 0;margin-left:-.05em}
+.js .escrito{clip-path:inset(0 100% 0 0)}
+.js .escrito.visto{animation:escreve 1.6s cubic-bezier(.45,.05,.3,1) .1s forwards}
+@keyframes escreve{to{clip-path:inset(0 -10% 0 0)}}
+@media (prefers-reduced-motion:reduce){.js .escrito{clip-path:none}}
