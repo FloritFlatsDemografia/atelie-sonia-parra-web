@@ -18,7 +18,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Bodoni+Moda:ital,opsz,wght@0,6..96,400;0,6..96,500;1,6..96,400&family=Jost:wght@300;400;500&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="css/site.css?v=36">
+<link rel="stylesheet" href="css/site.css?v=37">
 <script>try{if(sessionStorage.getItem('intro')||matchMedia('(prefers-reduced-motion: reduce)').matches)document.documentElement.classList.add('sem-intro');else{sessionStorage.setItem('intro','1');document.documentElement.classList.add('com-intro')}}catch(e){document.documentElement.classList.add('sem-intro')}</script>
 </head>
 <body>
@@ -80,6 +80,10 @@
             <clipPath id="clip-sonia"><text x="0" y="140">Sônia</text></clipPath>
             <clipPath id="clip-parra"><text x="0" y="315">Parra</text></clipPath>
           </defs>
+          <g class="sombra-ouro" aria-hidden="true">
+            <text x="0" y="140">Sônia</text>
+            <text x="0" y="315">Parra</text>
+          </g>
           <g class="letras">
             <text x="0" y="140">Sônia</text>
             <text x="0" y="315">Parra</text>
@@ -136,61 +140,8 @@
   </section>
 
   <section id="bancada" class="bancada">
-    <figure class="bancada-arte" aria-label="Lâmina ilustrada com as ferramentas da bancada: serra de arco, lima, alicate, maçarico e um anel pronto">
-      <svg class="lamina-svg" viewBox="0 0 920 560" role="img">
-        <defs>
-          <pattern id="hachura" width="5" height="5" patternUnits="userSpaceOnUse" patternTransform="rotate(45)"><path d="M0 0 V5" stroke="#C2A469" stroke-width=".8"/></pattern>
-          <pattern id="cruzada" width="4" height="4" patternUnits="userSpaceOnUse" patternTransform="rotate(30)"><path d="M0 0 V4 M0 0 H4" stroke="#C2A469" stroke-width=".6"/></pattern>
-          <filter id="pena"><feTurbulence type="fractalNoise" baseFrequency=".85" numOctaves="2" seed="4"/><feDisplacementMap in="SourceGraphic" scale="1.6"/></filter>
-        </defs>
-        <rect class="moldura" x="8" y="8" width="904" height="544"/>
-        <rect class="moldura fina" x="16" y="16" width="888" height="528"/>
-        <g filter="url(#pena)">
-      <g transform="translate(40 0)"><path style="stroke-width:6" class="tinta" d="M40 60 H130 V330 H40"/><path style="stroke-width:3.4" class="miolo" d="M40 60 H130 V330 H40"/>
-        <path style="stroke-width:1" class="tinta" d="M40 62 V328"/>
-        <rect class="tinta" x="30" y="52" width="20" height="16" rx="2"/><path class="tinta" d="M24 60 h-8 m0 -5 v10"/>
-        <rect class="tinta" x="30" y="322" width="20" height="16" rx="2"/><path class="tinta" d="M24 330 h-8 m0 -5 v10"/>
-        <rect class="tinta" x="120" y="330" width="20" height="14"/><path class="tinta fino" d="M120 335 h20 M120 339 h20"/>
-        <path style="fill:url(#hachura)" class="tinta" d="M118 344 C113 380 115 410 121 432 H139 C145 410 147 380 142 344 Z"/>
-        <path class="tinta fino" d="M117 368 h26 M116 392 h28 M118 416 h24"/>
-        <text class="lam-num" x="85" y="488">I</text>
-        <text class="lam-nome" x="85" y="514">Serra de arco</text></g>
-      <g transform="translate(208 0)">
-        <path style="fill:url(#cruzada)" class="tinta" d="M85 48 L97 300 H73 Z"/>
-        <path class="tinta fino" d="M85 48 V300"/>
-        <rect class="tinta" x="71" y="300" width="28" height="13"/><path class="tinta fino" d="M71 305 h28 M71 309 h28"/>
-        <path style="fill:url(#hachura)" class="tinta" d="M73 313 C68 352 70 400 77 432 H93 C100 400 102 352 97 313 Z"/>
-        <path class="tinta fino" d="M76 318 C73 360 75 400 80 428"/>
-        <text class="lam-num" x="85" y="488">II</text>
-        <text class="lam-nome" x="85" y="514">Lima</text></g>
-      <g transform="translate(376 0)"><path style="stroke-width:8" class="tinta" d="M81 196 C68 262 58 342 58 424"/><path style="stroke-width:5.4" class="miolo" d="M81 196 C68 262 58 342 58 424"/><path style="stroke-width:8" class="tinta" d="M89 196 C102 262 112 342 112 424"/><path style="stroke-width:5.4" class="miolo" d="M89 196 C102 262 112 342 112 424"/><path style="stroke-width:7" class="tinta" d="M82 188 C78 140 80 100 83 66"/><path style="stroke-width:4.4" class="miolo" d="M82 188 C78 140 80 100 83 66"/><path style="stroke-width:7" class="tinta" d="M88 188 C92 140 90 100 87 66"/><path style="stroke-width:4.4" class="miolo" d="M88 188 C92 140 90 100 87 66"/>
-        <path style="stroke-width:12;stroke:url(#hachura);opacity:.9" class="tinta" d="M60 330 C58 360 57 392 58 424 M110 330 C112 360 113 392 112 424"/>
-        <circle style="fill:#121628" class="tinta" cx="85" cy="192" r="9"/><circle class="ponto" cx="85" cy="192" r="2"/>
-        <text class="lam-num" x="85" y="488">III</text>
-        <text class="lam-nome" x="85" y="514">Alicate</text></g>
-      <g transform="translate(544 0)">
-        <path class="chama" d="M85 30 C66 64 70 94 85 110 C100 94 104 64 85 30 Z"/>
-        <path class="chama-miolo" d="M85 62 C78 80 80 96 85 104 C90 96 92 80 85 62 Z"/>
-        <path class="tinta" d="M79 112 L82 124 H88 L91 112 Z"/>
-        <rect class="tinta" x="80" y="124" width="10" height="80"/>
-        <rect style="fill:url(#cruzada)" class="tinta" x="58" y="204" width="54" height="16" rx="3"/>
-        <rect style="fill:url(#hachura)" class="tinta" x="68" y="220" width="34" height="196" rx="8"/>
-        <path class="tinta fino" d="M74 226 V410 M96 226 V410"/>
-        <path style="stroke-width:2.4" class="tinta" d="M85 416 C85 440 112 444 128 460"/>
-        <text class="lam-num" x="85" y="488">IV</text>
-        <text class="lam-nome" x="85" y="514">Maçarico</text></g>
-      <g transform="translate(712 0)">
-        <ellipse style="stroke-width:1.6" class="tinta" cx="85" cy="262" rx="58" ry="26"/>
-        <path style="fill:url(#hachura)" class="tinta" d="M27 262 V280 C27 296 53 308 85 308 C117 308 143 296 143 280 V262"/>
-        <ellipse class="miolo-anel" cx="85" cy="262" rx="44" ry="16"/>
-        <ellipse class="tinta" cx="85" cy="262" rx="44" ry="16"/>
-        <path class="tinta fino" d="M45 270 C60 278 110 278 125 270"/>
-        <path class="estrela" d="M128 214 l3 -11 l3 11 l11 3 l-11 3 l-3 11 l-3 -11 l-11 -3 Z"/>
-        <path class="estrela" d="M40 228 l2 -7 l2 7 l7 2 l-7 2 l-2 7 l-2 -7 l-7 -2 Z"/>
-        <text class="lam-num" x="85" y="488">V</text>
-        <text class="lam-nome" x="85" y="514">O anel pronto</text></g>
-        </g>
-      </svg>
+    <figure class="bancada-arte">
+      <img src="img/colar-desenho.webp" width="1080" height="1080" alt="Desenho a lápis de um colar do ateliê, com corrente e pingente de coração" loading="lazy">
     </figure>
     <div class="bancada-texto">
       <h2>A bancada</h2>
