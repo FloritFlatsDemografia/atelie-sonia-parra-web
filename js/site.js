@@ -189,19 +189,20 @@ function mostrar(i) {
   const a = cap.querySelector('a');
   a.href = wa(msgPeca(o));
   a.innerHTML = ICONE_WA + (o.s === 'corpo' ? 'Quero este look' : 'Pedir pelo WhatsApp');
-  history.replaceState(null, '', '#p' + pad(o.n));
+  history.replaceState(history.state, '', '#p' + pad(o.n));
 }
 
 mural.addEventListener('click', e => {
   const b = e.target.closest('button[data-i]');
   if (!b) return;
   mostrar(+b.dataset.i);
+  history.pushState({ vista: 1 }, '', location.href);
   dlg.showModal();
 });
 dlg.querySelector('.fechar').onclick = () => dlg.close();
 dlg.querySelector('.ant').onclick = () => mostrar(idx - 1);
 dlg.querySelector('.prox').onclick = () => mostrar(idx + 1);
-dlg.addEventListener('click', e => { if (e.target === dlg) dlg.close(); });
+dlg.addEventListener('click', e => { if (e.target === dlg) dlg.querySelector('.fechar').onclick(); });
 dlg.addEventListener('keydown', e => {
   if (e.key === 'ArrowLeft') mostrar(idx - 1);
   if (e.key === 'ArrowRight') mostrar(idx + 1);
@@ -264,3 +265,8 @@ const calcAro = () => {
   aroPedir.href = wa(ok ? `Olá, Sônia! Medi meu dedo: ${mm} mm, aro ${n}. Quero encomendar um anel.` : 'Olá, Sônia! Quero encomendar um anel e preciso de ajuda com o tamanho.');
 };
 aroIn.addEventListener('input', calcAro); calcAro();
+
+// Botão "voltar" do celular fecha a foto ampliada em vez de sair do site
+window.addEventListener('popstate', () => { if (dlg.open) dlg.close(); });
+dlg.addEventListener('cancel', e => { if (history.state && history.state.vista) { e.preventDefault(); history.back(); } });
+dlg.querySelector('.fechar').onclick = () => { if (history.state && history.state.vista) history.back(); else dlg.close(); };
