@@ -3,43 +3,33 @@
 const WHATSAPP = '';
 
 const IG = 'https://www.instagram.com/ateliesoniaparra/';
-const wa = texto => WHATSAPP
-  ? `https://wa.me/${WHATSAPP}?text=${encodeURIComponent(texto)}`
-  : IG;
+const wa = texto => WHATSAPP ? `https://wa.me/${WHATSAPP}?text=${encodeURIComponent(texto)}` : IG;
+const pad = n => String(n).padStart(3, '0');
 
-const pad = n => String(n).padStart(2, '0');
-const OBRAS = window.OBRAS.map((o, i) => ({ ...o, n: i + 1, s: window.slug(o.id) }));
+const OBRAS = window.OBRAS.map((o, i) => ({ ...o, n: i + 1, f: window.slug(o.id) }));
+const NOME = Object.fromEntries(window.SALAS.map(s => [s.id, s.nome]));
 
 const salasEl = document.querySelector('.salas');
-const parede = document.querySelector('.parede');
+const mural = document.querySelector('.mural');
 const contagem = document.querySelector('.contagem');
 let atual = 'todas';
 let visiveis = OBRAS;
 
-function montarSalas() {
-  salasEl.innerHTML = window.SALAS.map(s => {
-    const qtd = s.id === 'todas' ? OBRAS.length : OBRAS.filter(o => o.sala === s.id).length;
-    return `<button role="tab" data-sala="${s.id}" aria-selected="${s.id === atual}">${s.nome}<sup>${qtd}</sup></button>`;
-  }).join('');
-}
+salasEl.innerHTML = window.SALAS.map(s => {
+  const q = s.id === 'todas' ? OBRAS.length : OBRAS.filter(o => o.s === s.id).length;
+  return `<button role="tab" data-sala="${s.id}" aria-selected="${s.id === atual}">${s.nome}<sup>${q}</sup></button>`;
+}).join('');
 
-function montarParede() {
-  visiveis = atual === 'todas' ? OBRAS : OBRAS.filter(o => o.sala === atual);
-  parede.innerHTML = visiveis.map((o, i) => `
-    <figure class="obra" style="--d:${(i % 6) * 40}ms">
-      <button type="button" data-i="${i}" aria-label="Ver ${o.titulo}">
-        <img src="img/${o.s}-sm.webp" alt="${o.titulo}" loading="lazy" decoding="async">
+function montar() {
+  visiveis = atual === 'todas' ? OBRAS : OBRAS.filter(o => o.s === atual);
+  mural.innerHTML = visiveis.map((o, i) => `
+    <figure class="peca">
+      <button type="button" data-i="${i}" aria-label="Ampliar ${o.t}">
+        <img src="img/${o.f}-sm.webp" alt="${o.t}" loading="lazy" decoding="async">
       </button>
-      <figcaption class="etiqueta">
-        <small>Nº ${pad(o.n)}</small>
-        <b>${o.titulo}</b>
-        <span>${o.material}</span>
-      </figcaption>
+      <figcaption><b>${o.t}</b><small>Nº ${pad(o.n)}</small></figcaption>
     </figure>`).join('');
-  const nome = window.SALAS.find(s => s.id === atual).nome;
-  contagem.textContent = atual === 'todas'
-    ? `${visiveis.length} obras em exposição`
-    : `${nome}: ${visiveis.length} ${visiveis.length === 1 ? 'obra' : 'obras'}`;
+  contagem.textContent = `${visiveis.length} ${visiveis.length === 1 ? 'foto' : 'fotos'}`;
 }
 
 salasEl.addEventListener('click', e => {
@@ -47,29 +37,29 @@ salasEl.addEventListener('click', e => {
   if (!b) return;
   atual = b.dataset.sala;
   salasEl.querySelectorAll('button').forEach(x => x.setAttribute('aria-selected', x === b));
-  montarParede();
+  montar();
 });
 
-// Visualização ampliada
-const dlg = document.querySelector('.sala-obra');
+// Vista ampliada
+const dlg = document.querySelector('.vista');
 const dImg = dlg.querySelector('img');
-const dCap = dlg.querySelector('figcaption');
+const cap = dlg.querySelector('figcaption');
 let idx = 0;
 
 function mostrar(i) {
   idx = (i + visiveis.length) % visiveis.length;
   const o = visiveis[idx];
-  dImg.src = `img/${o.s}.webp`;
-  dImg.alt = o.titulo;
-  dCap.querySelector('small').textContent = `Nº ${pad(o.n)}`;
-  dCap.querySelector('b').textContent = o.titulo;
-  dCap.querySelector('span').textContent = o.material;
-  const a = dCap.querySelector('a');
-  a.href = wa(`Olá, Sônia! Vi no site a peça Nº ${pad(o.n)} – ${o.titulo} e gostaria de encomendar.`);
+  dImg.src = `img/${o.f}.webp`;
+  dImg.alt = o.t;
+  cap.querySelector('small').textContent = `Nº ${pad(o.n)}  ·  ${NOME[o.s]}`;
+  cap.querySelector('b').textContent = o.t;
+  cap.querySelector('span').textContent = o.m;
+  const a = cap.querySelector('a');
+  a.href = wa(`Olá, Sônia! Vi no site a peça Nº ${pad(o.n)} (${o.t}) e gostaria de saber mais.`);
   a.textContent = WHATSAPP ? 'Pedir pelo WhatsApp' : 'Pedir pelo Instagram';
 }
 
-parede.addEventListener('click', e => {
+mural.addEventListener('click', e => {
   const b = e.target.closest('button[data-i]');
   if (!b) return;
   mostrar(+b.dataset.i);
@@ -83,18 +73,24 @@ dlg.addEventListener('keydown', e => {
   if (e.key === 'ArrowLeft') mostrar(idx - 1);
   if (e.key === 'ArrowRight') mostrar(idx + 1);
 });
+let x0 = null;
+dlg.addEventListener('touchstart', e => { x0 = e.touches[0].clientX; }, { passive: true });
+dlg.addEventListener('touchend', e => {
+  if (x0 === null) return;
+  const dx = e.changedTouches[0].clientX - x0;
+  if (Math.abs(dx) > 50) mostrar(idx + (dx < 0 ? 1 : -1));
+  x0 = null;
+});
 
-// Faixa "No corpo"
-document.querySelector('.faixa').innerHTML = window.EM_USO
-  .map(c => `<img src="img/${window.slug(c)}-sm.webp" alt="Peça do ateliê em uso" loading="lazy">`).join('');
+// Faixa "No corpo": as melhores fotos de modelos
+const VITRINE = ['C1pUy_JAPUK', 'C15LOfxx3_Y', 'C1hxSO5xKMy', 'DVHZluYkVGv', 'DU8h9NnEVtz', 'CxtXlg3xpAZ', 'C1nXXYBx4oP', 'DSGWRT3kVpf', 'Cw-qu5rgMhx'];
+document.querySelector('.faixa').innerHTML = VITRINE
+  .map(c => `<img src="img/${window.slug(c)}-sm.webp" alt="Peças do ateliê em uso" loading="lazy">`).join('');
 
-// Botões gerais de contato
 document.querySelectorAll('[data-wa]').forEach(a => {
   a.href = wa('Olá, Sônia! Vim pelo site do ateliê.');
   a.target = '_blank'; a.rel = 'noopener';
-  if (!WHATSAPP) a.textContent = 'Falar com o ateliê no Instagram';
 });
 
 document.getElementById('ano').textContent = new Date().getFullYear();
-montarSalas();
-montarParede();
+montar();
