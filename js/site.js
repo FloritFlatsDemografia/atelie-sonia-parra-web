@@ -11,6 +11,11 @@ const msgPeca = o => o.s === 'corpo'
   : `Olá, Sônia! Quero encomendar a peça Nº ${pad(o.n)} – ${o.t}. Pode me passar valor e prazo?\n${SITE}#p${pad(o.n)}`;
 const ICONE_WA = '<svg viewBox="0 0 24 24" aria-hidden="true" width="16" height="16"><path fill="currentColor" d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2Zm0 18.2a8.2 8.2 0 0 1-4.2-1.2l-.3-.2-3 .8.8-2.9-.2-.3A8.2 8.2 0 1 1 12 20.2Zm4.5-6.1c-.2-.1-1.5-.7-1.7-.8s-.4-.1-.6.1-.6.8-.8 1-.3.2-.5.1a6.7 6.7 0 0 1-3.3-2.9c-.3-.4.2-.4.7-1.4a.5.5 0 0 0 0-.4l-.8-1.8c-.2-.5-.4-.4-.6-.4h-.5a1 1 0 0 0-.7.3 3 3 0 0 0-.9 2.2 5.2 5.2 0 0 0 1.1 2.7 11.8 11.8 0 0 0 4.5 4c1.7.7 2.3.8 3.2.6a2.7 2.7 0 0 0 1.8-1.2 2.2 2.2 0 0 0 .1-1.2c0-.1-.2-.2-.4-.3Z"/></svg>';
 
+// Fotos: marcam-se como carregadas para entrarem com fundido
+const marcar = r => r.querySelectorAll('img').forEach(i => { if (i.complete && i.naturalWidth) i.classList.add('ok'); });
+document.addEventListener('load', e => { if (e.target.tagName === 'IMG') e.target.classList.add('ok'); }, true);
+document.addEventListener('error', e => { if (e.target.tagName === 'IMG') e.target.classList.add('ok'); }, true);
+
 const OBRAS = window.OBRAS.map((o, i) => ({ ...o, n: i + 1, f: window.slug(o.id) }));
 
 // Etiquetas para os filtros (pensadas em quem chega para comprar)
@@ -180,6 +185,9 @@ function desenhar() {
   visiveis = [];
   mural.className = 'mural grade';
   mural.innerHTML = celulas.slice(0, limite).map(([o, tipo]) => tipo === 'modelo' ? modelo(o) : peca(o)).join('');
+  [...mural.children].slice(0, 12).forEach((el, i) => el.style.setProperty('--i', i));
+  mural.classList.remove('entra'); void mural.offsetWidth; mural.classList.add('entra');
+  marcar(mural);
   const total = celulas.length, falta = Math.max(0, total - limite);
   document.querySelector('.vazio').hidden = total > 0;
   contagem.innerHTML = filtrandoAgora() ? `<strong>${total}</strong> ${total === 1 ? 'peça encontrada' : 'peças encontradas'}` : `<strong>${total}</strong> fotos`;
@@ -219,7 +227,12 @@ let idx = 0;
 function mostrar(i) {
   idx = (i + visiveis.length) % visiveis.length;
   const o = visiveis[idx];
-  dImg.src = `img/${o.f}.webp`;
+  const novo = `img/${o.f}.webp`;
+  if (!dImg.getAttribute('src') || !dlg.open) dImg.src = novo;
+  else if (!dImg.src.endsWith(novo)) {
+    dImg.classList.add('trocando');
+    setTimeout(() => { dImg.src = novo; const fim = () => dImg.classList.remove('trocando'); dImg.complete ? fim() : dImg.addEventListener('load', fim, { once: true }); }, 180);
+  }
   dImg.alt = o.t;
   cap.querySelector('small').textContent = `Nº ${pad(o.n)}  ·  ${NOME[o.s]}`;
   cap.querySelector('b').textContent = o.t;
@@ -380,6 +393,7 @@ const PERGUNTAS = [
 let resp = [];
 function passo() {
   const corpo = qDlg.querySelector('.quiz-corpo');
+  corpo.classList.remove('passo-novo'); void corpo.offsetWidth; corpo.classList.add('passo-novo');
   if (resp.length < PERGUNTAS.length) {
     const [titulo, ops] = PERGUNTAS[resp.length];
     corpo.innerHTML = `<p class="quiz-passo">Pergunta ${resp.length + 1} de ${PERGUNTAS.length}</p><h3>${titulo}</h3>
@@ -420,5 +434,21 @@ qDlg.addEventListener('click', e => {
 
 // Títulos caligráficos: escrevem-se quando entram na tela
 document.documentElement.classList.add('js');
-const vistos = new IntersectionObserver(es => es.forEach(e => { if (e.isIntersecting) { e.target.classList.add('visto'); vistos.unobserve(e.target); } }), { threshold: .4 });
-document.querySelectorAll('.escrito').forEach(t => vistos.observe(t));
+// (observa o bloco pai: o próprio título está recortado e não contaria como visível)
+const vistos = new IntersectionObserver(es => es.forEach(e => { if (e.isIntersecting) { e.target.querySelector('.escrito').classList.add('visto'); vistos.unobserve(e.target); } }), { threshold: .3 });
+document.querySelectorAll('.escrito').forEach(t => vistos.observe(t.parentElement));
+
+// Topo encolhe ao rolar e marca a seção em que se está
+const topo = document.querySelector('.topo');
+addEventListener('scroll', () => topo.classList.toggle('rolado', scrollY > 40), { passive: true });
+const links = [...document.querySelectorAll('.topo-esq a, .nav-movel a')];
+const secoes = [...new Set(links.map(a => a.getAttribute('href')))].map(h => document.querySelector(h)).filter(Boolean);
+const io = new IntersectionObserver(es => es.forEach(e => {
+  if (!e.isIntersecting) return;
+  const id = '#' + e.target.id;
+  links.forEach(a => a.setAttribute('aria-current', a.getAttribute('href') === id));
+  const ativo = document.querySelector(`.nav-movel a[href="${id}"]`);
+  if (ativo && getComputedStyle(ativo.parentElement).display !== 'none') ativo.parentElement.scrollTo({ left: ativo.offsetLeft - 16, behavior: 'smooth' });
+}), { rootMargin: '-45% 0px -50% 0px' });
+secoes.forEach(s => io.observe(s));
+marcar(document);
