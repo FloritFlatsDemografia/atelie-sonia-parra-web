@@ -39,41 +39,35 @@ const peca = o => `
       </button>
       <figcaption><b>${o.t}</b><small>Nº ${pad(o.n)}</small></figcaption>
     </figure>`;
-const modelo = (o, lado) => `
-    <figure class="modelo ${lado}">
+const modelo = o => `
+    <figure class="peca modelo">
       <button type="button" data-i="${visiveis.push(o) - 1}" aria-label="Ampliar foto de modelo">
-        <img src="img/${o.f}.webp" alt="Peças do ateliê em uso" loading="lazy" decoding="async">
+        <img src="img/${o.f}-sm.webp" alt="Peças do ateliê em uso" loading="lazy" decoding="async">
       </button>
     </figure>`;
 
 function montar() {
   visiveis = [];
+  mural.className = 'mural grade';
   if (atual !== 'todas') {
-    const lista = OBRAS.filter(o => o.s === atual);
-    mural.className = 'mural';
-    mural.innerHTML = lista.map(peca).join('');
+    mural.innerHTML = OBRAS.filter(o => o.s === atual).map(peca).join('');
   } else {
-    // Colunas laterais: modelos. Centro: peças, começando pela que a modelo ao lado usa.
-    mural.className = 'mural salao';
+    // Cada linha: modelo | peça que ela usa | peça que a outra usa | modelo
     const porId = Object.fromEntries(OBRAS.map(o => [o.id, o]));
     const modelos = OBRAS.filter(o => o.s === 'corpo');
     const usadas = new Set();
-    let resto = OBRAS.filter(o => o.s !== 'corpo');
+    const pecas = OBRAS.filter(o => o.s !== 'corpo');
     const tirar = id => { const o = porId[id]; if (!o || usadas.has(id)) return null; usadas.add(id); return o; };
+    const proxima = () => { const o = pecas.find(x => !usadas.has(x.id) && !Object.values(PAR).includes(x.id)) || pecas.find(x => !usadas.has(x.id)); if (o) usadas.add(o.id); return o; };
     let html = '';
     for (let i = 0; i + 1 < modelos.length; i += 2) {
       const esq = modelos[i], dir = modelos[i + 1];
-      const pe = tirar(PAR[esq.id]), pd = tirar(PAR[dir.id]);
-      const livres = resto.filter(o => !usadas.has(o.id) && o !== pe && o !== pd);
-      const centro = [pe, pd].filter(Boolean);
-      while (centro.length < 6 && livres.length) { const o = livres.shift(); usadas.add(o.id); centro.push(o); }
-      // ordem visual: esquerda-topo = peça da modelo esquerda, direita-topo = peça da modelo direita
-      const ordem = pe && pd ? [pe, pd, ...centro.slice(2)] : centro;
-      html += `<div class="faixa-salao">${modelo(esq, 'esq')}${ordem.map((o, k) => peca(o).replace('class="peca"', `class="peca ${k % 2 ? 'cb' : 'ca'}"`)).join('')}${modelo(dir, 'dir')}</div>`;
+      const pe = tirar(PAR[esq.id]) || proxima();
+      const pd = tirar(PAR[dir.id]) || proxima();
+      html += modelo(esq) + peca(pe) + peca(pd) + modelo(dir);
     }
-    const sobra = modelos.length % 2 ? [modelos[modelos.length - 1]] : [];
-    const restantes = [...sobra, ...resto.filter(o => !usadas.has(o.id))];
-    html += `<div class="mural-resto">${restantes.map(peca).join('')}</div>`;
+    if (modelos.length % 2) html += modelo(modelos[modelos.length - 1]);
+    html += pecas.filter(o => !usadas.has(o.id)).map(peca).join('');
     mural.innerHTML = html;
   }
   contagem.textContent = `${visiveis.length} ${visiveis.length === 1 ? 'foto' : 'fotos'}`;
