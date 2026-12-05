@@ -456,3 +456,10 @@ strong{font-weight:500;color:inherit}
 .quiz-res .peca > button.fav{width:2.4rem;height:2.4rem;top:.5rem;right:.5rem}
 .quiz-fim{display:flex;flex-direction:column;align-items:center}
 @media (max-width:560px){.quiz-res{grid-template-columns:1fr 1fr}}
+
+/* Bancada: o processo em quatro etapas */
+.processo{list-style:none;counter-reset:etapa;margin:1.8rem 0 0;padding:0;display:grid;gap:1.2rem;max-width:44ch}
+.processo li{counter-increment:etapa;display:grid;grid-template-columns:2.4rem 1fr;column-gap:.9rem;padding-top:1.1rem;border-top:1px solid rgba(194,164,105,.3)}
+.processo li::before{content:counter(etapa);grid-row:span 2;font:400 1.9rem/1 var(--display);color:var(--ouro)}
+.processo b{font:400 1.25rem/1.25 var(--display);color:#F1F2F5}
+.processo span{color:var(--prata-2);font-size:.98rem}
