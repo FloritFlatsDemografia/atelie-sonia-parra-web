@@ -13,22 +13,69 @@ const salasEl = document.querySelector('.salas');
 const mural = document.querySelector('.mural');
 const contagem = document.querySelector('.contagem');
 let atual = 'todas';
-let visiveis = OBRAS;
+let visiveis = [];
 
 salasEl.innerHTML = window.SALAS.map(s => {
   const q = s.id === 'todas' ? OBRAS.length : OBRAS.filter(o => o.s === s.id).length;
   return `<button role="tab" data-sala="${s.id}" aria-selected="${s.id === atual}">${s.nome}<sup>${q}</sup></button>`;
 }).join('');
 
-function montar() {
-  visiveis = atual === 'todas' ? OBRAS : OBRAS.filter(o => o.s === atual);
-  mural.innerHTML = visiveis.map((o, i) => `
+// Modelo -> peça que ela está usando (para ficarem lado a lado na galeria)
+const PAR = {
+  DSGWRT3kVpf: 'C4tox_9xMyb', C1nXXYBx4oP: 'C2iyPybt7vl', C1hxaXGRp0_: 'C2iyNnlNkHv', C15LOfxx3_Y: 'C3IwyV5xaC_',
+  C1pUy_JAPUK: 'C2ns6z6x1LE', C1hxSO5xKMy: 'C2ixd6tN5Lu', CxtX4h8xo4f: 'C3Fb5vHgxeO', CxtXhBNRWoG: 'C2oBUeCtLb5',
+  CxYDSQ4gtHA: 'DCRNSk5RfX5', 'Cw-qy24gfi0': 'DAg-97_R2zm', 'Cw-qxCJgY9z': 'C2ixfqPtest', 'Cw-qstogs30': 'C_BUaqgxzJA',
+  Cw8li2fx7H5: 'C-5QzX5RG4R', CVYyYIBAXP_: 'CZpIoeaOIRb', CVYyVWsAFBW: 'DCRNbPVxr6Y', CVYyTTIgXyP: 'C2nsqH1x3ZA',
+  DgAgOPUBsDT: 'Dgd_70xIFZo', 'DXZanJNkZD-': 'DQWdhFrEQ_g', 'DVHT7x0kb-g': 'Cv8hdRnNhu7', DVHTpndkcMj: 'DAlw-5ERJ2e',
+  DU8h9NnEVtz: 'DH9yMljRKsr', DU8h0LtkQaY: 'DQWda00kX0S', DSGWnDwkXR7: 'DFiSUZ_xpJB', DSGWWJNkWLS: 'C2s7MGgRqRy',
+  DSGWCockaKZ: 'C2nvDUEReso', 'DR-wJAGkSjb': 'DfTHgU8I7Vl', 'DR-wCvSkV-x': 'DCFGgXaxgQq', DfsmnIso3oq: 'DgSoZJ5EZAQ',
+  DVHT_AUkbq0: 'DgPogWukTHt', CxtXlg3xpAZ: 'C2s6r8uxDyt', 'Cw-qu5rgMhx': 'DH9lT30xMHT'
+};
+
+const peca = o => `
     <figure class="peca">
-      <button type="button" data-i="${i}" aria-label="Ampliar ${o.t}">
+      <button type="button" data-i="${visiveis.push(o) - 1}" aria-label="Ampliar ${o.t}">
         <img src="img/${o.f}-sm.webp" alt="${o.t}" loading="lazy" decoding="async">
       </button>
       <figcaption><b>${o.t}</b><small>Nº ${pad(o.n)}</small></figcaption>
-    </figure>`).join('');
+    </figure>`;
+const modelo = (o, lado) => `
+    <figure class="modelo ${lado}">
+      <button type="button" data-i="${visiveis.push(o) - 1}" aria-label="Ampliar foto de modelo">
+        <img src="img/${o.f}.webp" alt="Peças do ateliê em uso" loading="lazy" decoding="async">
+      </button>
+    </figure>`;
+
+function montar() {
+  visiveis = [];
+  if (atual !== 'todas') {
+    const lista = OBRAS.filter(o => o.s === atual);
+    mural.className = 'mural';
+    mural.innerHTML = lista.map(peca).join('');
+  } else {
+    // Colunas laterais: modelos. Centro: peças, começando pela que a modelo ao lado usa.
+    mural.className = 'mural salao';
+    const porId = Object.fromEntries(OBRAS.map(o => [o.id, o]));
+    const modelos = OBRAS.filter(o => o.s === 'corpo');
+    const usadas = new Set();
+    let resto = OBRAS.filter(o => o.s !== 'corpo');
+    const tirar = id => { const o = porId[id]; if (!o || usadas.has(id)) return null; usadas.add(id); return o; };
+    let html = '';
+    for (let i = 0; i + 1 < modelos.length; i += 2) {
+      const esq = modelos[i], dir = modelos[i + 1];
+      const pe = tirar(PAR[esq.id]), pd = tirar(PAR[dir.id]);
+      const livres = resto.filter(o => !usadas.has(o.id) && o !== pe && o !== pd);
+      const centro = [pe, pd].filter(Boolean);
+      while (centro.length < 6 && livres.length) { const o = livres.shift(); usadas.add(o.id); centro.push(o); }
+      // ordem visual: esquerda-topo = peça da modelo esquerda, direita-topo = peça da modelo direita
+      const ordem = pe && pd ? [pe, pd, ...centro.slice(2)] : centro;
+      html += `<div class="faixa-salao">${modelo(esq, 'esq')}${ordem.map((o, k) => peca(o).replace('class="peca"', `class="peca ${k % 2 ? 'cb' : 'ca'}"`)).join('')}${modelo(dir, 'dir')}</div>`;
+    }
+    const sobra = modelos.length % 2 ? [modelos[modelos.length - 1]] : [];
+    const restantes = [...sobra, ...resto.filter(o => !usadas.has(o.id))];
+    html += `<div class="mural-resto">${restantes.map(peca).join('')}</div>`;
+    mural.innerHTML = html;
+  }
   contagem.textContent = `${visiveis.length} ${visiveis.length === 1 ? 'foto' : 'fotos'}`;
 }
 
