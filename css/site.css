@@ -599,16 +599,16 @@ main{overflow-x:clip}
 
 /* Do desenho à joia: colar em traço branco ocupando o bloco, mais forte à esquerda */
 .bancada{position:relative;overflow:hidden;isolation:isolate}
-.bancada-arte{position:absolute;z-index:-1;left:max(2%,calc(50% - 700px));top:-14%;bottom:-6%;width:min(52%,780px);transform:none;box-shadow:none;margin:0;
+.bancada-arte{position:absolute;z-index:-1;left:max(2%,calc(50% - 720px));top:-8%;bottom:-8%;width:min(54%,820px);transform:none;box-shadow:none;margin:0;
   -webkit-mask:linear-gradient(90deg,#000 55%,transparent 100%);mask:linear-gradient(90deg,#000 55%,transparent 100%)}
-.bancada-arte img{width:100%;height:100%;object-fit:contain;object-position:40% 0;opacity:.9}
+.bancada-arte img{width:100%;height:100%;object-fit:contain;object-position:40% 50%;opacity:.9}
 .bancada-texto{grid-column:2;justify-self:start;margin-left:clamp(0rem,2vw,2rem)}
 .bancada{grid-template-columns:1fr 1fr;max-width:none}
 .bancada{min-height:min(92vh,860px)}
 @media (max-width:860px){.bancada-arte{left:-20%;width:140%;top:-4%;bottom:auto;height:70%;opacity:.25}.bancada-texto{grid-column:1}}
 
 /* Do desenho à joia: uma lente revela a foto real por baixo do desenho */
-.bancada-arte .colar-foto{position:absolute;inset:0;width:100%;height:100%;object-fit:contain;object-position:40% 0;opacity:1!important;background:#F0ECE8;
+.bancada-arte .colar-foto{position:absolute;inset:0;width:100%;height:100%;object-fit:contain;object-position:40% 50%;opacity:1!important;background:#F0ECE8;
   --x:50%;--y:50%;--r:0px;clip-path:circle(var(--r) at var(--x) var(--y));transition:clip-path .35s var(--curva)}
 .bancada.lente .colar-foto{--r:clamp(110px,12vw,170px);transition:clip-path .12s linear}
 .bancada-arte::after{content:'';position:absolute;left:var(--lx,50%);top:var(--ly,50%);width:calc(2*clamp(110px,12vw,170px));aspect-ratio:1;border-radius:50%;
