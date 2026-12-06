@@ -181,19 +181,16 @@ function desenhar() {
   const portas = atual === 'todas' && !termo && !ativos.size && !verTudo;
   portasEl.hidden = !portas;
   mural.hidden = portas; contagem.hidden = portas;
-  if (portas) { visiveis = []; mural.innerHTML = ''; document.querySelector('.ver-mais').hidden = true; document.querySelector('.vazio').hidden = true; return; }
+  if (portas) { visiveis = []; mural.innerHTML = ''; document.querySelector('.vazio').hidden = true; return; }
   visiveis = [];
   mural.className = 'mural grade';
   mural.innerHTML = celulas.slice(0, limite).map(([o, tipo]) => tipo === 'modelo' ? modelo(o) : peca(o)).join('');
   [...mural.children].slice(0, 12).forEach((el, i) => el.style.setProperty('--i', i));
   mural.classList.remove('entra'); void mural.offsetWidth; mural.classList.add('entra');
   marcar(mural);
-  const total = celulas.length, falta = Math.max(0, total - limite);
+  const total = celulas.length;
   document.querySelector('.vazio').hidden = total > 0;
   contagem.innerHTML = filtrandoAgora() ? `<strong>${total}</strong> ${total === 1 ? 'peça encontrada' : 'peças encontradas'}` : `<strong>${total}</strong> fotos`;
-  const mais = document.querySelector('.ver-mais');
-  mais.hidden = falta === 0;
-  mais.textContent = `Ver mais peças (${falta})`;
 }
 
 mural.addEventListener('pointerover', e => {
@@ -201,13 +198,18 @@ mural.addEventListener('pointerover', e => {
   const im = b.querySelector('.no-corpo'); if (im && !im.src) im.src = im.dataset.src;
 });
 
-document.querySelector('.ver-mais').addEventListener('click', () => {
-  const primeira = mural.children.length;
-  limite += LOTE;
-  desenhar();
-  const alvo = mural.children[primeira]?.querySelector('button');
-  if (alvo) alvo.focus({ preventScroll: true });
-});
+// Carga contínua: ao chegar perto do fim do mural, acrescenta o próximo lote sem botão
+function carregarMais() {
+  if (mural.hidden || limite >= celulas.length) return;
+  const de = limite; limite += LOTE;
+  const tmp = document.createElement('div');
+  tmp.innerHTML = celulas.slice(de, limite).map(([o, tipo]) => tipo === 'modelo' ? modelo(o) : peca(o)).join('');
+  const novos = [...tmp.children];
+  novos.forEach(el => mural.appendChild(el));
+  marcar(mural);
+}
+new IntersectionObserver(es => { if (es.some(e => e.isIntersecting)) carregarMais(); }, { rootMargin: '0px 0px 900px 0px' })
+  .observe(document.querySelector('.mais-wrap'));
 
 salasEl.addEventListener('click', e => {
   const b = e.target.closest('button');
