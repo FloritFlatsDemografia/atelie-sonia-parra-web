@@ -665,3 +665,5 @@ main{overflow-x:clip}
 .encomendar .fone{margin:0;color:#4A4F5E;font-size:1rem}
 .encomendar .fone a{color:var(--noite);font-weight:500;text-decoration:none;border-bottom:1px solid var(--ouro)}
 .duvidas details a[data-ideia]{display:inline-block;margin-top:.4rem;color:var(--noite);font-weight:500;border-bottom:1px solid var(--ouro);text-decoration:none}
+.rodape-fim a{color:var(--prata-2);text-decoration:none;border-bottom:1px solid rgba(194,164,105,.5)}
+.rodape-fim a:hover{color:var(--ouro)}
