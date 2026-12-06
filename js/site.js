@@ -486,3 +486,20 @@ const io = new IntersectionObserver(es => es.forEach(e => {
 }), { rootMargin: '-45% 0px -50% 0px' });
 secoes.forEach(s => io.observe(s));
 marcar(document);
+
+// Do desenho à joia: lente que mostra a foto real do colar onde o mouse (ou o dedo) passa
+(() => {
+  const sec = document.querySelector('#bancada'), fig = sec && sec.querySelector('.bancada-arte'), foto = fig && fig.querySelector('.colar-foto');
+  if (!foto) return;
+  const mover = e => {
+    const r = fig.getBoundingClientRect(), x = e.clientX - r.left, y = e.clientY - r.top;
+    if (x < 0 || y < 0 || x > r.width || y > r.height) { sec.classList.remove('lente'); return; }
+    sec.classList.add('lente');
+    foto.style.setProperty('--x', x + 'px'); foto.style.setProperty('--y', y + 'px');
+    fig.style.setProperty('--lx', x + 'px'); fig.style.setProperty('--ly', y + 'px');
+  };
+  sec.addEventListener('pointermove', mover);
+  sec.addEventListener('pointerdown', mover);
+  sec.addEventListener('pointerleave', () => sec.classList.remove('lente'));
+  sec.addEventListener('pointerup', e => { if (e.pointerType !== 'mouse') setTimeout(() => sec.classList.remove('lente'), 1200); });
+})();
