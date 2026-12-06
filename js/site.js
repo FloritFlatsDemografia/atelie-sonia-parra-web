@@ -1,6 +1,6 @@
 // Número do WhatsApp do ateliê, só dígitos com DDI 55 (ex.: '5543999999999').
 // Enquanto estiver vazio, os botões levam ao Instagram.
-const WHATSAPP = '554391415067'; // +55 43 9141-5067 (Sônia)
+const WHATSAPP = '554391415067'; // WhatsApp registrado sem o 9; para ligar: +55 43 99141-5067
 
 const IG = 'https://www.instagram.com/ateliesoniaparra/';
 const wa = texto => WHATSAPP ? `https://wa.me/${WHATSAPP}?text=${encodeURIComponent(texto)}` : IG;
