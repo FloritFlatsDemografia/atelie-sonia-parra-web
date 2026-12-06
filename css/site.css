@@ -695,3 +695,36 @@ a.ri-card:hover .ri{background:var(--ouro);color:var(--noite)}
   .novas-trilho{grid-auto-columns:62%;margin:0 calc(-1 * var(--mx));padding:0 var(--mx) .6rem;scroll-padding:0 var(--mx);scrollbar-width:none}
   .novas-trilho::-webkit-scrollbar{display:none}
 }
+/* Stories na vista ampliada */
+.vista{background:rgba(18,22,40,var(--puxa,1))}
+.vista::backdrop{background:rgba(18,22,40,var(--puxa,1))}
+.lupa{position:relative;touch-action:pan-y}
+.lupa img{will-change:transform}
+.historias{display:none}
+@media (max-width:860px){
+  .historias{display:flex;gap:4px;position:fixed;top:.7rem;left:1rem;right:3.6rem;z-index:3}
+  .historias i{flex:1;height:2px;border-radius:2px;background:rgba(218,220,226,.25)}
+  .historias i.vista-ja{background:rgba(218,220,226,.7)}
+  .historias i.vista-agora{background:var(--ouro)}
+  .historias .vista-fio b{display:block;height:100%;background:var(--ouro);border-radius:2px;transition:width .3s var(--curva)}
+  .vista .seta{opacity:.35}
+}
+/* Coração do toque duplo */
+.estalo{position:absolute;left:50%;top:50%;width:min(38%,150px);aspect-ratio:1;translate:-50% -50%;pointer-events:none;z-index:4;animation:estala .8s var(--curva) forwards}
+.estalo svg{width:100%;height:100%;fill:#fff;filter:drop-shadow(0 6px 18px rgba(18,22,40,.45))}
+@keyframes estala{0%{transform:scale(0);opacity:0}15%{transform:scale(1.15);opacity:1}30%{transform:scale(.95)}45%{transform:scale(1)}80%{opacity:1}100%{transform:scale(1.05) translateY(-12px);opacity:0}}
+@media (prefers-reduced-motion:reduce){.estalo{animation-duration:.5s}}
+/* Barra da seleção */
+.selecao{display:flex;align-items:center;gap:.5rem}
+.sel-longo,.sel-enviar{display:none}
+@media (max-width:700px){
+  .selecao{left:0;right:0;bottom:0;padding:.7rem 1rem calc(.7rem + env(safe-area-inset-bottom));background:var(--noite);border-top:1px solid rgba(194,164,105,.45);justify-content:space-between;box-shadow:0 -12px 30px -14px rgba(18,22,40,.55);animation:barra-sobe .45s var(--curva)}
+  .selecao button{padding:.4rem 0;border:0;box-shadow:none;background:none}
+  .selecao b,.sel-curto{display:none}
+  .sel-longo{display:inline;font-size:.95rem}
+  .sel-enviar{display:inline-flex;align-items:center;padding:.65rem 1.1rem;border-radius:99px;background:#1F8F4E;color:#fff;text-decoration:none;font-size:.92rem;font-weight:500;white-space:nowrap}
+  .com-selecao .wa-flutuante{opacity:0;pointer-events:none;transform:translateY(20px)}
+  .com-selecao .lembrete{bottom:5.4rem}
+  .com-selecao .rodape{padding-bottom:5rem}
+}
+@keyframes barra-sobe{from{transform:translateY(100%)}}

@@ -244,11 +244,12 @@ const dImg = dlg.querySelector('.lupa img');
 const cap = dlg.querySelector('figcaption');
 let idx = 0;
 
-function mostrar(i) {
+function mostrar(i, direto) {
   idx = (i + visiveis.length) % visiveis.length;
   const o = visiveis[idx];
   const novo = `img/${o.f}.webp`;
-  if (!dImg.getAttribute('src') || !dlg.open) dImg.src = novo;
+  historias();
+  if (direto || !dImg.getAttribute('src') || !dlg.open) dImg.src = novo;
   else if (!dImg.src.endsWith(novo)) {
     dImg.classList.add('trocando');
     setTimeout(() => { dImg.src = novo; const fim = () => dImg.classList.remove('trocando'); dImg.complete ? fim() : dImg.addEventListener('load', fim, { once: true }); }, 180);
@@ -285,12 +286,17 @@ dlg.querySelector('.parecidas-fila').addEventListener('click', e => {
 
 
 
+const toque = matchMedia('(hover: none)');
+let espera = null, esperaEl = null;
+const abrirVista = i => { mostrar(i); history.pushState({ vista: 1 }, '', location.href); dlg.showModal(); };
 mural.addEventListener('click', e => {
   const b = e.target.closest('button[data-i]');
   if (!b) return;
-  mostrar(+b.dataset.i);
-  history.pushState({ vista: 1 }, '', location.href);
-  dlg.showModal();
+  if (!toque.matches) return abrirVista(+b.dataset.i);
+  // no celular: um toque abre, dois toques guardam na seleção
+  if (espera && esperaEl === b) { clearTimeout(espera); espera = null; return guardarComCoracao(visiveis[+b.dataset.i].id, b); }
+  clearTimeout(espera); esperaEl = b;
+  espera = setTimeout(() => { espera = null; abrirVista(+b.dataset.i); }, 260);
 });
 dlg.querySelector('.fechar').onclick = () => dlg.close();
 dlg.querySelector('.ant').onclick = () => mostrar(idx - 1);
@@ -300,14 +306,60 @@ dlg.addEventListener('keydown', e => {
   if (e.key === 'ArrowLeft') mostrar(idx - 1);
   if (e.key === 'ArrowRight') mostrar(idx + 1);
 });
-let x0 = null;
-dlg.addEventListener('touchstart', e => { x0 = e.touches.length === 1 ? e.touches[0].clientX : null; }, { passive: true });
-dlg.addEventListener('touchend', e => {
-  if (x0 === null) return;
-  const dx = e.changedTouches[0].clientX - x0;
-  if (Math.abs(dx) > 50) mostrar(idx + (dx < 0 ? 1 : -1));
-  x0 = null;
+// Celular, estilo stories: a foto acompanha o dedo; para o lado troca, para baixo fecha; toque duplo guarda
+const histEl = dlg.querySelector('.historias');
+function historias() {
+  const n = visiveis.length;
+  histEl.innerHTML = n <= 24 ? visiveis.map((_, k) => `<i class="${k < idx ? 'vista-ja' : k === idx ? 'vista-agora' : ''}"></i>`).join('') : `<i class="vista-fio"><b style="width:${(idx + 1) / n * 100}%"></b></i>`;
+}
+const lupa = dlg.querySelector('.lupa');
+const semMov = matchMedia('(prefers-reduced-motion: reduce)');
+let t0 = null, eixo = null, dx = 0, dy = 0, ultimoToque = 0;
+lupa.addEventListener('touchstart', e => {
+  if (e.touches.length !== 1) { t0 = null; return; }
+  t0 = { x: e.touches[0].clientX, y: e.touches[0].clientY }; eixo = null; dx = dy = 0;
+  dImg.style.transition = 'none';
+}, { passive: true });
+lupa.addEventListener('touchmove', e => {
+  if (!t0) return;
+  dx = e.touches[0].clientX - t0.x; dy = e.touches[0].clientY - t0.y;
+  if (!eixo && Math.hypot(dx, dy) > 10) eixo = Math.abs(dx) > Math.abs(dy) ? 'x' : (dy > 0 ? 'y' : 'nada');
+  if (eixo === 'x') dImg.style.transform = `translateX(${dx}px) rotate(${dx / 60}deg)`;
+  if (eixo === 'y') { dImg.style.transform = `translateY(${dy}px) scale(${Math.max(.8, 1 - dy / 1200)})`; dlg.style.setProperty('--puxa', Math.max(.35, 1 - dy / 500)); }
+  if (eixo === 'x' || eixo === 'y') e.preventDefault();
+}, { passive: false });
+lupa.addEventListener('touchend', e => {
+  if (!t0) return;
+  const solta = (t = '.3s') => { dImg.style.transition = `transform ${t} var(--curva)`; dImg.style.transform = ''; dlg.style.removeProperty('--puxa'); };
+  if (eixo === 'x' && Math.abs(dx) > 60) {
+    const lado = dx < 0 ? 1 : -1, w = innerWidth;
+    dImg.style.transition = 'transform .18s ease-in'; dImg.style.transform = `translateX(${-lado * w}px)`;
+    setTimeout(() => {
+      dImg.style.transition = 'none'; dImg.style.transform = `translateX(${lado * w}px)`;
+      mostrar(idx + lado, true); void dImg.offsetWidth; solta('.32s');
+    }, semMov.matches ? 0 : 180);
+  } else if (eixo === 'y' && dy > 110) {
+    dlg.querySelector('.fechar').onclick();
+    setTimeout(() => { dImg.style.transform = ''; dlg.style.removeProperty('--puxa'); }, 250);
+  } else solta();
+  if (!eixo) { // toque simples: dois seguidos guardam a peça
+    const agora = Date.now();
+    if (agora - ultimoToque < 320) { guardarComCoracao(visiveis[idx].id, lupa); ultimoToque = 0; } else ultimoToque = agora;
+  }
+  t0 = null;
 });
+lupa.addEventListener('dblclick', () => guardarComCoracao(visiveis[idx].id, lupa));
+
+// Coração que estoura no centro, como no Instagram
+function guardarComCoracao(id, alvo) {
+  if (!favs.has(id)) { favs.add(id); salvarFavs(); atualizarSelecao(); barra.classList.remove('pulsa'); void barra.offsetWidth; barra.classList.add('pulsa'); }
+  const c = document.createElement('span');
+  c.className = 'estalo'; c.setAttribute('aria-hidden', 'true');
+  c.innerHTML = '<svg viewBox="0 0 24 24"><path d="M12 20.5C6 16.4 3 13.3 3 9.6 3 6.9 5.1 5 7.6 5c1.8 0 3.4 1 4.4 2.6C13 6 14.6 5 16.4 5 18.9 5 21 6.9 21 9.6c0 3.7-3 6.8-9 10.9Z"/></svg>';
+  alvo.appendChild(c);
+  c.addEventListener('animationend', () => c.remove());
+  setTimeout(() => c.remove(), 1200);
+}
 
 document.querySelectorAll('[data-frete]').forEach(a => { a.href = wa('Olá, Sônia! Quanto fica o frete para o meu CEP? '); a.target = '_blank'; a.rel = 'noopener'; });
 document.querySelectorAll('[data-ideia]').forEach(a => { a.href = wa('Olá, Sônia! Tenho uma ideia de peça e queria saber se você faz. '); a.target = '_blank'; a.rel = 'noopener'; });
@@ -416,6 +468,8 @@ const sDlg = document.querySelector('.selecao-dlg');
 function atualizarSelecao() {
   barra.hidden = favs.size === 0;
   barra.querySelector('b').textContent = favs.size;
+  barra.querySelector('.sel-longo').textContent = `${favs.size} ${favs.size === 1 ? 'peça' : 'peças'} na sua seleção`;
+  document.body.classList.toggle('com-selecao', favs.size > 0);
   document.querySelectorAll('.fav[data-id]').forEach(f => f.setAttribute('aria-pressed', favs.has(f.dataset.id)));
   const itens = OBRAS.filter(o => favs.has(o.id));
   sDlg.querySelector('.selecao-lista').innerHTML = itens.length ? itens.map(o => `
@@ -425,6 +479,7 @@ function atualizarSelecao() {
   const msg = 'Olá, Sônia! Separei estas peças no site e gostaria de saber valores e prazos:\n' +
     itens.map(o => `• Nº ${pad(o.n)} – ${o.t}`).join('\n') + `\n${SITE}`;
   sDlg.querySelector('.selecao-enviar').href = wa(msg);
+  barra.querySelector('.sel-enviar').href = wa(msg);
 }
 document.addEventListener('click', e => {
   const f = e.target.closest('.fav[data-id]');
