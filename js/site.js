@@ -289,6 +289,7 @@ dlg.addEventListener('touchend', e => {
   x0 = null;
 });
 
+document.querySelectorAll('[data-frete]').forEach(a => { a.href = wa('Olá, Sônia! Quanto fica o frete para o meu CEP? '); a.target = '_blank'; a.rel = 'noopener'; });
 document.querySelectorAll('[data-ideia]').forEach(a => { a.href = wa('Olá, Sônia! Tenho uma ideia de peça e queria saber se você faz. '); a.target = '_blank'; a.rel = 'noopener'; });
 
 // Rodapé: seis peças que levam ao Instagram
