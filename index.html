@@ -18,7 +18,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Bodoni+Moda:ital,opsz,wght@0,6..96,400;0,6..96,500;1,6..96,400&family=Jost:wght@300;400;500&family=Italianno&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="css/site.css?v=60">
+<link rel="stylesheet" href="css/site.css?v=61">
 <script>document.documentElement.classList.add('js');try{if(sessionStorage.getItem('intro')||matchMedia('(prefers-reduced-motion: reduce)').matches)document.documentElement.classList.add('sem-intro');else{sessionStorage.setItem('intro','1');document.documentElement.classList.add('com-intro')}}catch(e){document.documentElement.classList.add('sem-intro')}</script>
 </head>
 <body>
@@ -166,6 +166,20 @@
     </div>
   </section>
 
+  <section id="sob-medida" class="sob-medida">
+    <figure class="sob-medida-folha" aria-hidden="true"><img src="img/colar-desenho.webp" alt="" loading="lazy"></figure>
+    <div class="sob-medida-texto">
+      <h2 class="escrito">Tem uma ideia?</h2>
+      <p>A Sônia transforma a sua ideia numa peça única, feita à mão para você.</p>
+      <ul>
+        <li>Um <strong>nome</strong>, uma <strong>inicial</strong> ou uma <strong>data</strong> que importa</li>
+        <li>Uma peça inspirada numa <strong>foto</strong> que você goste</li>
+        <li>Uma joia para <strong>combinar</strong> com outra que você já tem</li>
+      </ul>
+      <a class="botao botao-ouro" data-ideia href="#">Contar minha ideia à Sônia</a>
+    </div>
+  </section>
+
   <section id="aro" class="aro">
     <img class="aro-foto" src="img/aro-fundo.webp" alt="" aria-hidden="true" loading="lazy">
     <figure class="anel3d" aria-label="Anel do ateliê em 3D. Arraste para girar.">
@@ -209,7 +223,7 @@
   <section id="encomendar" class="encomendar">
     <h2>Como encomendar</h2>
     <ol>
-      <li><b>Escolha a peça</b><span>Na galeria, toque em "Pedir esta peça" ou, nas fotos de modelo, em "Quero este look".</span></li>
+      <li><b>Escolha a peça</b><span>Na galeria, toque em "Quero saber o preço" ou, nas fotos de modelo, em "Preço deste look".</span></li>
       <li><b>A mensagem já vai pronta</b><span>O WhatsApp abre com <strong>o número, o nome e o link da peça</strong>. Diga o tamanho do anel ou do bracelete, se for o caso.</span></li>
       <li><b>Combine com a Sônia</b><span>Ela responde com <strong>valor, prazo e forma de entrega</strong>.</span></li>
     </ol>
@@ -231,6 +245,12 @@
   </div>
   <p class="rodape-fim">© <span id="ano">2026</span> Ateliê Sônia Parra</p>
 </footer>
+
+<div class="lembrete" role="status" hidden>
+  <span class="lembrete-txt"></span>
+  <button type="button" class="lembrete-ver">Ver e enviar à Sônia</button>
+  <button type="button" class="lembrete-x" aria-label="Fechar aviso">×</button>
+</div>
 
 <div class="selecao" hidden><button type="button"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 20.5C6 16.4 3 13.3 3 9.6 3 6.9 5.1 5 7.6 5c1.8 0 3.4 1 4.4 2.6C13 6 14.6 5 16.4 5 18.9 5 21 6.9 21 9.6c0 3.7-3 6.8-9 10.9Z"/></svg>Minha seleção <b>0</b></button></div>
 
@@ -279,7 +299,7 @@
       <small></small>
       <b></b>
       <span></span>
-      <a class="botao botao-ouro" target="_blank" rel="noopener">Pedir pelo WhatsApp</a>
+      <a class="botao botao-ouro" target="_blank" rel="noopener">Quero saber o preço</a>
       <button type="button" class="fav fav-texto" data-id="" aria-pressed="false"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 20.5C6 16.4 3 13.3 3 9.6 3 6.9 5.1 5 7.6 5c1.8 0 3.4 1 4.4 2.6C13 6 14.6 5 16.4 5 18.9 5 21 6.9 21 9.6c0 3.7-3 6.8-9 10.9Z"/></svg><span class="fav-txt">Guardar na seleção</span></button>
       <div class="parecidas"><p>Peças parecidas</p><div class="parecidas-fila"></div></div>
     </figcaption>
@@ -288,7 +308,7 @@
 </dialog>
 
 <script src="js/obras.js?v=2"></script>
-<script src="js/site.js?v=30"></script>
+<script src="js/site.js?v=31"></script>
 <script src="js/anel3d.js?v=6"></script>
 </body>
 </html>

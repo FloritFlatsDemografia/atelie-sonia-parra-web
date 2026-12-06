@@ -7,8 +7,8 @@ const wa = texto => WHATSAPP ? `https://wa.me/${WHATSAPP}?text=${encodeURICompon
 const pad = n => String(n).padStart(3, '0');
 const SITE = 'https://floritflatsdemografia.github.io/atelie-sonia-parra-web/';
 const msgPeca = o => o.s === 'corpo'
-  ? `Olá, Sônia! Gostei das peças que a modelo usa na foto Nº ${pad(o.n)} do site. Pode me passar valores e disponibilidade?\n${SITE}#p${pad(o.n)}`
-  : `Olá, Sônia! Quero encomendar a peça Nº ${pad(o.n)} – ${o.t}. Pode me passar valor e prazo?\n${SITE}#p${pad(o.n)}`;
+  ? `Olá, Sônia! Quanto custam as peças que a modelo usa na foto Nº ${pad(o.n)} do site?\n${SITE}#p${pad(o.n)}`
+  : `Olá, Sônia! Quanto custa a peça Nº ${pad(o.n)} – ${o.t}?\n${SITE}#p${pad(o.n)}`;
 const ICONE_WA = '<svg viewBox="0 0 24 24" aria-hidden="true" width="16" height="16"><path fill="currentColor" d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2Zm0 18.2a8.2 8.2 0 0 1-4.2-1.2l-.3-.2-3 .8.8-2.9-.2-.3A8.2 8.2 0 1 1 12 20.2Zm4.5-6.1c-.2-.1-1.5-.7-1.7-.8s-.4-.1-.6.1-.6.8-.8 1-.3.2-.5.1a6.7 6.7 0 0 1-3.3-2.9c-.3-.4.2-.4.7-1.4a.5.5 0 0 0 0-.4l-.8-1.8c-.2-.5-.4-.4-.6-.4h-.5a1 1 0 0 0-.7.3 3 3 0 0 0-.9 2.2 5.2 5.2 0 0 0 1.1 2.7 11.8 11.8 0 0 0 4.5 4c1.7.7 2.3.8 3.2.6a2.7 2.7 0 0 0 1.8-1.2 2.2 2.2 0 0 0 .1-1.2c0-.1-.2-.2-.4-.3Z"/></svg>';
 
 // Fotos: marcam-se como carregadas para entrarem com fundido
@@ -88,14 +88,14 @@ const peca = o => `
         <img src="img/${o.f}-sm.webp" alt="${o.t}" loading="lazy" decoding="async">${MODELO_DE[o.id] ? `<img class="no-corpo" data-src="img/${window.slug(MODELO_DE[o.id])}-sm.webp" alt=""><span class="no-corpo-tag">No corpo</span>` : ''}
       </button>${coracao(o)}
       <figcaption><b>${o.t}</b><small>Nº ${pad(o.n)}</small></figcaption>
-      <a class="pedir" href="${wa(msgPeca(o))}" target="_blank" rel="noopener">${ICONE_WA}Pedir esta peça</a>
+      <a class="pedir" href="${wa(msgPeca(o))}" target="_blank" rel="noopener">${ICONE_WA}Quero saber o preço</a>
     </figure>`;
 const modelo = o => `
     <figure class="peca modelo">
       <button type="button" data-i="${visiveis.push(o) - 1}" aria-label="Ampliar foto de modelo">
         <img src="img/${o.f}-sm.webp" alt="Peças do ateliê em uso" loading="lazy" decoding="async">
       </button>${coracao(o)}
-      <a class="pedir pedir-look" href="${wa(msgPeca(o))}" target="_blank" rel="noopener">${ICONE_WA}Quero este look</a>
+      <a class="pedir pedir-look" href="${wa(msgPeca(o))}" target="_blank" rel="noopener">${ICONE_WA}Preço deste look</a>
     </figure>`;
 
 const grupos = document.querySelector('.filtros-grupos');
@@ -239,7 +239,7 @@ function mostrar(i) {
   cap.querySelector('span').textContent = o.m;
   const a = cap.querySelector('a');
   a.href = wa(msgPeca(o));
-  a.innerHTML = ICONE_WA + (o.s === 'corpo' ? 'Quero este look' : 'Pedir pelo WhatsApp');
+  a.innerHTML = ICONE_WA + (o.s === 'corpo' ? 'Preço deste look' : 'Quero saber o preço');
   history.replaceState(history.state, '', '#p' + pad(o.n));
   const f = cap.querySelector('.fav');
   f.dataset.id = o.id; f.setAttribute('aria-pressed', favs.has(o.id));
@@ -288,6 +288,10 @@ dlg.addEventListener('touchend', e => {
   if (Math.abs(dx) > 50) mostrar(idx + (dx < 0 ? 1 : -1));
   x0 = null;
 });
+
+const ideia = document.querySelector('[data-ideia]');
+ideia.href = wa('Olá, Sônia! Tenho uma ideia de peça e queria saber se você faz. ');
+ideia.target = '_blank'; ideia.rel = 'noopener';
 
 // Rodapé: seis peças que levam ao Instagram
 document.querySelector('.rodape-fotos').innerHTML = ['DgSoZJ5EZAQ', 'C15LOfxx3_Y', 'DgIPsRcx3kp', 'C--Ah3sxaFW', 'Dgd_70xIFZo', 'DfcilFIEamh']
@@ -420,6 +424,17 @@ sDlg.querySelector('.fechar').addEventListener('click', () => sDlg.close());
 sDlg.addEventListener('click', e => { if (e.target === sDlg) sDlg.close(); });
 sDlg.querySelector('.selecao-limpar').addEventListener('click', () => { favs.clear(); salvarFavs(); atualizarSelecao(); sDlg.close(); });
 atualizarSelecao();
+
+// Quem volta com peças guardadas recebe um lembrete discreto (uma vez por visita)
+(() => {
+  let ja = false; try { ja = sessionStorage.getItem('lembrete'); sessionStorage.setItem('lembrete', '1'); } catch (e) {}
+  if (ja || !favs.size) return;
+  const n = favs.size, aviso = document.querySelector('.lembrete');
+  aviso.querySelector('.lembrete-txt').textContent = `Você separou ${n} ${n === 1 ? 'peça' : 'peças'} da última vez.`;
+  setTimeout(() => { aviso.hidden = false; setTimeout(() => aviso.hidden = true, 12000); }, 3500);
+  aviso.querySelector('.lembrete-ver').onclick = () => { aviso.hidden = true; sDlg.showModal(); };
+  aviso.querySelector('.lembrete-x').onclick = () => { aviso.hidden = true; };
+})();
 
 // ---------- Encontre a sua peça em 3 perguntas ----------
 const qDlg = document.querySelector('.quiz');
