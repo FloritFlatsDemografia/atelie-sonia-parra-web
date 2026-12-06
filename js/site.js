@@ -42,6 +42,14 @@ OBRAS.forEach(o => {
   if (PERSONAL.has(o.id)) o.tags.add('personal');
   o.busca = sem([o.t, o.m, o.s, ...[...o.tags].map(t => (MOTIVOS.find(m => m[0] === t) || [, t])[1])].join(' '));
 });
+// Novidades: a data sai do próprio código do post do Instagram; as peças mais recentes ganham etiqueta
+const B64 = 'ABCDEFGHIJKLMNOPQRSTUVWXYZabcdefghijklmnopqrstuvwxyz0123456789-_';
+const dataDoPost = id => { let n = 0n; for (const c of id.slice(0, 11)) n = n * 64n + BigInt(B64.indexOf(c)); return Number(n >> 23n) + 1314220021721; };
+OBRAS.forEach(o => { o.d = dataDoPost(o.id); });
+const NOVAS = OBRAS.filter(o => o.s !== 'corpo').sort((a, b) => b.d - a.d)
+  .filter((o, i, l) => i < 10 && o.d > l[0].d - 45 * 864e5);
+NOVAS.forEach(o => { o.nova = true; o.busca += ' novidade nova lancamento'; });
+window.SALAS.splice(1, 0, { id: 'novas', nome: 'Novidades' });
 const GRUPOS = [
   ['Motivo', MOTIVOS.map(([id, nome]) => [id, nome])],
   ['Tom', [['prata', 'Só alumínio'], ['dourado', 'Alumínio e dourado']]],
@@ -63,7 +71,7 @@ let verTudo = false; // sem filtro, a galeria abre pelas coleções
 let visiveis = [];
 
 salasEl.innerHTML = window.SALAS.map(s => {
-  const q = s.id === 'todas' ? OBRAS.length : OBRAS.filter(o => o.s === s.id).length;
+  const q = s.id === 'todas' ? OBRAS.length : s.id === 'novas' ? NOVAS.length : OBRAS.filter(o => o.s === s.id).length;
   return `<button role="tab" data-sala="${s.id}" aria-selected="${s.id === atual}">${s.nome}<sup>${q}</sup></button>`;
 }).join('');
 
@@ -86,7 +94,7 @@ const peca = o => `
     <figure class="peca">
       <button type="button" data-i="${visiveis.push(o) - 1}" aria-label="Ampliar ${o.t}"${MODELO_DE[o.id] ? ' class="tem-corpo"' : ''}>
         <img src="img/${o.f}-sm.webp" alt="${o.t}" loading="lazy" decoding="async">${MODELO_DE[o.id] ? `<img class="no-corpo" data-src="img/${window.slug(MODELO_DE[o.id])}-sm.webp" alt=""><span class="no-corpo-tag">No corpo</span>` : ''}
-      </button>${coracao(o)}
+      </button>${coracao(o)}${o.nova ? '<span class="nova-tag">Novidade</span>' : ''}
       <figcaption><b>${o.t}</b><small>Nº ${pad(o.n)}</small></figcaption>
       <a class="pedir" href="${wa(msgPeca(o))}" target="_blank" rel="noopener">${ICONE_WA}Quero saber o preço</a>
     </figure>`;
@@ -117,7 +125,7 @@ document.querySelector('.limpar').addEventListener('click', () => {
   montar();
 });
 const passa = o => {
-  if (atual !== 'todas' && o.s !== atual) return false;
+  if (atual === 'novas' ? !o.nova : (atual !== 'todas' && o.s !== atual)) return false;
   if (termo && !termo.split(/\s+/).every(p => o.busca.includes(p))) return false;
   // dentro do mesmo grupo vale qualquer um; entre grupos, todos
   return GRUPOS.every(([, ops]) => { const sel = ops.map(x => x[0]).filter(x => ativos.has(x)); return !sel.length || sel.some(x => o.tags.has(x)); });
@@ -166,6 +174,16 @@ portasEl.innerHTML = `<div class="portas-grade">${PORTAS.map(([sala, id]) => {
     <span><b>${NOME[sala]}</b><small>${q} ${q === 1 ? 'peça' : 'peças'}</small></span></button>`;
 }).join('')}</div>
   <button type="button" class="ver-tudo">Ver todas as ${OBRAS.length} fotos do ateliê</button>`;
+// Faixa "Acabou de sair do ateliê": desliza no celular, abre a peça na vista
+const novasEl = document.querySelector('.novas');
+novasEl.innerHTML = `<div class="novas-cab"><h3>Acabou de sair do ateliê</h3><button type="button" class="novas-todas">Ver novidades</button></div>
+  <div class="novas-trilho">${NOVAS.map((o, i) => `<button type="button" class="nova" data-n="${i}"><img src="img/${o.f}-sm.webp" alt="" loading="lazy" decoding="async"><span class="nova-tag">Novidade</span><b>${o.t}</b></button>`).join('')}</div>`;
+novasEl.addEventListener('click', e => {
+  if (e.target.closest('.novas-todas')) return escolherSala('novas');
+  const b = e.target.closest('.nova'); if (!b) return;
+  visiveis = NOVAS.slice(); mostrar(+b.dataset.n);
+  history.pushState({ vista: 1 }, '', location.href); dlg.showModal();
+});
 const escolherSala = sala => {
   atual = sala; verTudo = sala === 'todas';
   salasEl.querySelectorAll('button').forEach(x => x.setAttribute('aria-selected', x.dataset.sala === atual));
@@ -179,7 +197,7 @@ portasEl.addEventListener('click', e => {
 
 function desenhar() {
   const portas = atual === 'todas' && !termo && !ativos.size && !verTudo;
-  portasEl.hidden = !portas;
+  portasEl.hidden = !portas; novasEl.hidden = !portas;
   mural.hidden = portas; contagem.hidden = portas;
   if (portas) { visiveis = []; mural.innerHTML = ''; document.querySelector('.vazio').hidden = true; return; }
   visiveis = [];
