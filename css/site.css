@@ -649,14 +649,19 @@ main{overflow-x:clip}
 .lembrete-x{all:unset;cursor:pointer;font-size:1.3rem;color:var(--cinza);padding:0 .3rem}
 @media (max-width:600px){.lembrete{flex-wrap:wrap;bottom:5.2rem;gap:.5rem}}
 
-/* Sob medida: tem uma ideia? */
-.sob-medida{display:grid;grid-template-columns:.9fr 1.1fr;gap:clamp(2rem,6vw,6rem);align-items:center;padding:clamp(4.5rem,11vh,7rem) var(--mx);background:#fff;color:var(--grafite)}
-.sob-medida-folha{margin:0;justify-self:center;width:min(100%,420px);transform:rotate(-2.5deg);box-shadow:0 30px 60px -30px rgba(18,22,40,.45)}
-.sob-medida-folha img{display:block;width:100%}
-.sob-medida .escrito{color:var(--noite);margin-bottom:.6rem}
-.sob-medida p{max-width:40ch;color:var(--cinza);font-size:1.08rem}
-.sob-medida ul{list-style:none;padding:0;margin:1.2rem 0 2rem;display:grid;gap:.6rem}
-.sob-medida li{position:relative;padding-left:1.6rem;color:var(--grafite)}
-.sob-medida li::before{content:'✦';position:absolute;left:0;color:var(--ouro)}
-.sob-medida strong{color:var(--noite);font-weight:500}
-@media (max-width:860px){.sob-medida{grid-template-columns:1fr}.sob-medida-folha{width:min(70%,300px)}}
+
+/* Como encomendar: passos em cartões, mais legíveis */
+.encomendar h2{margin-bottom:.6rem}
+.encomendar-sub{margin:0 0 2.4rem;color:#4A4F5E;font-size:1.08rem}
+.encomendar ol{gap:clamp(1rem,2vw,1.6rem);margin-bottom:2.6rem}
+.encomendar li{display:grid;grid-template-columns:auto 1fr;grid-template-rows:auto 1fr;column-gap:1rem;row-gap:.5rem;align-items:start;align-content:start;
+  padding:clamp(1.4rem,2.5vw,2rem);background:#fff;border:0;border-top:3px solid var(--ouro);box-shadow:0 14px 34px -24px rgba(18,22,40,.4)}
+.encomendar li::before{grid-row:1 / span 2;display:grid;place-items:center;width:2.6rem;height:2.6rem;border-radius:50%;border:1px solid var(--ouro);
+  font:400 1.35rem/1 var(--display);color:var(--ouro)}
+.encomendar li b{align-self:center;font:400 1.4rem/1.2 var(--display);color:var(--noite)}
+.encomendar li span{max-width:none;color:#4A4F5E;font-size:1.02rem;line-height:1.65}
+.encomendar li span strong{color:var(--noite);font-weight:500}
+.encomendar-acoes{display:flex;flex-wrap:wrap;align-items:center;gap:1rem 1.6rem}
+.encomendar .fone{margin:0;color:#4A4F5E;font-size:1rem}
+.encomendar .fone a{color:var(--noite);font-weight:500;text-decoration:none;border-bottom:1px solid var(--ouro)}
+.duvidas details a[data-ideia]{display:inline-block;margin-top:.4rem;color:var(--noite);font-weight:500;border-bottom:1px solid var(--ouro);text-decoration:none}

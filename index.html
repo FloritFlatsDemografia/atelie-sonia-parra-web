@@ -18,7 +18,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Bodoni+Moda:ital,opsz,wght@0,6..96,400;0,6..96,500;1,6..96,400&family=Jost:wght@300;400;500&family=Italianno&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="css/site.css?v=61">
+<link rel="stylesheet" href="css/site.css?v=62">
 <script>document.documentElement.classList.add('js');try{if(sessionStorage.getItem('intro')||matchMedia('(prefers-reduced-motion: reduce)').matches)document.documentElement.classList.add('sem-intro');else{sessionStorage.setItem('intro','1');document.documentElement.classList.add('com-intro')}}catch(e){document.documentElement.classList.add('sem-intro')}</script>
 </head>
 <body>
@@ -166,20 +166,6 @@
     </div>
   </section>
 
-  <section id="sob-medida" class="sob-medida">
-    <figure class="sob-medida-folha" aria-hidden="true"><img src="img/colar-desenho.webp" alt="" loading="lazy"></figure>
-    <div class="sob-medida-texto">
-      <h2 class="escrito">Tem uma ideia?</h2>
-      <p>A Sônia transforma a sua ideia numa peça única, feita à mão para você.</p>
-      <ul>
-        <li>Um <strong>nome</strong>, uma <strong>inicial</strong> ou uma <strong>data</strong> que importa</li>
-        <li>Uma peça inspirada numa <strong>foto</strong> que você goste</li>
-        <li>Uma joia para <strong>combinar</strong> com outra que você já tem</li>
-      </ul>
-      <a class="botao botao-ouro" data-ideia href="#">Contar minha ideia à Sônia</a>
-    </div>
-  </section>
-
   <section id="aro" class="aro">
     <img class="aro-foto" src="img/aro-fundo.webp" alt="" aria-hidden="true" loading="lazy">
     <figure class="anel3d" aria-label="Anel do ateliê em 3D. Arraste para girar.">
@@ -216,19 +202,23 @@
       <details name="duvida"><summary>Como sei o tamanho do meu anel?</summary><p>Use o <a href="#aro">guia de aro</a>: com um fio e uma régua você descobre em casa. Muitos anéis são abertos e se ajustam ao dedo.</p></details>
       <details name="duvida"><summary>Posso personalizar uma peça?</summary><p>Sim, várias peças levam <strong>iniciais, nomes ou frases gravadas</strong>. Na galeria, use o filtro "Personalizável" e conte no pedido o que quer gravar.</p></details>
       <details name="duvida"><summary>As peças são todas iguais às fotos?</summary><p>Cada peça é <strong>feita à mão</strong>, então pode ter pequenas diferenças de uma para outra. É isso que a faz única.</p></details>
+      <details name="duvida"><summary>Vocês fazem peças sob medida?</summary><p>Tem uma ideia? <strong>Um nome, uma data, uma peça inspirada numa foto</strong> ou algo para combinar com uma joia que você já tem. Conte para a Sônia e ela diz se é possível fazer. <a data-ideia href="#">Contar minha ideia no WhatsApp</a></p></details>
       <details name="duvida"><summary>Como pago e quando recebo?</summary><p>Tudo é combinado direto com a Sônia no WhatsApp: <strong>valor, forma de pagamento e prazo</strong> de cada peça.</p></details>
     </div>
   </section>
 
   <section id="encomendar" class="encomendar">
     <h2>Como encomendar</h2>
+    <p class="encomendar-sub">Três passos, tudo pelo WhatsApp e sem compromisso.</p>
     <ol>
       <li><b>Escolha a peça</b><span>Na galeria, toque em "Quero saber o preço" ou, nas fotos de modelo, em "Preço deste look".</span></li>
       <li><b>A mensagem já vai pronta</b><span>O WhatsApp abre com <strong>o número, o nome e o link da peça</strong>. Diga o tamanho do anel ou do bracelete, se for o caso.</span></li>
       <li><b>Combine com a Sônia</b><span>Ela responde com <strong>valor, prazo e forma de entrega</strong>.</span></li>
     </ol>
-    <a class="botao botao-ouro" data-wa href="#">Falar com a Sônia no WhatsApp</a>
-    <p class="fone">ou ligue: +55 43 9141-5067</p>
+    <div class="encomendar-acoes">
+      <a class="botao botao-ouro" data-wa href="#">Falar com a Sônia no WhatsApp</a>
+      <p class="fone">ou ligue: <a href="tel:+554391415067">+55 43 9141-5067</a></p>
+    </div>
   </section>
 
 </main>
@@ -308,7 +298,7 @@
 </dialog>
 
 <script src="js/obras.js?v=2"></script>
-<script src="js/site.js?v=31"></script>
+<script src="js/site.js?v=32"></script>
 <script src="js/anel3d.js?v=6"></script>
 </body>
 </html>

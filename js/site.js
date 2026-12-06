@@ -289,9 +289,7 @@ dlg.addEventListener('touchend', e => {
   x0 = null;
 });
 
-const ideia = document.querySelector('[data-ideia]');
-ideia.href = wa('Olá, Sônia! Tenho uma ideia de peça e queria saber se você faz. ');
-ideia.target = '_blank'; ideia.rel = 'noopener';
+document.querySelectorAll('[data-ideia]').forEach(a => { a.href = wa('Olá, Sônia! Tenho uma ideia de peça e queria saber se você faz. '); a.target = '_blank'; a.rel = 'noopener'; });
 
 // Rodapé: seis peças que levam ao Instagram
 document.querySelector('.rodape-fotos').innerHTML = ['DgSoZJ5EZAQ', 'C15LOfxx3_Y', 'DgIPsRcx3kp', 'C--Ah3sxaFW', 'Dgd_70xIFZo', 'DfcilFIEamh']
