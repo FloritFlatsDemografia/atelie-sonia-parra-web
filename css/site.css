@@ -116,7 +116,7 @@ h1{margin:0}
 .encomendar li b{font:400 1.4rem/1.2 var(--display);color:var(--noite)}
 .encomendar li span{max-width:32ch;color:var(--cinza)}
 
-.rodape{display:flex;justify-content:space-between;flex-wrap:wrap;gap:1rem;padding:2rem var(--mx);font-size:.85rem;color:var(--prata-2);border-top:1px solid rgba(218,220,226,.12)}
+
 
 /* vista ampliada */
 .vista{border:0;padding:0;margin:0;width:100vw;height:100svh;max-width:none;max-height:none;background:var(--noite);color:var(--prata)}
@@ -312,7 +312,7 @@ strong{font-weight:500;color:inherit}
 .duvidas details p strong{color:var(--noite)}
 .duvidas a{color:var(--noite);text-decoration-color:var(--ouro)}
 
-.rodape{align-items:baseline}
+
 @media (max-width:860px){
   .presente-pecas{display:flex;overflow-x:auto;scroll-snap-type:x mandatory;margin-right:calc(-1*var(--mx));padding-right:var(--mx);scrollbar-width:none}
   .presente-peca{flex:0 0 78%;scroll-snap-align:start}
@@ -608,7 +608,7 @@ main{overflow-x:clip}
 @media (max-width:860px){.bancada-arte{left:-20%;width:140%;top:-4%;bottom:auto;height:70%;opacity:.25}.bancada-texto{grid-column:1}}
 
 /* Do desenho à joia: uma lente revela a foto real por baixo do desenho */
-.bancada-arte .colar-foto{position:absolute;inset:0;width:100%;height:100%;object-fit:contain;object-position:40% 0;opacity:1!important;
+.bancada-arte .colar-foto{position:absolute;inset:0;width:100%;height:100%;object-fit:contain;object-position:40% 0;opacity:1!important;background:#F0ECE8;
   --x:50%;--y:50%;--r:0px;clip-path:circle(var(--r) at var(--x) var(--y));transition:clip-path .35s var(--curva)}
 .bancada.lente .colar-foto{--r:clamp(110px,12vw,170px);transition:clip-path .12s linear}
 .bancada-arte::after{content:'';position:absolute;left:var(--lx,50%);top:var(--ly,50%);width:calc(2*clamp(110px,12vw,170px));aspect-ratio:1;border-radius:50%;
@@ -617,3 +617,24 @@ main{overflow-x:clip}
 .lente-dica{font-size:.88rem;color:var(--ouro)!important;margin-top:-.4rem;max-width:none!important}
 .lente-dica::before{content:'◎ '}
 @media (hover:none){.lente-dica{display:none}}
+
+/* Rodapé: assinatura, fotos do Instagram e contatos */
+.rodape{position:relative;padding:clamp(4rem,10vh,6rem) var(--mx) 2rem;background:var(--noite);color:var(--prata-2);text-align:center;border-top:1px solid rgba(194,164,105,.35)}
+.rodape-assinatura{margin:0;font:400 clamp(4.5rem,10vw,8rem)/.8 'Italianno',cursive;color:#F1F2F5}
+.rodape-sub{margin:.8rem auto 2.6rem;font-size:.95rem;color:var(--prata-2)}
+.rodape-fotos{display:grid;grid-template-columns:repeat(6,1fr);gap:.5rem;max-width:1100px;margin:0 auto 3rem;text-decoration:none;position:relative}
+.rodape-fotos img{width:100%;aspect-ratio:1;object-fit:cover;filter:saturate(.9);transition:transform var(--lento) var(--curva),filter var(--base)}
+.rodape-fotos span{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);padding:.6rem 1.2rem;background:rgba(18,22,40,.82);color:#F1F2F5;border:1px solid var(--ouro);font-size:.9rem;white-space:nowrap;pointer-events:none}
+.rodape-fotos:hover img{filter:saturate(1)}
+.rodape-fotos:hover img:nth-child(odd){transform:scale(1.03)}
+.rodape-info{display:grid;grid-template-columns:repeat(4,auto);justify-content:center;gap:1.2rem clamp(2rem,6vw,5rem);padding:2rem 0;border-top:1px solid rgba(218,220,226,.1);border-bottom:1px solid rgba(218,220,226,.1);max-width:1100px;margin:0 auto}
+.rodape-info div{display:grid;gap:.2rem}
+.rodape-info small{color:var(--ouro);font-size:.78rem;letter-spacing:.04em}
+.rodape-info a,.rodape-info span{color:#E6E8EE;text-decoration:none;font-size:.98rem}
+.rodape-info a:hover{color:var(--ouro)}
+.rodape-fim{margin:1.6rem 0 0;font-size:.8rem}
+@media (max-width:700px){.rodape-fotos{grid-template-columns:repeat(3,1fr)}.rodape-info{grid-template-columns:1fr 1fr;text-align:left}}
+.anel3d{isolation:isolate}
+.anel3d::before{content:'';position:absolute;z-index:-1;left:50%;top:60%;width:62%;max-width:330px;aspect-ratio:4/1;transform:translate(-50%,-50%);border-radius:50%;
+  background:radial-gradient(closest-side,rgba(18,22,40,.28),transparent);filter:blur(6px);pointer-events:none}
+.tem-3d .anel3d{display:grid}

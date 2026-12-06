@@ -77,9 +77,19 @@ void main(){
   vec3 p=ro+rd*t,n=normal(p),r=reflect(rd,n);
   float fres=.6+.4*pow(1.-max(dot(-rd,n),0.),3.);
   vec3 base=vec3(.93,.94,.97);
-  vec3 col=base*estudio(r)*fres;
-  float spec=pow(max(dot(r,normalize(vec3(.5,.6,.6))),0.),60.);
-  col+=spec*.9;
+  vec3 col;
+  if(modelo>1.5){
+    // acetinado escovado: riscos finos ao longo da faixa, reflexo mais difuso
+    vec3 q=p;q.yz*=rot(1.2+pitch);q.xy*=rot(yaw);
+    float a=atan(q.x,-q.y);
+    float risco=fract(sin(floor(q.z*260.+a*3.)*12.9898)*43758.5453);
+    vec3 r2=normalize(r+n*.35);
+    col=base*mix(estudio(r2),vec3(.82,.84,.88),.35)*(.92+.08*risco)*(.85+.15*fres);
+    col+=pow(max(dot(r2,normalize(vec3(.5,.6,.6))),0.),12.)*.35;
+  } else {
+    col=base*estudio(r)*fres;
+    col+=pow(max(dot(r,normalize(vec3(.5,.6,.6))),0.),60.)*.9;
+  }
   col=pow(col,vec3(.9));
   gl_FragColor=vec4(col,1.);
 }`;

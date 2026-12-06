@@ -289,6 +289,10 @@ dlg.addEventListener('touchend', e => {
   x0 = null;
 });
 
+// Rodapé: seis peças que levam ao Instagram
+document.querySelector('.rodape-fotos').innerHTML = ['DgSoZJ5EZAQ', 'C15LOfxx3_Y', 'DgIPsRcx3kp', 'C--Ah3sxaFW', 'Dgd_70xIFZo', 'DfcilFIEamh']
+  .map(id => `<img src="img/${window.slug(id)}-sm.webp" alt="" loading="lazy">`).join('') + '<span>Ver mais no Instagram</span>';
+
 document.querySelectorAll('[data-wa]').forEach(a => {
   a.href = wa('Olá, Sônia! Vim pelo site do ateliê e gostaria de encomendar uma peça.');
   a.target = '_blank'; a.rel = 'noopener';
