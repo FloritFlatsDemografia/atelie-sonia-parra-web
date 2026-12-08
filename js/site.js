@@ -16,7 +16,8 @@ const marcar = r => r.querySelectorAll('img').forEach(i => { if (i.complete && i
 document.addEventListener('load', e => { if (e.target.tagName === 'IMG') e.target.classList.add('ok'); }, true);
 document.addEventListener('error', e => { if (e.target.tagName === 'IMG') e.target.classList.add('ok'); }, true);
 
-const OBRAS = window.OBRAS.map((o, i) => ({ ...o, n: i + 1, f: window.slug(o.id) }));
+const OBRAS = window.OBRAS.map((o, i) => ({ ...o, n: i + 1, f: window.slug(o.id) })).filter(o => !o.oculta); // n fixo: peças ocultas não mudam a numeração
+const PORN = n => OBRAS.find(o => o.n === n);
 
 // Etiquetas para os filtros (pensadas em quem chega para comprar)
 const DOURADO = new Set('DgPogWukTHt Df28iASo-zN DfKb-YSER6l DO8-f4JEdRo DFiSUZ_xpJB DFiSlCiRq5J C2nvDUEReso C2ixcRdN5e5 C2ixZmINlhD DfcilFIEamh DJh5ry0RzES Dgd_70xIFZo DQWdoxhkZf8 DQWdhFrEQ_g DQWda00kX0S DMMEXSwR9W3 DH_wdmMxDHo DH9ovmRxH_S DH9lT30xMHT DHelQ1sRykh DHef-DoRPpM DFlFUIBxqyY DFfMmbhR-yD DDAH_qeRDxy DC906rlRFZA DBZx9FERKYi DBXBg_JxhTL DBNHL7cREQ7 DAg-97_R2zm DAf31hHRiNp DAb83JfR7fh DAlw-5ERJ2e C-3gy5ZRYDj C-z7TiGRUlt C-xJHgtxUR5 C6G_6DIgDEf C4tox_9xMyb C3IwyV5xaC_ C2iyPybt7vl C2iyNnlNkHv C2iyDDMNapf C2iyAptNxIb Cw2JXMMulM5 DJBsX_NxwOS Cv8hdRnNhu7 DgIPsRcx3kp'.split(' '));
@@ -27,7 +28,7 @@ const MOTIVOS = [
   ['coracao', 'Coração', /cora[cç][aã]o/i],
   ['estrela', 'Estrela', /estrela(?!-do-mar)/i],
   ['natureza', 'Flores e folhas', /flor|folha|rosa|borboleta|p[aá]ssaro|andorinha|costela|pl[aá]tano|org[aâ]nic|bichinho|macaquinho/i],
-  ['mar', 'Mar', /concha|b[uú]zio|cavalo|estrela-do-mar|caracol|baleia|sereia|onda|rio/i],
+  ['mar', 'Mar', /concha|alga|b[uú]zio|cavalo|estrela-do-mar|caracol|baleia|sereia|onda|rio/i],
   ['fe', 'Fé', /anjo|divino|aparecida|nossa senhora|s[aã]o bento|perp[eé]tuo|f[eé] e amor|gratid[aã]o/i],
   ['geo', 'Formas geométricas', /quadrad|hex[aá]gono|hept[aá]gono|fatia|leque|arco|c[ií]rculo|elo|[oó]rbita|disco|aro|janela|gota|lua|meia-lua|sinete|frestas|escultura|esfera|liso|largos|torcid/i],
   ['letras', 'Letras e frases', /inicial|amor|frase|gravad|gratid[aã]o|f[eé] e amor/i]
@@ -279,7 +280,7 @@ function parecidas(o) {
 }
 dlg.querySelector('.parecidas-fila').addEventListener('click', e => {
   const b = e.target.closest('[data-n]'); if (!b) return;
-  const o = OBRAS[+b.dataset.n - 1];
+  const o = PORN(+b.dataset.n);
   let i = visiveis.indexOf(o); if (i < 0) i = visiveis.push(o) - 1;
   mostrar(i);
 });
@@ -379,7 +380,7 @@ montar();
 // Link direto para uma peça (#p012) abre a vista ampliada
 function abrirDoLink() {
   const m = location.hash.match(/^#p(\d{3})$/); if (!m) return;
-  const o = OBRAS[+m[1] - 1]; if (!o) return;
+  const o = PORN(+m[1]); if (!o) return;
   let i = visiveis.indexOf(o); if (i < 0) i = visiveis.push(o) - 1;
   mostrar(i); dlg.showModal();
 }
@@ -432,7 +433,7 @@ gDlg.querySelector('.fechar').addEventListener('click', () => gDlg.close());
 gDlg.addEventListener('click', e => { if (e.target === gDlg) gDlg.close(); });
 document.querySelector('.presente-pecas').addEventListener('click', e => {
   const a = e.target.closest('[data-n]'); if (!a) return;
-  e.preventDefault(); embrulhar(OBRAS[+a.dataset.n - 1]);
+  e.preventDefault(); embrulhar(PORN(+a.dataset.n));
 });
 document.querySelector('[data-presente]').addEventListener('click', e => { e.preventDefault(); embrulhar(null); });
 
@@ -545,7 +546,7 @@ qDlg.addEventListener('click', e => {
   if (e.target.closest('.quiz-refazer')) { resp = []; return passo(); }
   const ver = e.target.closest('.quiz-res [data-n]');
   if (ver) {
-    const o = OBRAS[+ver.dataset.n - 1]; qDlg.close();
+    const o = PORN(+ver.dataset.n); qDlg.close();
     let i = visiveis.indexOf(o); if (i < 0) i = visiveis.push(o) - 1;
     mostrar(i); history.pushState({ vista: 1 }, '', location.href); dlg.showModal(); return;
   }
