@@ -167,11 +167,11 @@ const filtrandoAgora = () => atual !== 'todas' || termo || ativos.size;
 document.querySelector('.contagem-total').textContent = `${OBRAS.length} fotos`;
 
 // Entrada por coleções: uma "porta" por tipo de peça
-const PORTAS = [['brincos', 'DgIPsRcx3kp'], ['colares', 'DgPogWukTHt'], ['aneis', 'C--Ah3sxaFW'], ['pulseiras', 'DgSoZJ5EZAQ'], ['sacra', 'DI7E_juRqAa'], ['ceramica', 'DfcilFIEamh']];
+const PORTAS = [['brincos', 'DgIPsRcx3kp'], ['colares', 'DgPogWukTHt'], ['aneis', 'DDAICaQxVJS'], ['pulseiras', 'DgSoZJ5EZAQ'], ['sacra', 'DI7E_juRqAa'], ['ceramica', 'DfcilFIEamh']];
 const portasEl = document.querySelector('.portas');
 portasEl.innerHTML = `<div class="portas-grade">${PORTAS.map(([sala, id]) => {
   const q = OBRAS.filter(o => o.s === sala).length;
-  return `<button type="button" class="porta" data-sala="${sala}"><img src="${sala === 'aneis' ? 'img/aro-fundo.webp' : `img/${window.slug(id)}.webp`}" alt="" loading="lazy" decoding="async">
+  return `<button type="button" class="porta" data-sala="${sala}"><img src="img/${window.slug(id)}.webp" alt="" loading="lazy" decoding="async">
     <span><b>${NOME[sala]}</b><small>${q} ${q === 1 ? 'peça' : 'peças'}</small></span></button>`;
 }).join('')}</div>
   <button type="button" class="ver-tudo">Ver todas as ${OBRAS.length} fotos do ateliê</button>`;
