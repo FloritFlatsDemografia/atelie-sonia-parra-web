@@ -171,7 +171,7 @@ const PORTAS = [['brincos', 'DgIPsRcx3kp'], ['colares', 'DgPogWukTHt'], ['aneis'
 const portasEl = document.querySelector('.portas');
 portasEl.innerHTML = `<div class="portas-grade">${PORTAS.map(([sala, id]) => {
   const q = OBRAS.filter(o => o.s === sala).length;
-  return `<button type="button" class="porta" data-sala="${sala}"><img src="${sala === 'aneis' ? 'img/capa-aneis.webp' : `img/${window.slug(id)}.webp`}" alt="" loading="lazy" decoding="async">
+  return `<button type="button" class="porta" data-sala="${sala}"><img src="${sala === 'aneis' ? 'img/capa-aneis.webp?v=2' : `img/${window.slug(id)}.webp`}" alt="" loading="lazy" decoding="async">
     <span><b>${NOME[sala]}</b><small>${q} ${q === 1 ? 'peça' : 'peças'}</small></span></button>`;
 }).join('')}</div>
   <button type="button" class="ver-tudo">Ver todas as ${OBRAS.length} fotos do ateliê</button>`;
