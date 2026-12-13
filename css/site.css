@@ -1173,7 +1173,7 @@ main,.abertura,.duvidas{background:#FBF7EF}
 }
 /* Abertura no celular: Brincos Gota pequenos, embaixo, sem tocar no retrato */
 @media (max-width:860px){
-  .abertura::after{top:auto;bottom:.5rem;right:auto;left:50%;transform:translateX(-50%);height:auto;width:min(58vw,270px);aspect-ratio:460/400;
+  .abertura::after{top:auto;bottom:-.4rem;right:auto;left:60%;transform:translateX(-50%);height:auto;width:min(58vw,270px);aspect-ratio:460/400;
     background:url(../img/abertura-gotas.webp) center/cover no-repeat;opacity:.75}
 }
-@media (min-width:440px) and (max-width:860px){.abertura::after{left:32%}}
+@media (min-width:440px) and (max-width:860px){.abertura::after{left:38%}}
