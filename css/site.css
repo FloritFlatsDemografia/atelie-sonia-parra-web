@@ -1150,3 +1150,7 @@ main,.abertura,.duvidas{background:#FBF7EF}
   .sobre-nome{font-size:min(3.6vw,1rem)}
   .nome-svg{width:min(60%,300px)}
 }
+
+/* Lema da abertura: texto um pouco mais grosso, negritas continuam a destacar */
+.lema{font-weight:400}
+.lema strong{font-weight:600}
