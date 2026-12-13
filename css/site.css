@@ -627,7 +627,7 @@ main{overflow-x:clip}
 .bancada-texto{grid-column:2;justify-self:start;margin-left:clamp(0rem,2vw,2rem)}
 .bancada{grid-template-columns:1fr 1fr;max-width:none}
 .bancada{min-height:min(92vh,860px)}
-@media (max-width:860px){.bancada-arte{left:-20%;width:140%;top:-4%;bottom:auto;height:70%;opacity:.25}.bancada-texto{grid-column:1}}
+@media (max-width:860px){.bancada{grid-template-columns:1fr;min-height:0}.bancada-arte{left:-20%;width:140%;top:-4%;bottom:auto;height:70%;opacity:.25}.bancada-texto{grid-column:1;justify-self:stretch;margin-left:0}.bancada-texto p,.processo{max-width:none}}
 
 /* Do desenho à joia: uma lente revela a foto real por baixo do desenho */
 .bancada-arte .colar-foto{position:absolute;inset:0;width:100%;height:100%;object-fit:contain;object-position:40% 50%;opacity:1!important;background:#F0ECE8;
