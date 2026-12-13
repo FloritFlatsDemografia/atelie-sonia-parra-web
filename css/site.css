@@ -1159,6 +1159,6 @@ main,.abertura,.duvidas{background:#FBF7EF}
 .wa-flutuante{background:var(--terra)}
 .wa-flutuante:hover{background:#86503A}
 
-/* Abertura: "Encomendar pelo WhatsApp" igual a "Ver a galeria" */
-.abertura .acoes .botao-linha{background:var(--ouro);border-color:var(--ouro);color:var(--noite)}
-.abertura .acoes .botao-linha:hover{background:transparent;border-color:var(--ouro);color:var(--ouro)}
+/* Menu: botão Encomendar no dourado de "Ver a galeria" */
+.topo-pedir{background:var(--ouro);border-color:var(--ouro);color:var(--noite)}
+.topo-pedir:hover{background:#D4B97E;border-color:#D4B97E;color:var(--noite)}
