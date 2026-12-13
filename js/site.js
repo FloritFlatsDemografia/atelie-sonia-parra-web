@@ -471,7 +471,7 @@ const PRESENTE = ['C2iyAptNxIb', 'C-z7TiGRUlt', 'DCCwi8sRRBM', 'C2iybu2tHyD', 'D
 document.querySelector('.presente-pecas').innerHTML = PRESENTE.map(id => {
   const o = OBRAS.find(x => x.id === id); if (!o) return '';
   return `<a class="presente-peca" href="#p${pad(o.n)}" data-n="${o.n}">
-    <span class="foto"><img src="img/${o.f}.webp" alt="${o.t}" loading="lazy"><em>Embrulhar para presente</em></span><span class="nome">${o.t}</span></a>`;
+    <span class="foto"><img src="img/${o.f}.webp" alt="${o.t}" loading="lazy"></span><span class="nome">${o.t}</span><em>Embrulhar para presente <span aria-hidden="true">→</span></em></a>`;
 }).join('');
 
 // ---------- Embrulhar para presente: caixa que se abre + cartão ----------

@@ -19,7 +19,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Bodoni+Moda:ital,opsz,wght@0,6..96,400;0,6..96,500;1,6..96,400&family=Jost:wght@300;400;500&family=Italianno&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="css/site.css?v=78">
+<link rel="stylesheet" href="css/site.css?v=79">
 <script>document.documentElement.classList.add('js');try{if(sessionStorage.getItem('intro')||matchMedia('(prefers-reduced-motion: reduce)').matches)document.documentElement.classList.add('sem-intro');else{sessionStorage.setItem('intro','1');document.documentElement.classList.add('com-intro')}}catch(e){document.documentElement.classList.add('sem-intro')}</script>
 </head>
 <body>
@@ -141,16 +141,25 @@
   </section>
 
   <section id="presente" class="presente">
-    <div class="presente-cab">
+    <div class="presente-lado">
       <p class="presente-pre">Para presentear</p>
       <h2>Uma joia feita à mão com o nome de quem você ama</h2>
-      <p class="presente-txt">Iniciais, frases gravadas, corações e medalhas de fé. <strong>Diga que é presente</strong> e a Sônia ajuda a escolher a peça e prepara tudo para a entrega.</p>
+      <p class="presente-txt"><strong>Diga que é presente</strong> e a Sônia ajuda a escolher a peça, escreve o cartão e prepara tudo para a entrega.</p>
+      <ul class="presente-ideias" aria-label="Ideias de presente">
+        <li>Iniciais e nomes</li><li>Frases gravadas</li><li>Corações</li><li>Medalhas de fé</li>
+      </ul>
+      <div class="presente-cartao" aria-hidden="true">
+        <svg class="pc-laco" viewBox="0 0 120 60"><path d="M60 32C40 6 10 8 14 28s34 10 46 4ZM60 32c20-26 50-24 46-4s-34 10-46 4Z"/><path d="M56 32l-14 26M64 32l14 26"/><circle cx="60" cy="32" r="6"/></svg>
+        <p class="pc-para">Para você,</p>
+        <p class="pc-msg">que esta joia guarde todo o nosso carinho.</p>
+        <p class="pc-de">com amor</p>
+      </div>
+      <div class="presente-acoes">
+        <a class="botao botao-ouro" data-presente href="#">Quero dar de presente</a>
+        <span class="presente-nota">Enviamos para <strong>todo o Brasil</strong></span>
+      </div>
     </div>
     <div class="presente-pecas"></div>
-    <div class="presente-acoes">
-      <a class="botao botao-ouro" data-presente href="#">Quero dar de presente</a>
-      <span class="presente-nota">Enviamos para <strong>todo o Brasil</strong></span>
-    </div>
   </section>
 
   <section class="cuidados">
@@ -263,7 +272,6 @@
     </div>
   </div>
   <a class="rodape-fotos" href="https://www.instagram.com/ateliesoniaparra/" target="_blank" rel="noopener" aria-label="Ver mais peças no Instagram @ateliesoniaparra"></a>
-  <p class="rodape-grande" aria-hidden="true">Sônia Parra</p>
   <div class="rodape-base">
     <p class="rodape-fim">© <span id="ano">2026</span> Ateliê Sônia Parra</p>
     <p class="rodape-legal"><a href="privacidade.html">Privacidade</a><a href="termos.html">Termos, trocas e garantia</a><a href="acessibilidade.html">Acessibilidade</a></p>
@@ -334,7 +342,7 @@
 </dialog>
 
 <script src="js/obras.js?v=3"></script>
-<script src="js/site.js?v=51"></script>
+<script src="js/site.js?v=52"></script>
 <script src="js/anel3d.js?v=6"></script>
 <script src="js/medicao.js?v=2"></script>
 </body>
