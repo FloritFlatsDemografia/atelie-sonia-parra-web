@@ -1154,3 +1154,7 @@ main,.abertura,.duvidas{background:#FBF7EF}
 /* Lema da abertura: texto um pouco mais grosso, negritas continuam a destacar */
 .lema{font-weight:400}
 .lema strong{font-weight:600}
+
+/* Botão flutuante do WhatsApp na cor do menu */
+.wa-flutuante{background:var(--terra)}
+.wa-flutuante:hover{background:#86503A}
