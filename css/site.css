@@ -833,3 +833,20 @@ main,.abertura,.duvidas{background:#FBF7EF}
 .aro .anel3d figcaption,.aro .anel3d figcaption span{color:#F3D3BF}
 .aro-calc{color:var(--grafite)}
 .aro-calc strong{color:var(--noite)}
+/* Banner da galeria (busca e filtros) em terracota cheia */
+.buscador{background:var(--terra);color:#F6E6DA;border-bottom-color:#7E4A33}
+.buscador::before{opacity:.16;mix-blend-mode:multiply}
+.buscador::after{background:linear-gradient(90deg,var(--terra) 30%,rgba(156,94,67,.55))}
+@media (max-width:860px){.buscador::after{background:linear-gradient(var(--terra) 30%,rgba(156,94,67,.7))}}
+.buscador h2{color:#FFF8F1}
+.buscador-sub{color:#F1DCCD}
+.buscador-sub strong{color:#FFE9C2}
+.buscador .busca input{border-color:#7E4A33}
+.buscador .busca input:focus{box-shadow:0 0 0 4px rgba(255,233,194,.4)}
+.buscador .salas button{color:#FBEFE6;border-color:rgba(255,240,228,.45)}
+.buscador .salas button:hover{border-color:#FFE9C2;color:#fff}
+.buscador .salas button sup{color:#F1DCCD}
+.buscador .filtros summary{color:#FBEFE6;border-color:#FFE9C2}
+.quiz-abrir{border-color:rgba(255,240,228,.6)}
+.quiz-abrir strong{color:#FFE9C2}
+.quiz-abrir:hover,.quiz-abrir:focus-visible{background:rgba(255,240,228,.14)}
