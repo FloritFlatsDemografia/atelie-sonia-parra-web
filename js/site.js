@@ -195,6 +195,8 @@ portasEl.addEventListener('click', e => {
   const p = e.target.closest('.porta'); if (p) return escolherSala(p.dataset.sala);
   if (e.target.closest('.ver-tudo')) escolherSala('todas');
 });
+// Círculos das coleções na abertura (como os destaques do Instagram): abrem a galeria já filtrada
+document.querySelectorAll('.colecao').forEach(c => c.addEventListener('click', e => { e.preventDefault(); escolherSala(c.dataset.sala); }));
 
 function desenhar() {
   const portas = atual === 'todas' && !termo && !ativos.size && !verTudo;
@@ -459,7 +461,7 @@ if (intro && !document.documentElement.classList.contains('sem-intro')) {
   const fecha = () => intro.classList.add('fim');
   intro.addEventListener('animationend', e => { if (e.animationName === 'some') fecha(); });
   intro.addEventListener('click', fecha);
-  setTimeout(fecha, 2400);
+  setTimeout(fecha, 3000);
 }
 
 
