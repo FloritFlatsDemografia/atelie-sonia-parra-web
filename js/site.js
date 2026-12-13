@@ -464,6 +464,13 @@ function abrirDoLink() {
 dlg.addEventListener('close', () => { if (/^#p\d{3}$/.test(location.hash)) history.replaceState(null, '', location.pathname); });
 abrirDoLink();
 
+// Link direto para uma sala da galeria (#sala-sacra, #sala-brincos…), usado nos anúncios
+(() => {
+  const m = location.hash.match(/^#sala-([a-z]+)$/); if (!m) return;
+  if (!SALAS.some(s => s.id === m[1])) return;
+  escolherSala(m[1]);
+})();
+
 // Botão flutuante só aparece depois da abertura (lá já há botões de pedido)
 const flut = document.querySelector('.wa-flutuante');
 new IntersectionObserver(([e]) => flut.classList.toggle('escondido', e.isIntersecting), { threshold: .25 })
