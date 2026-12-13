@@ -1177,3 +1177,9 @@ main,.abertura,.duvidas{background:#FBF7EF}
     background:url(../img/abertura-gotas.webp) center/cover no-repeat;opacity:.75}
 }
 @media (min-width:440px) and (max-width:860px){.abertura::after{left:38%}}
+
+/* Qual é o seu aro: também no computador o anel desenhado a traço, no lugar do 3D */
+@media (min-width:861px){
+  .aro .aro-foto,.aro .anel3d{display:none!important}
+  .aro-ilustra{display:block;grid-column:1;grid-row:1;justify-self:center;align-self:center;width:100%;max-width:400px;height:auto}
+}
