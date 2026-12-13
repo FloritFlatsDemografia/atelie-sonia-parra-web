@@ -765,15 +765,18 @@ a.ri-card:hover .ri{background:var(--ouro);color:var(--noite)}
   .duvidas::before{width:260px;left:auto;right:-90px;top:20px;bottom:auto;opacity:.4}
   .encomendar::before{width:240px;right:-80px;top:-30px;opacity:.35}
 }
-/* Menu em dourado claro (champanhe), do mesmo tom dos botões dourados mas bem mais suave */
-.topo{background:#F3EBDA;border-bottom-color:rgba(194,164,105,.38)}
-.topo-esq a{color:#6F6146}
-.topo-esq a:hover,.topo-esq a[aria-current="true"]{color:var(--noite);border-color:var(--ouro)}
-.topo-ig{color:#6F6146}
-.topo-pedir{border-color:#8C7546;color:var(--noite)}
-.topo-pedir:hover{background:var(--noite);border-color:var(--noite);color:#F3EBDA}
-.topo.rolado{box-shadow:0 6px 24px -18px rgba(120,96,50,.55)}
+/* Menu em dourado claro (champanhe), do mesmo tom dos botões dourados mas mais suave; textos escuros para bom contraste */
+.topo{background:#EDE0C4;border-bottom-color:rgba(150,120,60,.45)}
+.topo-esq a{color:#3E3322;font-weight:400}
+.topo .marca-nome{font-weight:400}
+.topo-esq a:hover,.topo-esq a[aria-current="true"]{color:var(--noite);border-color:#8C6F35}
+.topo-ig{color:#3E3322}
+.topo-ig:hover{color:var(--noite)}
+.marca{color:#2B2A2E}
+.topo-pedir{border-color:#3E3322;color:#1D1A14}
+.topo-pedir:hover{background:var(--noite);border-color:var(--noite);color:#EDE0C4}
+.topo.rolado{box-shadow:0 6px 24px -18px rgba(110,84,36,.6)}
 @media (max-width:860px){
-  .nav-movel{background:#F3EBDA;border-bottom:1px solid rgba(194,164,105,.38)}
-  .nav-movel a{border-color:rgba(140,117,70,.35);color:#4E4433}
+  .nav-movel{background:#EDE0C4;border-bottom:1px solid rgba(150,120,60,.45)}
+  .nav-movel a{border-color:rgba(90,70,35,.45);color:#2E2618;font-weight:400}
 }
