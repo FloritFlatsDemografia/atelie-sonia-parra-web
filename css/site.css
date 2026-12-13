@@ -1170,5 +1170,5 @@ main,.abertura,.duvidas{background:#FBF7EF}
 /* Abertura no celular: sem os dois botões (fica o espaço) e foto dos brincos mais visível */
 @media (max-width:860px){
   .abertura .acoes{visibility:hidden}
-  .abertura::after{opacity:.6}
+  .abertura::after{opacity:.6;background-image:url(../img/abertura-gotas.webp)}
 }
