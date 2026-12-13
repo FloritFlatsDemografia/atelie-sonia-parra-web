@@ -352,26 +352,32 @@ strong{font-weight:500;color:inherit}
   .buscador .salas button{flex:none}
 }
 
-/* Intro: a pedra de alumínio do logo pousa, um brilho passa pelo metal e o nome se abre */
-#intro{position:fixed;inset:0;z-index:100;display:grid;place-items:center;background:var(--noite);cursor:pointer;
-  animation:some .55s ease-in 2.05s forwards}
+/* Intro: as linhas dos destaques do Instagram se desenham, a pedra vira alumínio, o nome se abre
+   e o telão sobe enquanto a pedra voa para o seu lugar no menu */
+#intro{position:fixed;inset:0;z-index:100;cursor:pointer}
 .sem-intro #intro,#intro.fim{display:none}
-.intro-logo{display:grid;justify-items:center;gap:clamp(1.4rem,3.5vmin,2.2rem)}
-.intro-sp{width:clamp(150px,24vmin,230px);height:auto;overflow:visible}
-.intro-pedra{transform-box:fill-box;transform-origin:50% 60%;animation:pousa .95s cubic-bezier(.2,.8,.25,1) both}
-.intro-brilho{animation:reluz .9s cubic-bezier(.45,.05,.35,1) .6s both}
-.intro-sombra{opacity:.55;animation:aclara 1s ease-out .55s both}
-@keyframes aclara{from{opacity:.55}to{opacity:0}}
-.intro-letras{opacity:0;animation:grava .55s ease-out .85s forwards}
-.intro-nome{margin:0 -.4em 0 0;font:300 clamp(1rem,2.2vmin,1.3rem)/1 var(--sans);letter-spacing:.4em;color:var(--prata);
-  opacity:0;animation:abre-nome .9s var(--curva) 1s forwards}
-@keyframes pousa{from{opacity:0;transform:translateY(-18px) rotate(-16deg) scale(.7)}60%{opacity:1}to{opacity:1;transform:none}}
+.intro-telon{position:absolute;inset:0;background:var(--noite)}
+.intro-sp{position:absolute;left:50%;top:45%;width:clamp(150px,24vmin,220px);height:auto;transform:translate(-50%,-50%);overflow:visible}
+.intro-contorno{stroke-dasharray:1;stroke-dashoffset:1;animation:desenha .55s ease-out forwards,apaga .3s ease-out .75s forwards}
+.intro-circulo{stroke-dasharray:1;stroke-dashoffset:1;transform-box:fill-box;transform-origin:center;animation:desenha .5s ease-out .1s forwards,encaixa .4s ease-in .6s forwards}
+.intro-pedra{opacity:0;animation:aparece-op .35s ease-out .5s forwards}
+.intro-brilho{animation:reluz .6s ease-in-out .8s both}
+.intro-letras{opacity:0;animation:aparece-op .35s ease-out .95s forwards}
+.intro-nome{position:absolute;left:50%;top:calc(45% + clamp(95px,15vmin,140px));transform:translateX(-50%);margin:0;white-space:nowrap;
+  font:300 clamp(1rem,2.2vmin,1.3rem)/1 var(--sans);letter-spacing:.42em;color:var(--prata);opacity:0;
+  animation:abre-nome .55s var(--curva) 1.05s forwards,apaga .2s ease-in 1.75s forwards}
+#intro.sai .intro-telon{animation:telon .55s cubic-bezier(.7,0,.25,1) forwards}
+@keyframes desenha{to{stroke-dashoffset:0}}
+@keyframes apaga{to{opacity:0}}
+@keyframes encaixa{to{transform:translateX(-38px) scale(.3);opacity:0}}
+@keyframes aparece-op{to{opacity:1}}
 @keyframes reluz{from{transform:rotate(18deg) translateX(0)}to{transform:rotate(18deg) translateX(200px)}}
-@keyframes grava{from{opacity:0;transform:translateY(1.5px)}to{opacity:1;transform:none}}
-@keyframes abre-nome{from{opacity:0;letter-spacing:1.1em;margin-right:-1.1em}to{opacity:1;letter-spacing:.4em;margin-right:-.4em}}
-@keyframes some{to{opacity:0;visibility:hidden}}
+@keyframes abre-nome{from{opacity:0;letter-spacing:1.1em}to{opacity:1;letter-spacing:.42em}}
+@keyframes telon{to{transform:translateY(-100%)}}
+/* enquanto a intro roda, o logo do menu espera a pedra chegar */
+.com-intro:not(.intro-feita) .marca-sp{opacity:0}
 /* com intro, a abertura começa depois do anel */
-.com-intro .retrato img{animation-delay:2.1s}
+.com-intro .retrato img{animation-delay:2.2s}
 .com-intro .letras text{animation-delay:1.75s}
 .com-intro .letras text + text{animation-delay:1.95s}
 .com-intro .sombra-ouro text{animation-delay:2.5s}
@@ -746,7 +752,7 @@ a.ri-card:hover .ri{background:var(--ouro);color:var(--noite)}
 @keyframes barra-sobe{from{transform:translateY(100%)}}
 
 /* o aviso de cookies espera a intro terminar */
-.com-intro .cookies{animation:tarde .4s ease-out 2.5s both}
+.com-intro .cookies{animation:tarde .4s ease-out 2.6s both}
 @keyframes tarde{from{opacity:0;visibility:hidden}to{opacity:1;visibility:visible}}
 /* Detalhe de identidade: as linhas dos destaques do Instagram (pedra + círculo), em traço fino terracota, no fundo dos blocos claros */
 .cuidados,.duvidas,.encomendar{position:relative;isolation:isolate;overflow:hidden}

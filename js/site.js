@@ -453,13 +453,31 @@ window.addEventListener('popstate', () => { if (dlg.open) dlg.close(); });
 dlg.addEventListener('cancel', e => { if (history.state && history.state.vista) { e.preventDefault(); history.back(); } });
 dlg.querySelector('.fechar').onclick = () => { if (history.state && history.state.vista) history.back(); else dlg.close(); };
 
-// Intro: some ao terminar ou com um toque
+// Intro: as linhas se desenham, a pedra vira alumínio e voa até o logo do menu enquanto o telão sobe
 const intro = document.getElementById('intro');
 if (intro && !document.documentElement.classList.contains('sem-intro')) {
-  const fecha = () => intro.classList.add('fim');
-  intro.addEventListener('animationend', e => { if (e.animationName === 'some') fecha(); });
+  let feita = false;
+  const fecha = () => {
+    if (feita) return; feita = true;
+    document.documentElement.classList.add('intro-feita');
+    intro.classList.add('fim');
+  };
+  const sai = () => {
+    if (feita) return;
+    const pedra = intro.querySelector('.intro-sp');
+    const alvo = document.querySelector('.marca-sp');
+    intro.classList.add('sai');
+    if (pedra && alvo && pedra.animate) {
+      const a = pedra.getBoundingClientRect(), b = alvo.getBoundingClientRect();
+      const dx = (b.left + b.width / 2) - (a.left + a.width / 2), dy = (b.top + b.height / 2) - (a.top + a.height / 2);
+      const k = b.width / a.width;
+      pedra.animate([{ transform: 'translate(-50%,-50%)' }, { transform: `translate(calc(-50% + ${dx}px),calc(-50% + ${dy}px)) scale(${k})` }],
+        { duration: 550, easing: 'cubic-bezier(.7,0,.25,1)', fill: 'forwards' }).onfinish = fecha;
+    }
+    setTimeout(fecha, 700);
+  };
+  setTimeout(sai, 1850);
   intro.addEventListener('click', fecha);
-  setTimeout(fecha, 3000);
 }
 
 
