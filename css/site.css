@@ -765,3 +765,15 @@ a.ri-card:hover .ri{background:var(--ouro);color:var(--noite)}
   .duvidas::before{width:260px;left:auto;right:-90px;top:20px;bottom:auto;opacity:.4}
   .encomendar::before{width:240px;right:-80px;top:-30px;opacity:.35}
 }
+/* Menu em dourado claro (champanhe), do mesmo tom dos botões dourados mas bem mais suave */
+.topo{background:#F3EBDA;border-bottom-color:rgba(194,164,105,.38)}
+.topo-esq a{color:#6F6146}
+.topo-esq a:hover,.topo-esq a[aria-current="true"]{color:var(--noite);border-color:var(--ouro)}
+.topo-ig{color:#6F6146}
+.topo-pedir{border-color:#8C7546;color:var(--noite)}
+.topo-pedir:hover{background:var(--noite);border-color:var(--noite);color:#F3EBDA}
+.topo.rolado{box-shadow:0 6px 24px -18px rgba(120,96,50,.55)}
+@media (max-width:860px){
+  .nav-movel{background:#F3EBDA;border-bottom:1px solid rgba(194,164,105,.38)}
+  .nav-movel a{border-color:rgba(140,117,70,.35);color:#4E4433}
+}
