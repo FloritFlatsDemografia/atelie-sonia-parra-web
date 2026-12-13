@@ -19,7 +19,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Bodoni+Moda:ital,opsz,wght@0,6..96,400;0,6..96,500;1,6..96,400&family=Jost:wght@300;400;500&family=Italianno&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="css/site.css?v=77">
+<link rel="stylesheet" href="css/site.css?v=78">
 <script>document.documentElement.classList.add('js');try{if(sessionStorage.getItem('intro')||matchMedia('(prefers-reduced-motion: reduce)').matches)document.documentElement.classList.add('sem-intro');else{sessionStorage.setItem('intro','1');document.documentElement.classList.add('com-intro')}}catch(e){document.documentElement.classList.add('sem-intro')}</script>
 </head>
 <body>
@@ -120,8 +120,11 @@
         <input id="busca" type="search" placeholder="Busque por coração, pérola, estrela, inicial…" autocomplete="off">
       </div>
       <div class="salas" role="tablist" aria-label="Tipo de peça"></div>
-      <button type="button" class="quiz-abrir">Não sabe por onde começar? <strong>Encontre a sua peça em 3 perguntas</strong></button>
-      <details class="filtros">
+      <div class="buscador-lado">
+        <button type="button" class="quiz-abrir">Não sabe por onde começar? <strong>Encontre a sua peça em 3 perguntas</strong></button>
+        <button type="button" class="filtros-abrir" aria-expanded="false" aria-controls="filtros">Mais filtros: motivo, tom e detalhes<span class="filtros-ativos"></span></button>
+      </div>
+      <details class="filtros" id="filtros">
         <summary>Mais filtros: motivo, tom e detalhes<span class="filtros-ativos"></span></summary>
         <div class="filtros-grupos"></div>
       </details>
@@ -217,32 +220,55 @@
   </section>
 
   <section id="encomendar" class="encomendar">
-    <h2>Como encomendar</h2>
-    <p class="encomendar-sub">Três passos, tudo pelo WhatsApp e sem compromisso.</p>
-    <ol>
-      <li><b>Escolha a peça</b><span>Na galeria, toque em "Quero saber o preço" ou, nas fotos de modelo, em "Preço deste look".</span></li>
-      <li><b>A mensagem já vai pronta</b><span>O WhatsApp abre com <strong>o número, o nome e o link da peça</strong>. Diga o tamanho do anel ou do bracelete, se for o caso.</span></li>
-      <li><b>Combine com a Sônia</b><span>Ela responde com <strong>valor, prazo e forma de entrega</strong>.</span></li>
-    </ol>
-    <div class="encomendar-acoes">
-      <a class="botao botao-ouro" data-wa href="#">Falar com a Sônia no WhatsApp</a>
-      <p class="fone">ou ligue: <a href="tel:+5543991415067">+55 43 99141-5067</a></p>
+    <div class="encomendar-cab">
+      <p class="encomendar-pre">Pelo WhatsApp, sem compromisso</p>
+      <h2>Como encomendar</h2>
+      <p class="encomendar-sub">Três passos simples. Quem responde é a própria Sônia.</p>
+      <div class="encomendar-acoes">
+        <a class="botao botao-ouro" data-wa href="#">Falar com a Sônia no WhatsApp</a>
+        <p class="fone">ou ligue: <a href="tel:+5543991415067">+55 43 99141-5067</a></p>
+      </div>
     </div>
+    <ol class="passos">
+      <li><span class="passo-n" aria-hidden="true">01</span><div><b>Escolha a peça</b><span>Na galeria, toque em "Quero saber o preço" ou, nas fotos de modelo, em "Preço deste look".</span></div></li>
+      <li><span class="passo-n" aria-hidden="true">02</span><div><b>A mensagem já vai pronta</b><span>O WhatsApp abre com <strong>o número, o nome e o link da peça</strong>. Diga o tamanho do anel ou do bracelete, se for o caso.</span></div></li>
+      <li><span class="passo-n" aria-hidden="true">03</span><div><b>Combine com a Sônia</b><span>Ela responde com <strong>valor, prazo e forma de entrega</strong>.</span></div></li>
+    </ol>
   </section>
 
 </main>
 
 <footer class="rodape">
-  <div class="rodape-logo"><img src="img/logo-sp.svg?v=1" alt="" width="112" height="95" loading="lazy"><p class="rodape-assinatura">SONIA PARRA</p></div>
-  <p class="rodape-sub">Joias em alumínio e peças em cerâmica, feitas à mão em Londrina</p>
-  <a class="rodape-fotos" href="https://www.instagram.com/ateliesoniaparra/" target="_blank" rel="noopener" aria-label="Ver mais peças no Instagram @ateliesoniaparra"></a>
-  <div class="rodape-info">
-    <a class="ri-card ri-wa" data-wa href="#"><svg class="ri" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M4.5 19.5l1.1-3.6A8 8 0 1 1 8.4 18.6z"/><path d="M9.2 8.6c.3 2.6 2.2 4.6 4.9 5.3l1-1.1-1.6-.9-.7.6c-1-.4-1.9-1.3-2.3-2.3l.6-.7-.9-1.6z" fill="currentColor" stroke="none"/></svg><small>WhatsApp</small><b>+55 43 99141-5067</b><span class="ri-cta">Conversar agora</span></a>
-    <a class="ri-card" href="https://www.instagram.com/ateliesoniaparra/" target="_blank" rel="noopener"><svg class="ri" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><rect x="4" y="4" width="16" height="16" rx="4.5"/><circle cx="12" cy="12" r="3.6"/><circle cx="16.6" cy="7.4" r=".6" fill="currentColor"/></svg><small>Instagram</small><b>@ateliesoniaparra</b><span class="ri-cta">Ver as novidades</span></a>
-    <div class="ri-card"><svg class="ri" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M12 21s-6.5-6-6.5-11a6.5 6.5 0 0 1 13 0c0 5-6.5 11-6.5 11z"/><circle cx="12" cy="10" r="2.3"/></svg><small>Ateliê</small><b>Londrina, PR</b><span class="ri-nota">Feito à mão, peça por peça</span></div>
-    <a class="ri-card" data-frete href="#"><svg class="ri" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M3.5 7.5L12 3l8.5 4.5v9L12 21l-8.5-4.5z"/><path d="M3.5 7.5L12 12l8.5-4.5M12 12v9"/></svg><small>Envios</small><b>Para todo o Brasil</b><span class="ri-cta">Consultar o frete</span></a>
+  <div class="rodape-topo">
+    <div class="rodape-marca">
+      <img src="img/logo-sp.svg?v=1" alt="" width="112" height="95" loading="lazy">
+      <p class="rodape-assinatura">SONIA PARRA</p>
+      <p class="rodape-lema">Joias em alumínio e peças em cerâmica, feitas à mão, uma a uma, em Londrina.</p>
+    </div>
+    <nav class="rodape-col" aria-label="Seções do site">
+      <h3>O ateliê</h3>
+      <a href="#galeria">Galeria</a><a href="#presente">Presentes</a><a href="#bancada">O processo</a><a href="#aro">Qual é o seu aro</a><a href="#duvidas">Dúvidas</a>
+    </nav>
+    <div class="rodape-col">
+      <h3>Contato</h3>
+      <a data-wa href="#"><svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M4.5 19.5l1.1-3.6A8 8 0 1 1 8.4 18.6z"/><path d="M9.2 8.6c.3 2.6 2.2 4.6 4.9 5.3l1-1.1-1.6-.9-.7.6c-1-.4-1.9-1.3-2.3-2.3l.6-.7-.9-1.6z" fill="currentColor" stroke="none"/></svg>+55 43 99141-5067</a>
+      <a href="https://www.instagram.com/ateliesoniaparra/" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><rect x="4" y="4" width="16" height="16" rx="4.5"/><circle cx="12" cy="12" r="3.6"/><circle cx="16.6" cy="7.4" r=".6" fill="currentColor"/></svg>@ateliesoniaparra</a>
+      <span><svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M12 21s-6.5-6-6.5-11a6.5 6.5 0 0 1 13 0c0 5-6.5 11-6.5 11z"/><circle cx="12" cy="10" r="2.3"/></svg>Londrina, PR</span>
+      <a data-frete href="#"><svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M3.5 7.5L12 3l8.5 4.5v9L12 21l-8.5-4.5z"/><path d="M3.5 7.5L12 12l8.5-4.5M12 12v9"/></svg>Envios para todo o Brasil</a>
+    </div>
+    <div class="rodape-col rodape-convite">
+      <h3>Encomende a sua</h3>
+      <p>Cada peça é feita à mão. Conte o que procura e a Sônia responde pessoalmente.</p>
+      <a class="botao botao-ouro" data-wa href="#">Conversar no WhatsApp</a>
+    </div>
   </div>
-  <p class="rodape-fim">© <span id="ano">2026</span> Ateliê Sônia Parra · <a href="privacidade.html">Privacidade</a> · <a href="termos.html">Termos, trocas e garantia</a> · <a href="acessibilidade.html">Acessibilidade</a></p>
+  <a class="rodape-fotos" href="https://www.instagram.com/ateliesoniaparra/" target="_blank" rel="noopener" aria-label="Ver mais peças no Instagram @ateliesoniaparra"></a>
+  <p class="rodape-grande" aria-hidden="true">Sônia Parra</p>
+  <div class="rodape-base">
+    <p class="rodape-fim">© <span id="ano">2026</span> Ateliê Sônia Parra</p>
+    <p class="rodape-legal"><a href="privacidade.html">Privacidade</a><a href="termos.html">Termos, trocas e garantia</a><a href="acessibilidade.html">Acessibilidade</a></p>
+    <a class="rodape-subir" href="#inicio">Voltar ao topo <span aria-hidden="true">↑</span></a>
+  </div>
 </footer>
 
 <div class="lembrete" role="status" hidden>
@@ -308,7 +334,7 @@
 </dialog>
 
 <script src="js/obras.js?v=3"></script>
-<script src="js/site.js?v=50"></script>
+<script src="js/site.js?v=51"></script>
 <script src="js/anel3d.js?v=6"></script>
 <script src="js/medicao.js?v=2"></script>
 </body>

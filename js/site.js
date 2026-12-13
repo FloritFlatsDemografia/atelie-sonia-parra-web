@@ -16,6 +16,16 @@ const marcar = r => r.querySelectorAll('img').forEach(i => { if (i.complete && i
 document.addEventListener('load', e => { if (e.target.tagName === 'IMG') e.target.classList.add('ok'); }, true);
 document.addEventListener('error', e => { if (e.target.tagName === 'IMG') e.target.classList.add('ok'); }, true);
 
+// Aparição suave das fotos ao rolar (só um leve esmaecer e subir alguns pixels)
+const CALMO = matchMedia('(prefers-reduced-motion: reduce)').matches;
+const obsRevela = 'IntersectionObserver' in window ? new IntersectionObserver(es => es.forEach(e => {
+  if (e.isIntersecting) { e.target.classList.add('visto'); obsRevela.unobserve(e.target); }
+}), { rootMargin: '0px 0px -6% 0px' }) : null;
+const revelar = els => {
+  if (CALMO || !obsRevela) return;
+  els.forEach((el, i) => { el.classList.add('revela'); el.style.setProperty('--d', i % 4); obsRevela.observe(el); });
+};
+
 const OBRAS = window.OBRAS.map((o, i) => ({ ...o, n: i + 1, f: window.slug(o.id) })).filter(o => !o.oculta); // n fixo: peças ocultas não mudam a numeração
 const PORN = n => OBRAS.find(o => o.n === n);
 
@@ -139,7 +149,7 @@ let celulas = [];
 function montar(manter) {
   if (!manter) limite = LOTE;
   const filtrando = termo || ativos.size;
-  document.querySelector('.filtros-ativos').textContent = ativos.size ? ` (${ativos.size})` : '';
+  document.querySelectorAll('.filtros-ativos').forEach(x => x.textContent = ativos.size ? ` (${ativos.size})` : '');
   celulas = [];
   if (atual !== 'todas' || filtrando) {
     OBRAS.filter(o => passa(o) && (atual === 'corpo' || o.s !== 'corpo')).forEach(o => celulas.push([o, 'peca']));
@@ -211,19 +221,30 @@ novasEl.addEventListener('click', e => {
     raf = (alvo || Math.abs(vel) > 0.01) ? requestAnimationFrame(laco) : 0;
   };
   const anda = v => { alvo = v; if (!raf) raf = requestAnimationFrame(laco); };
-  caixa.addEventListener('mouseenter', () => { if (calmo) return; pos = trilho.scrollLeft; trilho.classList.add('auto'); anda(0.85); });
-  caixa.addEventListener('mouseleave', () => { anda(0); setTimeout(() => { if (!alvo) trilho.classList.remove('auto'); }, 700); });
-  trilho.addEventListener('mouseover', e => { if (e.target.closest('.nova')) anda(0); });
-  trilho.addEventListener('mouseout', e => { if (e.target.closest('.nova') && !e.relatedTarget?.closest?.('.nova') && caixa.matches(':hover') && !calmo) anda(0.85); });
+  // velocidade conforme o cursor: no meio anda devagar (e para sobre uma peça);
+  // perto da borda direita acelera para a frente, perto da esquerda volta depressa
+  let dentro = false;
+  const reger = e => {
+    if (calmo) return;
+    const r = caixa.getBoundingClientRect(), t = ((e.clientX - r.left) / r.width) * 2 - 1;
+    if (e.target.closest('.novas-seta')) return anda(0);
+    const borda = Math.abs(t) > 0.5;
+    if (borda) { const k = (Math.abs(t) - 0.5) / 0.5; anda(Math.sign(t) * (1.5 + k * k * 12)); }
+    else anda(e.target.closest('.nova') ? 0 : 0.85);
+  };
+  caixa.addEventListener('mouseenter', e => { if (calmo) return; dentro = true; pos = trilho.scrollLeft; trilho.classList.add('auto'); reger(e); });
+  caixa.addEventListener('mousemove', e => { if (dentro) reger(e); });
+  caixa.addEventListener('mouseleave', () => { dentro = false; anda(0); setTimeout(() => { if (!alvo) trilho.classList.remove('auto'); }, 700); });
   caixa.addEventListener('click', e => {
     const b = e.target.closest('.novas-seta'); if (!b) return;
+    dentro = false; setTimeout(() => { dentro = caixa.matches(':hover'); }, 700);
     const d = b.classList.contains('prox') ? 1 : -1;
     anda(0); cancelAnimationFrame(raf); raf = 0; vel = 0;
     pos = trilho.scrollLeft + d * passo();
     if (pos >= metade()) { trilho.scrollLeft -= metade(); pos -= metade(); }
     if (pos < 0) { trilho.scrollLeft += metade(); pos += metade(); }
     trilho.scrollTo({ left: pos, behavior: calmo ? 'auto' : 'smooth' });
-    setTimeout(() => { pos = trilho.scrollLeft; if (caixa.matches(':hover') && !calmo && !trilho.querySelector('.nova:hover')) anda(0.85); }, 650);
+    setTimeout(() => { pos = trilho.scrollLeft; }, 650);
   });
 })();
 const escolherSala = sala => {
@@ -247,6 +268,7 @@ function desenhar() {
   mural.innerHTML = celulas.slice(0, limite).map(([o, tipo]) => tipo === 'modelo' ? modelo(o) : peca(o)).join('');
   [...mural.children].slice(0, 12).forEach((el, i) => el.style.setProperty('--i', i));
   mural.classList.remove('entra'); void mural.offsetWidth; mural.classList.add('entra');
+  revelar([...mural.children].slice(12));
   marcar(mural);
   const total = celulas.length;
   document.querySelector('.vazio').hidden = total > 0;
@@ -266,6 +288,7 @@ function carregarMais() {
   tmp.innerHTML = celulas.slice(de, limite).map(([o, tipo]) => tipo === 'modelo' ? modelo(o) : peca(o)).join('');
   const novos = [...tmp.children];
   novos.forEach(el => mural.appendChild(el));
+  revelar(novos);
   marcar(mural);
 }
 new IntersectionObserver(es => { if (es.some(e => e.isIntersecting)) carregarMais(); }, { rootMargin: '0px 0px 900px 0px' })
@@ -416,6 +439,16 @@ document.querySelectorAll('[data-wa]').forEach(a => {
 });
 
 document.getElementById('ano').textContent = new Date().getFullYear();
+
+// Botão "Mais filtros" ao lado do teste (computador): abre e fecha o painel de filtros
+(() => {
+  const btn = document.querySelector('.filtros-abrir'), det = document.querySelector('.filtros');
+  if (!btn || !det) return;
+  btn.addEventListener('click', () => { det.open = !det.open; });
+  det.addEventListener('toggle', () => btn.setAttribute('aria-expanded', det.open));
+})();
+// Fotos que aparecem com suavidade fora da galeria
+revelar([...document.querySelectorAll('.porta, .presente-peca, .rodape-fotos img, .passos li')]);
 montar();
 
 // Link direto para uma peça (#p012) abre a vista ampliada
