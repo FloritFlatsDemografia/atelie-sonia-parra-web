@@ -1132,3 +1132,5 @@ main,.abertura,.duvidas{background:#FBF7EF}
 @media (max-width:860px){.buscador::after{background:linear-gradient(var(--terra) 45%,rgba(156,94,67,.88))}}
 .galeria::before{left:auto;right:-6vw;top:auto;bottom:4%;width:clamp(300px,30vw,460px);opacity:.55;transform:rotate(-10deg)}
 .aro::before{opacity:.5}
+/* sem linhas de identidade na abertura, em Do desenho à joia e no rodapé */
+.abertura::before,.bancada::after,.rodape::before{display:none}
