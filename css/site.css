@@ -740,6 +740,7 @@ a.ri-card:hover .ri{background:var(--ouro);color:var(--noite)}
 @media (prefers-reduced-motion:reduce){.estalo{animation-duration:.5s}}
 /* Barra da seleção */
 .selecao{display:flex;align-items:center;gap:.5rem}
+.selecao[hidden]{display:none}
 .sel-longo,.sel-enviar{display:none}
 @media (max-width:700px){
   .selecao{left:0;right:0;bottom:0;padding:.7rem 1rem calc(.7rem + env(safe-area-inset-bottom));background:var(--noite);border-top:1px solid rgba(194,164,105,.45);justify-content:space-between;box-shadow:0 -12px 30px -14px rgba(36,31,26,.55);animation:barra-sobe .45s var(--curva)}
