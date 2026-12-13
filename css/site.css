@@ -1,4 +1,6 @@
 :root{
+  --terra:#9C5E43;
+  --terra-claro:#D9A68A;
   --noite:#241F1A;
   --noite-2:#2F2923;
   --prata:#EAE3D6;
@@ -784,3 +786,20 @@ a.ri-card:hover .ri{background:var(--ouro);color:var(--noite)}
 /* Tema creme e dourado: fundos claros em creme em vez de branco puro */
 main,.abertura,.duvidas{background:#FBF7EF}
 .nav-movel{background:#EDE0C4}
+
+/* Cor complementar: terracota dos destaques do Instagram da Sônia (cerâmica), para dar identidade junto ao dourado */
+.sobre-nome{color:var(--terra)}
+.presente-pre{color:var(--terra-claro)}
+.processo li::before{color:var(--terra-claro)}
+.quiz-abrir::before{color:var(--terra-claro)}
+.encomendar li::before{color:var(--terra)}
+.ver-tudo{border-bottom-color:var(--terra)}
+.ver-tudo:hover{color:var(--terra)}
+.duvidas-lista a,.cuidados a{color:var(--terra);text-decoration-color:currentColor}
+.rodape{border-top:3px solid var(--terra)}
+/* Bloco "Cuidados com a peça" em terracota cheia */
+.cuidados{background:var(--terra);color:#FBF3EA}
+.cuidados h2,.cuidados-texto p:first-child{color:#FFF8F1}
+.cuidados-texto p{color:#F6E6DA}
+.cuidados-texto strong{color:#fff}
+.cuidados::before{background-image:url(../img/linhas-creme.svg);opacity:.35}
