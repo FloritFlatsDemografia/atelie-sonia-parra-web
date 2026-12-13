@@ -372,7 +372,6 @@ strong{font-weight:500;color:inherit}
 @keyframes some{to{opacity:0;visibility:hidden}}
 /* com intro, a abertura começa depois do anel */
 .com-intro .retrato img{animation-delay:2.1s}
-.com-intro .colecao{animation-delay:calc(2.4s + var(--i,0) * .09s)}
 .com-intro .letras text{animation-delay:1.75s}
 .com-intro .letras text + text{animation-delay:1.95s}
 .com-intro .sombra-ouro text{animation-delay:2.5s}
@@ -746,21 +745,17 @@ a.ri-card:hover .ri{background:var(--ouro);color:var(--noite)}
 }
 @keyframes barra-sobe{from{transform:translateY(100%)}}
 
-/* Abertura: círculos das coleções, como os destaques do Instagram do ateliê */
-.colecoes-capa{display:flex;flex-wrap:wrap;gap:clamp(1rem,2.2vw,1.9rem);margin-top:clamp(1.8rem,4.5vh,2.8rem)}
-.colecao{display:grid;justify-items:center;gap:.6rem;text-decoration:none;color:var(--noite);font:400 .92rem/1 var(--sans);
-  animation:surge .6s var(--curva) calc(.9s + var(--i,0) * .09s) both}
-.colecao:nth-of-type(2){--i:1}.colecao:nth-of-type(3){--i:2}.colecao:nth-of-type(4){--i:3}
-.colecao-circ{position:relative;display:grid;place-items:center;width:clamp(4.6rem,6.2vw,5.8rem);aspect-ratio:1;border-radius:50%;overflow:hidden;
-  background:#A86B4F;color:#F3DFCF;box-shadow:0 0 0 3px #fff,0 0 0 4.5px #CFB3A2;transition:box-shadow var(--base) var(--curva),transform var(--base) var(--curva)}
-.colecao-circ img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;opacity:0;transform:scale(1.18);transition:opacity var(--base) var(--curva),transform var(--lento) var(--curva)}
-.colecao-circ svg{position:relative;width:78%;height:78%;transition:opacity var(--base) var(--curva)}
-.colecao:hover .colecao-circ,.colecao:focus-visible .colecao-circ{box-shadow:0 0 0 3px #fff,0 0 0 4.5px #A86B4F;transform:translateY(-3px)}
-.colecao:hover img,.colecao:focus-visible img{opacity:1;transform:none}
-.colecao:hover svg,.colecao:focus-visible svg{opacity:0}
-.colecao:focus-visible{outline:none}.colecao:focus-visible .colecao-nome{text-decoration:underline;text-decoration-color:#A86B4F;text-underline-offset:.3em}
-@media (max-width:860px){.colecoes-capa{gap:.9rem;justify-content:space-between;max-width:22rem}.colecao-circ{width:4.3rem}.colecao{font-size:.84rem}}
-@media (prefers-reduced-motion:reduce){.colecao{animation:none}.colecao-circ img,.colecao-circ svg{transition:none}}
 /* o aviso de cookies espera a intro terminar */
 .com-intro .cookies{animation:tarde .4s ease-out 2.5s both}
 @keyframes tarde{from{opacity:0;visibility:hidden}to{opacity:1;visibility:visible}}
+/* Detalhe de identidade: as linhas dos destaques do Instagram (pedra + círculo), em traço fino terracota, no fundo dos blocos claros */
+.cuidados,.duvidas,.encomendar{position:relative;isolation:isolate;overflow:hidden}
+.cuidados::before,.duvidas::before,.encomendar::before{content:'';position:absolute;z-index:-1;pointer-events:none;background:url(../img/linhas.svg) center/contain no-repeat;opacity:.55}
+.cuidados::before{width:clamp(320px,34vw,520px);aspect-ratio:220/150;right:-11vw;top:50%;transform:translateY(-50%) rotate(-8deg)}
+.duvidas::before{background-image:url(../img/linhas-2.svg);width:clamp(300px,30vw,460px);aspect-ratio:220/170;left:-3vw;bottom:-6%;opacity:.5}
+.encomendar::before{width:clamp(280px,28vw,430px);aspect-ratio:220/150;right:3vw;top:-12%;transform:rotate(14deg);opacity:.45}
+@media (max-width:860px){
+  .cuidados::before{width:300px;right:-120px;top:auto;bottom:-40px;transform:rotate(-8deg);opacity:.4}
+  .duvidas::before{width:260px;left:auto;right:-90px;top:20px;bottom:auto;opacity:.4}
+  .encomendar::before{width:240px;right:-80px;top:-30px;opacity:.35}
+}

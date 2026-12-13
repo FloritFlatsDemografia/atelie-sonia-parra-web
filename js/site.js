@@ -195,8 +195,6 @@ portasEl.addEventListener('click', e => {
   const p = e.target.closest('.porta'); if (p) return escolherSala(p.dataset.sala);
   if (e.target.closest('.ver-tudo')) escolherSala('todas');
 });
-// Círculos das coleções na abertura (como os destaques do Instagram): abrem a galeria já filtrada
-document.querySelectorAll('.colecao').forEach(c => c.addEventListener('click', e => { e.preventDefault(); escolherSala(c.dataset.sala); }));
 
 function desenhar() {
   const portas = atual === 'todas' && !termo && !ativos.size && !verTudo;
