@@ -824,3 +824,12 @@ main,.abertura,.duvidas{background:#FBF7EF}
 .quiz-abrir{border-color:rgba(217,166,138,.7)}
 .quiz-abrir strong{color:var(--terra-claro)}
 .quiz-abrir:hover,.quiz-abrir:focus-visible{background:rgba(217,166,138,.16)}
+/* Secção do aro em terracota cheia (mesmo tom do bloco Cuidados) */
+.aro{background:var(--terra);color:#F6E6DA}
+.aro h2{color:#FFF8F1}
+.aro strong{color:#fff}
+.aro li::marker{color:#F3D3BF}
+.aro-nota{color:#EBD3C4}
+.aro .anel3d figcaption,.aro .anel3d figcaption span{color:#F3D3BF}
+.aro-calc{color:var(--grafite)}
+.aro-calc strong{color:var(--noite)}
