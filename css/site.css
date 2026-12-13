@@ -1093,3 +1093,6 @@ main,.abertura,.duvidas{background:#FBF7EF}
 .presente-ideias li{font-size:.84rem;padding:.38rem .85rem}
 .pc-msg{font-size:1.85rem}
 @media (max-width:900px){.presente-peca:nth-child(6){display:none}.presente-cartao{width:min(100% - 1rem,21rem)}}
+/* Móvel: sem a barra fixa de seções debaixo do menu */
+.nav-movel{display:none!important}
+@media (max-width:860px){html{scroll-padding-top:4.4rem}}
