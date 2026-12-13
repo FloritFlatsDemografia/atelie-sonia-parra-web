@@ -46,10 +46,10 @@
   }, true);
 
   // Aviso de cookies
-  const CSS = '.cookies{position:fixed;left:1rem;right:1rem;bottom:1rem;z-index:9999;max-width:34rem;margin-inline:auto;background:var(--parede,#EEF0F5);color:var(--grafite,#1D1F24);border-radius:16px;box-shadow:0 10px 40px #12162840;padding:1.1rem 1.2rem;font:400 .95rem/1.45 var(--sans,system-ui,sans-serif)}'
+  const CSS = '.cookies{position:fixed;left:1rem;right:1rem;bottom:1rem;z-index:9999;max-width:34rem;margin-inline:auto;background:var(--parede,#F6EFE2);color:var(--grafite,#2A241E);border-radius:16px;box-shadow:0 10px 40px #241F1A40;padding:1.1rem 1.2rem;font:400 .95rem/1.45 var(--sans,system-ui,sans-serif)}'
     + '.cookies p{margin:0 0 .9rem;max-width:none}.cookies a{color:inherit}'
-    + '.cookies div{display:flex;gap:.6rem}.cookies button{flex:1;font:500 .95rem/1 var(--sans,system-ui,sans-serif);padding:.85em 1em;border-radius:999px;border:2px solid var(--noite,#121628);background:transparent;color:var(--noite,#121628);cursor:pointer}'
-    + '.cookies button:hover{background:var(--noite,#121628);color:var(--parede,#EEF0F5)}';
+    + '.cookies div{display:flex;gap:.6rem}.cookies button{flex:1;font:500 .95rem/1 var(--sans,system-ui,sans-serif);padding:.85em 1em;border-radius:999px;border:2px solid var(--noite,#241F1A);background:transparent;color:var(--noite,#241F1A);cursor:pointer}'
+    + '.cookies button:hover{background:var(--noite,#241F1A);color:var(--parede,#F6EFE2)}';
 
   function mostraAviso() {
     if (document.querySelector('.cookies')) return;
