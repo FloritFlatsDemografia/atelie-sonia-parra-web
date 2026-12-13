@@ -1158,3 +1158,7 @@ main,.abertura,.duvidas{background:#FBF7EF}
 /* Botão flutuante do WhatsApp na cor do menu */
 .wa-flutuante{background:var(--terra)}
 .wa-flutuante:hover{background:#86503A}
+
+/* Abertura: "Encomendar pelo WhatsApp" igual a "Ver a galeria" */
+.abertura .acoes .botao-linha{background:var(--ouro);border-color:var(--ouro);color:var(--noite)}
+.abertura .acoes .botao-linha:hover{background:transparent;border-color:var(--ouro);color:var(--ouro)}
