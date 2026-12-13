@@ -1142,3 +1142,11 @@ main,.abertura,.duvidas{background:#FBF7EF}
   .aro-ilustra{display:block;width:100%;max-width:360px;height:auto;margin:2rem auto 0;justify-self:center}
   .aro .aro-foto,.aro .anel3d{display:none!important}
 }
+
+/* Abertura no celular: retrato à direita e nome ao lado, sem tocar no desenho */
+@media (max-width:860px){
+  .retrato{justify-self:end;width:min(50vw,250px);margin-right:calc(-1*var(--mx) + .25rem)}
+  .abertura-texto{margin-top:calc(-.9 * min(50vw,250px))}
+  .sobre-nome{font-size:min(3.6vw,1rem)}
+  .nome-svg{width:min(60%,300px)}
+}
