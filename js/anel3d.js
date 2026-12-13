@@ -5,6 +5,7 @@
   const sec = document.querySelector('#aro');
   const cv = document.querySelector('.anel3d canvas');
   if (!sec || !cv) return;
+  if (matchMedia('(max-width: 860px)').matches) return; // no celular fica a ilustração
   const gl = cv.getContext('webgl', { alpha: true, antialias: false, premultipliedAlpha: false });
   if (!gl) return;
 

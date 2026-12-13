@@ -1135,3 +1135,10 @@ main,.abertura,.duvidas{background:#FBF7EF}
 .aro::before{opacity:.5}
 /* sem linhas de identidade na abertura, em Do desenho à joia e no rodapé */
 .abertura::before,.bancada::after,.rodape::before{display:none}
+
+/* Qual é o seu aro: no celular, anel desenhado a traço no lugar do 3D */
+.aro-ilustra{display:none}
+@media (max-width:860px){
+  .aro-ilustra{display:block;width:100%;max-width:360px;height:auto;margin:2rem auto 0;justify-self:center}
+  .aro .aro-foto,.aro .anel3d{display:none!important}
+}
