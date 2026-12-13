@@ -185,6 +185,47 @@ novasEl.addEventListener('click', e => {
   visiveis = NOVAS.slice(); mostrar(+b.dataset.n);
   history.pushState({ vista: 1 }, '', location.href); dlg.showModal();
 });
+// Novidades em carrossel no computador: ao passar o cursor, a faixa anda sozinha em laço;
+// para sobre uma peça (que se destaca) e tem setas para avançar ou voltar.
+(() => {
+  const fino = matchMedia('(hover: hover) and (pointer: fine)').matches;
+  const calmo = matchMedia('(prefers-reduced-motion: reduce)').matches;
+  const trilho = novasEl.querySelector('.novas-trilho');
+  if (!fino || !trilho || NOVAS.length < 4) return;
+  const caixa = document.createElement('div');
+  caixa.className = 'novas-carrossel';
+  trilho.before(caixa); caixa.append(trilho);
+  const seta = (cls, rot, d) => `<button type="button" class="novas-seta ${cls}" aria-label="${rot}"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="${d}"/></svg></button>`;
+  caixa.insertAdjacentHTML('beforeend', seta('ant', 'Novidades anteriores', 'M15 5l-7 7 7 7') + seta('prox', 'Mais novidades', 'M9 5l7 7-7 7'));
+  // cópias para o laço sem fim (escondidas dos leitores de tela e do teclado)
+  [...trilho.children].forEach(c => { const k = c.cloneNode(true); k.setAttribute('aria-hidden', 'true'); k.tabIndex = -1; trilho.append(k); });
+  const metade = () => trilho.scrollWidth / 2;
+  const passo = () => (trilho.querySelector('.nova')?.getBoundingClientRect().width || 200) + 16;
+  let vel = 0, alvo = 0, raf = 0, parado = false, pos = 0;
+  const laco = () => {
+    vel += (alvo - vel) * 0.06;
+    if (Math.abs(vel) > 0.01) {
+      pos += vel; if (pos >= metade()) pos -= metade(); if (pos < 0) pos += metade();
+      trilho.scrollLeft = pos;
+    }
+    raf = (alvo || Math.abs(vel) > 0.01) ? requestAnimationFrame(laco) : 0;
+  };
+  const anda = v => { alvo = v; if (!raf) raf = requestAnimationFrame(laco); };
+  caixa.addEventListener('mouseenter', () => { if (calmo) return; pos = trilho.scrollLeft; trilho.classList.add('auto'); anda(0.85); });
+  caixa.addEventListener('mouseleave', () => { anda(0); setTimeout(() => { if (!alvo) trilho.classList.remove('auto'); }, 700); });
+  trilho.addEventListener('mouseover', e => { if (e.target.closest('.nova')) anda(0); });
+  trilho.addEventListener('mouseout', e => { if (e.target.closest('.nova') && !e.relatedTarget?.closest?.('.nova') && caixa.matches(':hover') && !calmo) anda(0.85); });
+  caixa.addEventListener('click', e => {
+    const b = e.target.closest('.novas-seta'); if (!b) return;
+    const d = b.classList.contains('prox') ? 1 : -1;
+    anda(0); cancelAnimationFrame(raf); raf = 0; vel = 0;
+    pos = trilho.scrollLeft + d * passo();
+    if (pos >= metade()) { trilho.scrollLeft -= metade(); pos -= metade(); }
+    if (pos < 0) { trilho.scrollLeft += metade(); pos += metade(); }
+    trilho.scrollTo({ left: pos, behavior: calmo ? 'auto' : 'smooth' });
+    setTimeout(() => { pos = trilho.scrollLeft; if (caixa.matches(':hover') && !calmo && !trilho.querySelector('.nova:hover')) anda(0.85); }, 650);
+  });
+})();
 const escolherSala = sala => {
   atual = sala; verTudo = sala === 'todas';
   salasEl.querySelectorAll('button').forEach(x => x.setAttribute('aria-selected', x.dataset.sala === atual));

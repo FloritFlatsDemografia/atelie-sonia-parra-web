@@ -850,3 +850,106 @@ main,.abertura,.duvidas{background:#FBF7EF}
 .quiz-abrir{border-color:rgba(255,240,228,.6)}
 .quiz-abrir strong{color:#FFE9C2}
 .quiz-abrir:hover,.quiz-abrir:focus-visible{background:rgba(255,240,228,.14)}
+
+/* ===== Blocos alternados terracota / bege, do menu ao rodapé ===== */
+:root{--bege:#EFE3CC;--sobre-terra:#F6E6DA;--sobre-terra-forte:#FFF8F1;--dourado-claro:#FFE9C2;--linha-terra:rgba(255,240,228,.3)}
+
+/* Menu em terracota */
+.topo{background:var(--terra);border-bottom-color:#7E4A33}
+.topo-esq a,.topo-ig{color:var(--sobre-terra)}
+.topo-esq a:hover,.topo-esq a[aria-current="true"]{color:#fff;border-color:var(--dourado-claro)}
+.topo-ig:hover{color:#fff}
+.marca,.topo .marca-nome{color:var(--sobre-terra-forte)}
+.topo-pedir{background:var(--sobre-terra-forte);border-color:var(--sobre-terra-forte);color:var(--terra)}
+.topo-pedir:hover{background:var(--dourado-claro);border-color:var(--dourado-claro);color:#6E3F2B}
+.topo.rolado{box-shadow:0 6px 24px -14px rgba(60,30,15,.6)}
+@media (max-width:860px){
+  .nav-movel{background:var(--terra);border-bottom-color:#7E4A33}
+  .nav-movel a{border-color:rgba(255,240,228,.45);color:var(--sobre-terra-forte)}
+  .nav-movel a[aria-current="true"]{background:var(--sobre-terra-forte);border-color:var(--sobre-terra-forte);color:var(--terra)}
+}
+
+/* Presentes: terracota */
+.presente{background:var(--terra)}
+.presente::before{border-color:rgba(255,233,194,.45)}
+.presente-pre{color:var(--dourado-claro)}
+.presente h2{color:var(--sobre-terra-forte)}
+.presente-txt,.presente-nota{color:var(--sobre-terra)}
+.presente-txt strong{color:var(--dourado-claro)}
+.presente-nota strong{color:#fff}
+.presente-peca{color:var(--sobre-terra-forte)}
+[data-presente].botao-ouro{background:var(--ouro);border-color:var(--ouro);color:var(--noite)}
+[data-presente].botao-ouro:hover{background:transparent;border-color:var(--dourado-claro);color:var(--dourado-claro)}
+
+/* Cuidados: bege */
+.cuidados{background:var(--bege);color:var(--grafite)}
+.cuidados h2,.cuidados-texto p:first-child{color:var(--noite)}
+.cuidados-texto p{color:#5A5043}
+.cuidados-texto strong{color:var(--noite)}
+.cuidados::before{background-image:url(../img/linhas.svg);opacity:.55}
+
+/* Do desenho à joia: terracota */
+.bancada{background:var(--terra)}
+.bancada h2{color:var(--sobre-terra-forte)}
+.bancada-texto p,.processo span{color:var(--sobre-terra)}
+.bancada-texto strong,.processo b{color:#fff}
+.processo li{border-top-color:var(--linha-terra)}
+.processo li::before{color:var(--dourado-claro)}
+
+/* Aro: bege */
+.aro{background:var(--bege);color:var(--grafite)}
+.aro h2{color:var(--noite)}
+.aro strong{color:var(--noite)}
+.aro li::marker{color:var(--terra)}
+.aro-nota{color:#5A5043}
+.aro .anel3d figcaption,.aro .anel3d figcaption span{color:#5A5043}
+
+/* Dúvidas: terracota */
+.duvidas{background:var(--terra);color:var(--sobre-terra)}
+.duvidas h2{color:var(--sobre-terra-forte)}
+.duvidas-cab p{color:var(--sobre-terra)}
+.duvidas-cab strong{color:#fff}
+.duvidas-lista,.duvidas details{border-color:var(--linha-terra)}
+.duvidas summary{color:var(--sobre-terra-forte)}
+.duvidas summary::after{color:var(--dourado-claro)}
+.duvidas details p{color:var(--sobre-terra)}
+.duvidas details p strong{color:#fff}
+.duvidas-lista a{color:var(--dourado-claro)}
+.duvidas .botao-linha,.duvidas .botao-linha-escura{border-color:var(--sobre-terra-forte);color:var(--sobre-terra-forte)}
+.duvidas .botao-linha:hover,.duvidas .botao-linha-escura:hover{background:var(--sobre-terra-forte);color:var(--terra)}
+.duvidas::before{background-image:url(../img/linhas-2-creme.svg);opacity:.35}
+
+/* Como encomendar: bege */
+.encomendar{background:var(--bege)}
+
+/* Rodapé: terracota */
+.rodape{background:var(--terra);color:var(--sobre-terra);border-top:3px solid #7E4A33}
+.rodape-assinatura{color:var(--sobre-terra-forte)}
+.rodape-sub{color:var(--sobre-terra)}
+.rodape-info{border-top-color:var(--linha-terra)}
+.ri-card{border-color:rgba(255,240,228,.28);color:var(--sobre-terra-forte)}
+.ri-card small{color:var(--dourado-claro)}
+.ri-card:not(.ri-wa) .ri{color:var(--dourado-claro);border-color:rgba(255,233,194,.5)}
+.ri-wa{background:rgba(36,31,26,.16);border-color:rgba(255,233,194,.55)}
+.rodape-fim,.rodape-fim a{color:var(--sobre-terra)}
+.rodape-fim a{border-bottom-color:var(--dourado-claro)}
+.rodape-fim a:hover{color:#fff}
+
+/* ===== Novidades em carrossel no computador ===== */
+.novas-carrossel{position:relative}
+.novas-seta{all:unset;box-sizing:border-box;position:absolute;top:calc(50% - 1.6rem);z-index:3;width:2.9rem;height:2.9rem;border-radius:50%;display:grid;place-items:center;cursor:pointer;
+  background:var(--sobre-terra-forte);color:var(--terra);box-shadow:0 10px 24px -12px rgba(36,31,26,.6);opacity:0;transform:scale(.85);transition:opacity var(--base) var(--curva),transform var(--base) var(--curva),background var(--rapido)}
+.novas-seta svg{width:1.15rem;height:1.15rem}
+.novas-seta.ant{left:-1.2rem}.novas-seta.prox{right:-1.2rem}
+.novas-seta:hover{background:var(--terra);color:#fff}
+.novas-seta:focus-visible{opacity:1;transform:none;outline:2px solid var(--terra);outline-offset:3px}
+.novas-carrossel:hover .novas-seta{opacity:1;transform:none}
+.novas-trilho.auto{scroll-snap-type:none;scrollbar-width:none}
+.novas-trilho.auto::-webkit-scrollbar{display:none}
+.novas-carrossel:hover .nova{transition:opacity var(--base) var(--curva),transform var(--base) var(--curva)}
+.novas-carrossel:hover .novas-trilho:has(.nova:hover) .nova:not(:hover){opacity:.55}
+.novas-carrossel .nova:hover{transform:translateY(-6px)}
+.novas-carrossel .nova:hover img{transform:scale(1.07)}
+.novas-carrossel .nova:hover b{color:var(--terra)}
+.novas-trilho{padding-top:8px}
+@media (hover:none),(pointer:coarse){.novas-seta{display:none}}
