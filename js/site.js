@@ -5,7 +5,7 @@ const WHATSAPP = '554391415067'; // WhatsApp registrado sem o 9; para ligar: +55
 const IG = 'https://www.instagram.com/ateliesoniaparra/';
 const wa = texto => WHATSAPP ? `https://wa.me/${WHATSAPP}?text=${encodeURIComponent(texto)}` : IG;
 const pad = n => String(n).padStart(3, '0');
-const SITE = 'https://floritflatsdemografia.github.io/atelie-sonia-parra-web/';
+const SITE = 'https://ateliesoniaparra.com.br/';
 // Mensagens para a Sônia: saudação, pergunta, lista com ➡️ nome e link, despedida
 const linhaPeca = o => `➡️ ${o.s === 'corpo' ? `Look da foto Nº ${pad(o.n)}` : `${o.t} (Nº ${pad(o.n)})`}\n${SITE}#p${pad(o.n)}`;
 const montarMsg = (pergunta, itens) => `Olá, Sônia! Tudo bem? 😊\n${pergunta}\n\n${itens.map(linhaPeca).join('\n\n')}\n\nAgradeço desde já!`;
