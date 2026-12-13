@@ -803,3 +803,24 @@ main,.abertura,.duvidas{background:#FBF7EF}
 .cuidados-texto p{color:#F6E6DA}
 .cuidados-texto strong{color:#fff}
 .cuidados::before{background-image:url(../img/linhas-creme.svg);opacity:.35}
+/* Terracota com o mesmo peso que o dourado:
+   dourado = ação principal e menu; terracota = ações de contato/WhatsApp, etiquetas e um bloco de cor por metade da página */
+.botao-linha,.botao-linha-escura{border-color:var(--terra);color:var(--terra)}
+.botao-linha:hover,.botao-linha-escura:hover{background:var(--terra);border-color:var(--terra);color:#FFF8F1}
+.topo-pedir{background:var(--terra);border-color:var(--terra);color:#FFF8F1}
+.topo-pedir:hover{background:#7E4A33;border-color:#7E4A33;color:#FFF8F1}
+.nova-tag{background:var(--terra);color:#FFF8F1}
+.salas button[aria-selected="true"] sup{color:var(--terra-claro)}
+.encomendar li{border-top-color:var(--terra)}
+.encomendar li::before{border-color:var(--terra);color:var(--terra)}
+.aro{background:#F2E1D5}
+.aro li::marker{color:var(--terra)}
+.aro-res b{color:var(--terra)}
+.aro-campo{border-bottom-color:var(--terra)}
+.ri-card:not(.ri-wa) .ri{color:var(--terra-claro);border-color:rgba(217,166,138,.5)}
+/* metade de cima também com terracota: presentes e o teste da galeria */
+[data-presente].botao-ouro{background:var(--terra);border-color:var(--terra);color:#FFF8F1}
+[data-presente].botao-ouro:hover{background:transparent;border-color:var(--terra-claro);color:var(--terra-claro)}
+.quiz-abrir{border-color:rgba(217,166,138,.7)}
+.quiz-abrir strong{color:var(--terra-claro)}
+.quiz-abrir:hover,.quiz-abrir:focus-visible{background:rgba(217,166,138,.16)}
