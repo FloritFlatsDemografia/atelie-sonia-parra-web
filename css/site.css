@@ -1096,3 +1096,39 @@ main,.abertura,.duvidas{background:#FBF7EF}
 /* Móvel: sem a barra fixa de seções debaixo do menu */
 .nav-movel{display:none!important}
 @media (max-width:860px){html{scroll-padding-top:4.4rem}}
+
+/* ===== Identidade: linhas finas (pedra do logo + aros) nos blocos sem imagem de fundo, cada um com o seu arranjo ===== */
+.abertura::before,.galeria::before,.presente-pecas::before,.aro::before,.rodape::before,.encomendar::after,.bancada::after{
+  content:'';position:absolute;z-index:-1;pointer-events:none;background:center/contain no-repeat}
+.galeria,.aro,.rodape,.encomendar{position:relative;isolation:isolate}
+/* Abertura (creme): duas pedras aninhadas atrás do nome, saindo pela direita */
+.abertura::before{background-image:url(../img/linhas-3.svg);width:clamp(360px,36vw,560px);aspect-ratio:240/190;right:-6vw;bottom:-4%;opacity:.5;transform:rotate(-6deg)}
+/* Galeria (creme): pedra com pequena órbita junto às novidades */
+.galeria::before{background-image:url(../img/linhas-4.svg);width:clamp(260px,24vw,380px);aspect-ratio:230/160;left:-5vw;top:clamp(320px,34vh,380px);opacity:.45;transform:rotate(8deg)}
+/* Presentes (terracota): dois aros entrelaçados, em creme, atrás do mosaico */
+.presente-pecas::before{background-image:url(../img/linhas-5-creme.svg);width:130%;aspect-ratio:260/150;left:-20%;top:-22%;opacity:.28;z-index:-1}
+/* Do desenho à joia (terracota): pedra em creme no canto oposto ao colar */
+.bancada::after{background-image:url(../img/linhas-creme.svg);width:clamp(240px,22vw,340px);aspect-ratio:220/150;right:-3vw;bottom:-5%;opacity:.3;transform:rotate(-12deg);z-index:-1}
+/* Aro (bege): pedras aninhadas atrás da calculadora */
+.aro::before{background-image:url(../img/linhas-3.svg);width:clamp(300px,30vw,460px);aspect-ratio:240/190;right:-4vw;top:-8%;opacity:.4;transform:rotate(14deg)}
+/* Como encomendar (bege): dois aros por baixo dos passos */
+.encomendar::after{background-image:url(../img/linhas-5.svg);width:clamp(280px,28vw,420px);aspect-ratio:260/150;left:-4vw;bottom:-6%;opacity:.4;transform:rotate(-8deg)}
+/* Rodapé (terracota): pedra com órbita, em creme, saindo pela direita */
+.rodape::before{background-image:url(../img/linhas-4-creme.svg);width:clamp(320px,32vw,520px);aspect-ratio:230/160;right:-8vw;top:-3rem;opacity:.25;transform:rotate(-10deg)}
+.rodape > *{position:relative;z-index:1}
+.presente-pecas{isolation:isolate}
+@media (max-width:860px){
+  .abertura::before{width:300px;right:-120px;bottom:auto;top:38%;opacity:.35}
+  .galeria::before{width:220px;left:-90px;top:420px;opacity:.35}
+  .aro::before{width:240px;right:-90px;opacity:.3}
+  .encomendar::after{width:240px;left:-90px;opacity:.3}
+  .rodape::before{width:260px;right:-110px;opacity:.2}
+  .bancada::after{width:200px;opacity:.22}
+}
+
+/* Banner da galeria menos transparente: a parede de fotos fica só como uma textura leve */
+.buscador::before{opacity:.07}
+.buscador::after{background:linear-gradient(90deg,var(--terra) 45%,rgba(156,94,67,.85))}
+@media (max-width:860px){.buscador::after{background:linear-gradient(var(--terra) 45%,rgba(156,94,67,.88))}}
+.galeria::before{left:auto;right:-6vw;top:auto;bottom:4%;width:clamp(300px,30vw,460px);opacity:.55;transform:rotate(-10deg)}
+.aro::before{opacity:.5}
