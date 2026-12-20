@@ -1189,3 +1189,9 @@ main,.abertura,.duvidas{background:#FBF7EF}
 .valores li{display:flex;justify-content:space-between;gap:1rem;padding:.6rem 0;border-bottom:1px dotted rgba(194,164,105,.45)}
 .valores li b{font-weight:500;color:var(--ouro);white-space:nowrap}
 .valores-nota{margin:1.2rem 0 0;font-size:.95rem;opacity:.85;max-width:70ch}
+.encomendar .valores ul{counter-reset:none;margin:0}
+.encomendar .valores li{all:unset;display:flex;justify-content:space-between;gap:1rem;padding:.6rem 0;border-bottom:1px dotted rgba(156,94,67,.45);color:var(--noite)}
+.encomendar .valores li::before{content:none}
+.encomendar .valores li b{font-weight:500;color:var(--terra)}
+.encomendar .valores h3{color:var(--noite)}
+.encomendar .valores-nota{color:#5A5043}
