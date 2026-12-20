@@ -1198,3 +1198,6 @@ main,.abertura,.duvidas{background:#FBF7EF}
 .encomendar .valores li span,.encomendar .valores li b{all:unset;font:inherit;font-size:1rem;line-height:1.4}
 .encomendar .valores li b{font-weight:600;color:var(--terra);white-space:nowrap}
 .encomendar .valores ul{grid-template-columns:repeat(auto-fill,minmax(260px,1fr))}
+
+.peca .preco{display:block;flex-basis:100%;font-style:normal;font-size:.85rem;color:var(--terra);margin-top:.15rem}
+.peca figcaption{flex-wrap:wrap}
