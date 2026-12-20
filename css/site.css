@@ -1195,3 +1195,6 @@ main,.abertura,.duvidas{background:#FBF7EF}
 .encomendar .valores li b{font-weight:500;color:var(--terra)}
 .encomendar .valores h3{color:var(--noite)}
 .encomendar .valores-nota{color:#5A5043}
+.encomendar .valores li span,.encomendar .valores li b{all:unset;font:inherit;font-size:1rem;line-height:1.4}
+.encomendar .valores li b{font-weight:600;color:var(--terra);white-space:nowrap}
+.encomendar .valores ul{grid-template-columns:repeat(auto-fill,minmax(260px,1fr))}
